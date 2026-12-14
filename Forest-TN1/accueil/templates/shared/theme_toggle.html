@@ -1,0 +1,353 @@
+<div class="theme-controls">
+  <div class="page-timer" aria-live="polite">
+    Heure : <span id="real-time-clock">--:--:--</span>
+  </div>
+  <div class="theme-toggle-container">
+    <button id="theme-toggle" type="button" aria-label="Basculer le thème clair / sombre">Mode sombre</button>
+  </div>
+</div>
+<style>
+.theme-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.page-timer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .6rem .95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  color: #1a2e1f;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(26, 46, 31, .12);
+  box-shadow: 0 16px 40px rgba(26,46,31,.08);
+}
+.page-timer span {
+  font-family: 'Fraunces', serif;
+}
+.theme-toggle-container {
+  position: relative;
+  display: inline-flex;
+  z-index: 1;
+}
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 11rem;
+  padding: .75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 46, 31, .16);
+  background: rgba(255, 255, 255, .9);
+  color: #1a2e1f;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease;
+}
+#theme-toggle:hover {
+  transform: translateY(-1px);
+}
+body.dark-mode #theme-toggle {
+  background: rgba(20, 28, 34, .92);
+  color: #f3f6ee;
+  border-color: rgba(255, 255, 255, .14);
+}
+body.dark-mode {
+  background: transparent !important;
+  color: #e9eff4 !important;
+}
+body.dark-mode ::selection {
+  background: rgba(92, 184, 112, .35);
+  color: #fff;
+}
+body.dark-mode header,
+body.dark-mode nav,
+body.dark-mode .header,
+body.dark-mode .footer,
+body.dark-mode .page,
+body.dark-mode .page-content,
+body.dark-mode .page-hero,
+body.dark-mode .hero,
+body.dark-mode .card,
+body.dark-mode .badge,
+body.dark-mode .status-pill,
+body.dark-mode .login-card,
+body.dark-mode .auth-card,
+body.dark-mode .login-box {
+  background: rgba(255, 255, 255, .05) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+body.dark-mode .page-bg::after,
+body.dark-mode .page-hero-bg::after,
+body.dark-mode .hero-bg::after {
+  background: rgba(0, 0, 0, .45) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+body.dark-mode .back-link,
+body.dark-mode .nav-links a,
+body.dark-mode .footer-copy,
+body.dark-mode .footer-status,
+body.dark-mode .page-title,
+body.dark-mode .section-title,
+body.dark-mode p,
+body.dark-mode a,
+body.dark-mode .badge-label,
+body.dark-mode .badge-value,
+body.dark-mode .tl-title,
+body.dark-mode .tl-desc,
+body.dark-mode .team-name,
+body.dark-mode .team-role,
+body.dark-mode .hero-sub,
+body.dark-mode .page-sub,
+body.dark-mode .status-text,
+body.dark-mode .field-label,
+body.dark-mode .message-error,
+body.dark-mode .auth-links,
+body.dark-mode .user-sub,
+body.dark-mode .td-muted,
+body.dark-mode .footer-brand,
+body.dark-mode .footer-logo,
+body.dark-mode .footer-status {
+  color: #e9eff4 !important;
+}
+body.dark-mode a {
+  color: #92d18a !important;
+}
+body.dark-mode .nav-cta,
+body.dark-mode .btn-primary,
+body.dark-mode .btn-ghost,
+body.dark-mode .btn-login,
+body.dark-mode .action-link,
+body.dark-mode .btn {
+  background: rgba(57, 122, 95, .9) !important;
+  color: #fff !important;
+}
+body.dark-mode .btn-login:hover,
+body.dark-mode .nav-cta:hover,
+body.dark-mode .btn-primary:hover,
+body.dark-mode .btn-ghost:hover,
+body.dark-mode .action-link:hover {
+  background: rgba(92, 184, 112, .92) !important;
+}
+</style>
+<script>
+(function () {
+  const storageKey = 'forestwatch-theme-mode';
+  const button = document.getElementById('theme-toggle');
+  if (!button) return;
+
+  function applyTheme(mode) {
+    document.body.classList.toggle('dark-mode', mode === 'dark');
+    button.textContent = mode === 'dark' ? 'Mode clair' : 'Mode sombre';
+    localStorage.setItem(storageKey, mode);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const saved = localStorage.getItem(storageKey);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const mode = saved === 'dark' || (!saved && prefersDark) ? 'dark' : 'light';
+    applyTheme(mode);
+  });
+
+  button.addEventListener('click', function () {
+    const nextMode = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    applyTheme(nextMode);
+  });
+
+  function updateClock() {
+    const clock = document.getElementById('real-time-clock');
+    if (!clock) return;
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('fr-FR', { hour12: false });
+    clock.textContent = timeString;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    updateClock();
+    setInterval(updateClock, 1000);
+  });
+
+  {% if request.user.is_authenticated and request.session.user_id %}
+  async function initAlertSoundPolling() {
+    // Do not start polling or play sounds when the user is viewing the
+    // alertes page itself — avoid spurious notifications on the alerts UI.
+    const ALERTS_PATH = '{% url "alertes" %}';
+    try {
+      const locPath = window.location.pathname.replace(/\/+$/, '');
+      const alertsPathNorm = ALERTS_PATH.replace(/\/+$/, '');
+      if (locPath === alertsPathNorm || locPath.startsWith(alertsPathNorm + '/')) {
+        return;
+      }
+    } catch (e) {
+      // ignore errors and continue polling
+    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    let audioContext = null;
+    let soundEnabled = false;
+    // restore last seen alert id across page loads so we don't replay old alerts
+    let dernierId = 0;
+    try {
+      const saved = localStorage.getItem('alert_last_seen_id');
+      if (saved) dernierId = parseInt(saved, 10) || 0;
+    } catch (e) {
+      dernierId = 0;
+    }
+    let initialPollDone = false;
+
+    const enableSound = async () => {
+      if (soundEnabled) return;
+      // user has explicitly enabled sound
+      soundEnabled = true;
+      if (!AudioContextClass) {
+        // WebAudio API unavailable — keep soundEnabled true so we don't
+        // repeatedly try to create the context, user gesture may still
+        // allow a fallback later.
+        return;
+      }
+      try {
+        audioContext = new AudioContextClass();
+        // resume must be called inside a user gesture in many browsers.
+        if (audioContext.state === 'suspended') {
+          await audioContext.resume();
+        }
+      } catch (err) {
+        console.warn('Impossible d\'initialiser le contexte audio', err);
+        audioContext = null;
+      }
+    };
+
+    let alertPlaying = false;
+    let currentOscillator = null;
+    let currentGain = null;
+    let alertStopTimer = null;
+
+    const playAlertSound = async () => {
+      await enableSound();
+      if (!audioContext) return;
+      // if already playing, do not restart — keep continuous playback
+      if (alertPlaying) return;
+      alertPlaying = true;
+
+      try {
+        const gainNode = audioContext.createGain();
+        currentGain = gainNode;
+        const startTime = audioContext.currentTime;
+        const duration = 30.0; // continuous 30 seconds as requested
+        // smooth fade-in and fade-out to avoid clicks
+        gainNode.gain.setValueAtTime(0.0001, startTime);
+        gainNode.gain.linearRampToValueAtTime(0.32, startTime + 0.2);
+        gainNode.gain.setValueAtTime(0.32, startTime + duration - 0.5);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        const oscillator = audioContext.createOscillator();
+        currentOscillator = oscillator;
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(660, startTime);
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        oscillator.start(startTime);
+        // schedule stop slightly after duration to allow fade-out to complete
+        oscillator.stop(startTime + duration + 0.05);
+
+        if (navigator.vibrate) {
+          navigator.vibrate([150, 60, 120]);
+        }
+
+        // Ensure we clear the playing flag and disconnect nodes when ended
+        oscillator.onended = () => {
+          alertPlaying = false;
+          try {
+            if (currentGain) currentGain.disconnect();
+          } catch (e) {}
+          currentGain = null;
+          currentOscillator = null;
+          if (alertStopTimer) { clearTimeout(alertStopTimer); alertStopTimer = null; }
+        };
+
+        // Fallback timer to ensure stop in case onended doesn't fire
+        alertStopTimer = setTimeout(() => {
+          try { oscillator.stop(); } catch (e) {}
+        }, Math.ceil((duration + 0.2) * 1000));
+      } catch (err) {
+        console.warn('Impossible de jouer le son d\'alerte', err);
+        alertPlaying = false;
+        currentOscillator = null;
+        currentGain = null;
+        if (alertStopTimer) { clearTimeout(alertStopTimer); alertStopTimer = null; }
+      }
+    };
+
+    const pollAlertes = async () => {
+      const url = '{% url "alertes_recentes" %}?depuis_id=' + dernierId;
+      try {
+        console.debug('[pollAlertes] fetching', url);
+        const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+        if (!response.ok) { console.warn('[pollAlertes] http error', response.status); return; }
+        const data = await response.json();
+        console.debug('[pollAlertes] response', data, 'dernierId(before)', dernierId);
+        if (!data || !Array.isArray(data.alertes)) return;
+        // On initialise la référence la première fois sans déclencher le son
+        if (!initialPollDone) {
+          // first poll: initialize dernierId from server if we have no stored id
+          if (!dernierId) {
+            dernierId = data.dernier_id || dernierId;
+            try { localStorage.setItem('alert_last_seen_id', String(dernierId)); } catch (e) {}
+          }
+          initialPollDone = true;
+          return;
+        }
+        // Jouer le son uniquement si au moins une alerte a un id > dernierId
+        // et que son niveau est 'danger' (nouvelle alerte critique)
+        let hasNewCritical = false;
+        for (const a of data.alertes) {
+          const aid = parseInt(a.id, 10) || 0;
+          if (aid > (dernierId || 0) && a.niveau === 'danger') {
+            hasNewCritical = true;
+            break;
+          }
+        }
+        // Mettre à jour l'identifiant de référence quel que soit le cas
+        dernierId = data.dernier_id || dernierId;
+        try { localStorage.setItem('alert_last_seen_id', String(dernierId)); } catch (e) {}
+        console.debug('[pollAlertes] hasNewCritical', hasNewCritical, 'dernierId(after)', dernierId);
+        if (hasNewCritical) {
+          console.debug('[pollAlertes] triggering playAlertSound');
+          await playAlertSound();
+        }
+      } catch (error) {
+        console.warn('Impossible de vérifier les nouvelles alertes', error);
+      }
+    };
+
+    // enable sound on first user gesture if possible
+    window.addEventListener('pointerdown', enableSound, { once: true });
+    window.addEventListener('keydown', enableSound, { once: true });
+    window.addEventListener('visibilitychange', () => {
+      // Do not attempt to create or resume AudioContext from a visibility
+      // event because many browsers require a user gesture. If an
+      // AudioContext was previously created by a user gesture we can try
+      // to resume it, otherwise do nothing.
+      if (document.visibilityState === 'visible' && audioContext) {
+        try { if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
+      }
+    });
+
+    pollAlertes();
+    setInterval(pollAlertes, 5000);
+  }
+
+  document.addEventListener('DOMContentLoaded', initAlertSoundPolling);
+  {% endif %}
+})();
+</script>

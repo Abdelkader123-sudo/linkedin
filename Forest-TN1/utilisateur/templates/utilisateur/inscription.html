@@ -1,0 +1,623 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titre }} — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  .password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 2.6rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: .6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color .2s;
+}
+
+.password-toggle:hover { color: var(--foret-mid); }
+.password-toggle svg { width: 18px; height: 18px; }
+
+/* ── Champ date avec icône ── */
+.date-wrap {
+  position: relative;
+  cursor: pointer;
+}
+
+.date-wrap input {
+  padding-right: 2.6rem;
+  cursor: pointer;
+}
+
+.date-icon {
+  position: absolute;
+  right: .9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.date-icon svg { width: 18px; height: 18px; }
+
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+    --rouge:       #c0392b;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/57.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.93);
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand-group {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  .page {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 4rem 2rem 7rem;
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    margin-bottom: 2.5rem;
+    letter-spacing: -.025em;
+  }
+
+  .success-banner {
+    background: rgba(61,140,79,.1);
+    border: 1.5px solid var(--foret-vert);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--foret-fonce);
+    font-weight: 600;
+    font-size: .88rem;
+  }
+
+  .form-card {
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    box-shadow: 0 8px 48px rgba(26,46,31,.09);
+  }
+
+  .field {
+    margin-bottom: 1.4rem;
+  }
+  .field:last-of-type { margin-bottom: 0; }
+
+  .field-label {
+    display: block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--foret-mid);
+    margin-bottom: .5rem;
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="password"],
+  .field input[type="number"],
+  .field input[type="date"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: .8rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .92rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    appearance: none;
+  }
+
+  .field input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 2.6rem;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--foret-vert);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(61,140,79,.12);
+  }
+
+  .field input::placeholder { color: var(--text-muted); }
+
+  .field-help {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-top: .4rem;
+    line-height: 1.5;
+  }
+
+  .field-error {
+    font-size: .8rem;
+    color: var(--rouge);
+    margin-top: .4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .field-error::before {
+    content: '!';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--rouge);
+    color: #fff;
+    font-size: .6rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .field-checkbox {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-direction: row;
+    padding: .6rem .9rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    transition: border-color .2s, background .2s;
+    cursor: pointer;
+  }
+
+  .field-checkbox:hover {
+    border-color: rgba(61,140,79,.3);
+    background: rgba(240,244,235,.8);
+  }
+
+  .field-checkbox .field-label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: .82rem;
+    letter-spacing: .06em;
+    color: var(--text);
+    text-transform: none;
+    font-weight: 600;
+  }
+
+  .field-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--foret-vert);
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .field-sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.8rem 0;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: .9rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: .8rem 1.5rem;
+    border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    transition: background .25s, border-color .25s, color .25s, transform .2s;
+  }
+
+  .btn:hover {
+    color: var(--foret-fonce);
+    border-color: rgba(45,92,56,.3);
+    background: rgba(240,244,235,.8);
+    transform: translateY(-1px);
+  }
+
+  .btn-save {
+    flex: 1;
+    background: var(--foret-mid);
+    border-color: var(--foret-mid);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(45,92,56,.2);
+  }
+
+  .btn-save:hover {
+    background: var(--foret-vert);
+    border-color: var(--foret-vert);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(45,92,56,.3);
+    transform: translateY(-2px);
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  @media (max-width: 640px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .form-card { padding: 1.75rem 1.25rem; }
+    .footer { padding: 2rem 1.25rem; }
+    .form-actions { flex-direction: column; }
+    .btn-save { flex: unset; }
+  }
+</style>
+</head>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  document.querySelectorAll('.password-toggle').forEach(function (toggleBtn) {
+    const targetId = toggleBtn.getAttribute('data-target');
+    const passwordField = document.getElementById(targetId);
+    const iconEye = toggleBtn.querySelector('.icon-eye');
+    const iconEyeOff = toggleBtn.querySelector('.icon-eye-off');
+
+    if (!passwordField) return;
+
+    function setVisibility(visible) {
+      passwordField.setAttribute('type', visible ? 'text' : 'password');
+      iconEye.style.display = visible ? 'none' : 'block';
+      iconEyeOff.style.display = visible ? 'block' : 'none';
+    }
+
+    setVisibility(false);
+
+    toggleBtn.addEventListener('click', function () {
+      const visibleActuellement = passwordField.getAttribute('type') === 'text';
+      setVisibility(!visibleActuellement);
+    });
+  });
+
+  const checkbox = document.getElementById('id_generer_auto');
+  const passwordField = document.getElementById('id_password');
+
+  function genererMotDePasse() {
+    let mdp = '';
+    for (let i = 0; i < 10; i++) {
+      mdp += Math.floor(Math.random() * 10);
+    }
+    return mdp;
+  }
+
+  if (checkbox && passwordField) {
+    function appliquerEtatCheckbox() {
+      if (checkbox.checked) {
+        if (!passwordField.value) {
+          passwordField.value = genererMotDePasse();
+        }
+        passwordField.setAttribute('readonly', 'readonly');
+        passwordField.setAttribute('type', 'text');
+      } else {
+        passwordField.value = '';
+        passwordField.removeAttribute('readonly');
+        passwordField.setAttribute('type', 'password');
+      }
+    }
+
+    checkbox.addEventListener('change', appliquerEtatCheckbox);
+
+    if (checkbox.checked) {
+      appliquerEtatCheckbox();
+    }
+  }
+
+  document.querySelectorAll('.date-wrap').forEach(function (wrap) {
+    const dateInput = wrap.querySelector('input[type="date"]');
+    if (!dateInput) return;
+
+    wrap.addEventListener('click', function () {
+      dateInput.focus();
+      if (typeof dateInput.showPicker === 'function') {
+        try {
+          dateInput.showPicker();
+        } catch (err) {
+          console.warn('showPicker indisponible :', err);
+        }
+      }
+    });
+  });
+
+});
+</script>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'login' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Connexion
+  </a>
+  <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand">Forest-TN</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <span class="kicker">Formulaire d'inscription</span>
+
+  {% if success %}
+  <div class="success-banner">
+    Inscription réussie ! Un email de confirmation a été envoyé à {{ prenom }} {{ nom }}.
+  </div>
+  {% endif %}
+
+  <h1 class="page-title">{{ titre }}</h1>
+
+  <div class="form-card">
+    <form method="post" novalidate>
+
+      {% csrf_token %}
+
+      {% for field in form %}
+      <div class="field {% if field.field.widget.input_type == 'checkbox' %}field-checkbox{% endif %}">
+
+        {% if field.field.widget.input_type == 'checkbox' %}
+          {{ field }}
+          <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+        {% elif field.name == 'password' or field.name == 'password2' %}
+          <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="password-wrap">
+            {{ field }}
+            <button type="button" class="password-toggle" data-target="{{ field.id_for_label }}"
+                    aria-label="Afficher/masquer le mot de passe" tabindex="-1">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+
+        {% elif field.name == 'date_naissance' %}
+          <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="date-wrap">
+            {{ field }}
+            <span class="date-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+          </div>
+
+        {% else %}
+          <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        {% endif %}
+
+        {% if field.help_text %}
+          <div class="field-help">{{ field.help_text }}</div>
+        {% endif %}
+        {% for error in field.errors %}
+          <div class="field-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <div class="form-actions">
+        <a href="{% url 'login' %}" class="btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Annuler
+        </a>
+        <button type="submit" class="btn btn-save">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+{% if success %}
+<script>
+  emailjs.init("URHCIWzx45cuFXSId");
+
+  emailjs.send("service_bu2jris", "template_by20ql4", {
+    nom: "{{ nom|escapejs }}",
+    prenom: "{{ prenom|escapejs }}",
+    password: "{{ password|escapejs }}",
+    email: "{{ email }}",
+    name: "{{ prenom|escapejs }} {{ nom|escapejs }}",
+  }).then(function(response) {
+    console.log("Email envoyé avec succès", response.status);
+  }, function(error) {
+    console.error("Erreur envoi email", error);
+  });
+</script>
+{% endif %}
+
+</body>
+</html>

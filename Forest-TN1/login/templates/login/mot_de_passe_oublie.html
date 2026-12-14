@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mot de passe oublié — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --ambre:       #c47d1a;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+    --rouge:       #c0392b;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/61.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.93);
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 5rem 2rem 7rem;
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    margin-bottom: .75rem;
+    letter-spacing: -.025em;
+  }
+
+  .page-subtitle {
+    font-size: .92rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .messages {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .message {
+    padding: 1.1rem 1.4rem;
+    border-radius: 10px;
+    font-size: .95rem;
+    line-height: 1.5;
+    border-left: 4px solid;
+  }
+  .message.success {
+    background: rgba(61,140,79,.08);
+    border-color: var(--foret-vert);
+    color: var(--foret-fonce);
+  }
+  .message.error {
+    background: rgba(192,57,43,.08);
+    border-color: var(--rouge);
+    color: var(--rouge);
+  }
+
+  .form-card {
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    box-shadow: 0 8px 48px rgba(26,46,31,.09);
+  }
+
+  .field { margin-bottom: 1.4rem; }
+  .field:last-of-type { margin-bottom: 0; }
+
+  .field-label {
+    display: block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--foret-mid);
+    margin-bottom: .5rem;
+  }
+
+  .field input[type="email"] {
+    width: 100%;
+    padding: .8rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .92rem;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+
+  .field input:focus {
+    border-color: var(--foret-vert);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(61,140,79,.12);
+  }
+
+  .field input::placeholder { color: var(--text-muted); }
+
+  .form-actions {
+    display: flex;
+    gap: .9rem;
+    margin-top: 2rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: .8rem 1.5rem;
+    border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    transition: background .25s, border-color .25s, color .25s, transform .2s;
+  }
+  .btn:hover {
+    color: var(--foret-fonce);
+    border-color: rgba(45,92,56,.3);
+    background: rgba(240,244,235,.8);
+    transform: translateY(-1px);
+  }
+
+  .btn-save {
+    flex: 1;
+    background: var(--foret-mid);
+    border-color: var(--foret-mid);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(45,92,56,.2);
+  }
+  .btn-save:hover {
+    background: var(--foret-vert);
+    border-color: var(--foret-vert);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(45,92,56,.3);
+    transform: translateY(-2px);
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    text-align: center;
+    background: #fff;
+  }
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  @media (max-width: 640px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .form-card { padding: 1.75rem 1.25rem; }
+    .form-actions { flex-direction: column; }
+    .btn-save { flex: unset; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'login' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour à la connexion
+  </a>
+  <span class="header-brand">Forest-TN</span>
+</header>
+
+<main class="page">
+
+  <span class="kicker">Récupération de compte</span>
+
+  {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+  {% endif %}
+
+  <h1 class="page-title">Mot de passe oublié ?</h1>
+  <p class="page-subtitle">
+    Entrez l'adresse e-mail associée à votre compte. Nous générerons un nouveau mot de passe de 10 caractères et l'enverrons via EmailJS.
+  </p>
+
+  <div class="form-card">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label class="field-label" for="id_email">Adresse e-mail</label>
+        <input type="email" name="email" id="id_email" placeholder="votre@email.com" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-save">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Générer et envoyer
+        </button>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-copy">&copy; 2026 Forest-TN — Système de veille active</span>
+</footer>
+
+{% if success %}
+<script>
+  emailjs.init("MTMR3YPYQ6FVlZT2O");
+
+  emailjs.send("service_0c9hogy", "template_5tz2hqg", {
+    email: "{{ email|escapejs }}",
+    prenom: "{{ username|escapejs }}",
+    nom: "{{ nom|escapejs }}",
+    password: "{{ new_password|escapejs }}"
+  }).then(function(response) {
+    console.log("Email envoyé avec succès", response.status);
+  }, function(error) {
+    console.error("Erreur envoi email", error);
+  });
+</script>
+{% endif %}
+
+</body>
+</html>

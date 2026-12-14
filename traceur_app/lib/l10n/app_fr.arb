@@ -1,0 +1,889 @@
+﻿{
+  "@@locale": "fr",
+  "appTitle": "Traceur GPS",
+  "homeGreeting": "Bonjour !",
+  "homeTab": "Accueil",
+  "languageFrench": "Français",
+  "languageArabic": "العربية",
+  "settingsLanguage": "Langue",
+  "languageSelection": "Choisir la langue",
+  "identifyCollarTitle": "Identifier un collier",
+  "identifyCollarSubtitle": "Localisez votre collier facilement",
+  "identifyCollarBluetoothPending": "Bluetooth en attente",
+  "identifyCollarIntroTitle": "Identification Bluetooth",
+  "identifyCollarIntro": "Saisissez le numéro inscrit sur votre collier pour lancer sa recherche à proximité.",
+  "identifyCollarNumber": "Numéro du collier",
+  "identifyCollarExample": "Exemple : 50",
+  "identifyCollarSearch": "Rechercher le collier",
+  "identifyCollarSearchInProgress": "Recherche du collier en cours…",
+  "identifyCollarInvalidNumber": "Saisissez un numéro de 0 à 999.",
+  "identifyCollarScanning": "Recherche de {name}…",
+  "@identifyCollarScanning": { "placeholders": { "name": {} } },
+  "identifyCollarScanDuration": "Le scan peut durer jusqu’à 5 minutes. Approchez-vous des animaux.",
+  "identifyCollarDetected": "{name} détecté",
+  "@identifyCollarDetected": { "placeholders": { "name": {} } },
+  "identifyCollarVeryClose": "Très proche",
+  "identifyCollarClose": "Proche",
+  "identifyCollarFar": "Loin",
+  "identifyCollarNotDetectedTitle": "Aucun collier détecté",
+  "identifyCollarNotDetected": "Vérifiez le numéro, rapprochez-vous du collier et secouez-le pour activer le Bluetooth, puis relancez la recherche.",
+  "identifyCollarRetry": "Relancer le scan",
+  "identifyCollarConfirmAnimal": "C’est l’animal correspondant",
+  "identifyCollarChooseAnimal": "Choisissez l’animal à associer",
+  "identifyCollarNoAnimals": "Aucun animal existant n’est disponible dans la liste.",
+  "identifyCollarAssociationFailed": "Impossible d’associer le collier.",
+  "identifyCollarRetryAssociation": "Réessayer l’association",
+  "identifyCollarPermissionDenied": "L’autorisation Bluetooth est nécessaire pour rechercher le collier.",
+  "identifyCollarPermissionSettings": "L’autorisation Bluetooth est refusée. Autorisez-la dans les réglages de l’application.",
+  "identifyCollarOpenSettings": "Ouvrir les réglages",
+  "identifyCollarSettingsFailed": "Impossible d’ouvrir les réglages de l’application.",
+  "identifyCollarBluetoothOff": "Le Bluetooth est désactivé.",
+  "identifyCollarEnableBluetooth": "Activer le Bluetooth",
+  "identifyCollarBluetoothEnableFailed": "Impossible d’activer le Bluetooth. Activez-le dans les réglages du téléphone.",
+  "identifyCollarScanError": "Le scan Bluetooth a échoué.",
+  "identifyCollarUnsupported": "Ce téléphone ne prend pas en charge le scan Bluetooth requis.",
+  "identifyCollarAssociated": "La photo est enregistrée et le collier est associé à l’animal {animalId}.",
+  "@identifyCollarAssociated": { "placeholders": { "animalId": {} } },
+  "manageUsers": "Gestion des utilisateurs",
+  "usersSubtitle": "Gérez les utilisateurs de votre application",
+  "usersTitle": "Utilisateurs",
+  "usersSearch": "Rechercher un utilisateur...",
+  "usersClientRole": "Client",
+  "usersAccessiblePages": "Pages accessibles",
+  "usersSelectPage": "Sélectionnez au moins une page accessible.",
+  "usersNotificationsBackendUnsupported": "Le serveur ne prend pas encore en charge la page Notifications. Décochez-la ou mettez le serveur à jour.",
+  "usersBackendRequiresAge": "Le backend doit être mis à jour : il exige encore le champ « âge », supprimé du formulaire.",
+  "usersAdministrators": "Administrateurs",
+  "usersAdministrator": "Administrateur",
+  "usersAdminRole": "Admin",
+  "usersAdd": "Ajouter",
+  "usersDelete": "Supprimer",
+  "usersDeleteTitle": "Supprimer ce compte ?",
+  "usersDeleteMessage": "{name} ne pourra plus se connecter.",
+  "@usersDeleteMessage": { "placeholders": { "name": {} } },
+  "usersEmpty": "Aucun utilisateur pour le moment.\nAppuyez sur « Ajouter » pour créer le premier.",
+  "usersNoAdministrators": "Aucun administrateur.",
+  "usersNoUsers": "Aucun utilisateur.",
+  "usersActions": "Actions",
+  "usersNewUser": "Nouvel utilisateur",
+  "usersNewUserSubtitle": "Créez un accès pour un membre de votre ferme",
+  "usersPagesDescription": "Sélectionnez les fonctionnalités auxquelles cet utilisateur pourra accéder.",
+  "usersCreateUser": "Créer l'utilisateur",
+  "usersPermissionGroupTracking": "Navigation et suivi",
+  "usersPermissionGroupHerd": "Gestion du troupeau",
+  "usersPermissionGroupCommunication": "Communication et notifications",
+  "usersPermissionGroupAssistant": "Assistant IA",
+  "usersPermissionGroupOther": "Autres fonctionnalités",
+  "usersRole": "Rôle",
+  "usersFirstName": "Prénom",
+  "usersLoginNameHint": "Nom affiché aux autres utilisateurs",
+  "usersAgeLabel": "Âge",
+  "usersAge": "{age} ans",
+  "@usersAge": { "placeholders": { "age": { "type": "int" } } },
+  "usersResidence": "Lieu de résidence",
+  "usersPhone": "Numéro de téléphone",
+  "usersCinPassword": "CIN (mot de passe)",
+  "usersCinHint": "8 chiffres : il servira de mot de passe",
+  "usersRequiredField": "Champ obligatoire.",
+  "usersAgeRequired": "Âge obligatoire.",
+  "usersAgeRange": "Entre 0 et 120.",
+  "usersPhoneInvalid": "Numéro invalide.",
+  "usersCinInvalid": "Le CIN doit contenir 8 chiffres.",
+  "usersFieldTooLong": "{field} : maximum {limit} caractères.",
+  "@usersFieldTooLong": {
+    "placeholders": {
+      "field": {},
+      "limit": { "type": "int" }
+    }
+  },
+  "usersSaving": "Enregistrement…",
+  "profileTitle": "Profil propriétaire",
+  "profileDescription": "Gérez vos informations personnelles et votre sécurité",
+  "profileSaveChanges": "Enregistrer les modifications",
+  "profileAccountNumber": "Numéro client : {number}",
+  "@profileAccountNumber": { "placeholders": { "number": {} } },
+  "profilePersonalDetails": "Informations personnelles",
+  "profileSecurity": "Sécurité du compte",
+  "profilePasswordChangeHint": "Laissez les champs vides pour conserver le mot de passe actuel.",
+  "profileCurrentPassword": "Mot de passe actuel",
+  "profileNewPassword": "Nouveau mot de passe",
+  "profileConfirmPassword": "Confirmer le nouveau mot de passe",
+  "profileNameInvalid": "Le nom doit contenir au moins 2 caractères.",
+  "profileCurrentPasswordRequired": "Saisissez le mot de passe actuel.",
+  "profileNewPasswordInvalid": "Le nouveau mot de passe doit contenir au moins 8 caractères.",
+  "profilePasswordMismatch": "Les mots de passe ne correspondent pas.",
+  "profilePasswordIncorrect": "Le mot de passe actuel est incorrect.",
+  "profilePasswordFieldsRequired": "Saisissez le mot de passe actuel et le nouveau mot de passe.",
+  "profileDuplicateName": "Un compte avec ce nom existe déjà pour ce client.",
+  "profileSaved": "Profil enregistré.",
+  "profilePasswordSaved": "Profil et mot de passe enregistrés. Les autres appareils devront se reconnecter.",
+  "profileSaveFailed": "Impossible d’enregistrer le profil. Vérifiez votre connexion puis réessayez.",
+  "profileClientUnavailable": "Le profil propriétaire est indisponible.",
+  "mapTab": "Carte",
+  "weatherTitle": "Météo aujourd’hui",
+  "weatherMenuDescription": "Consultez la météo du jour près de vous.",
+  "weatherSubtitle": "Conditions actuelles et prévisions du jour selon votre position.",
+  "weatherEnableDescription": "Activez la localisation pour obtenir la météo près de vous.",
+  "weatherLocationDisclosure": "Votre position est transmise à Open-Meteo pour récupérer les prévisions. Elle n’est pas enregistrée dans l’application.",
+  "weatherEnableGps": "Activer la localisation",
+  "weatherLoading": "Localisation et chargement de la météo…",
+  "weatherGpsDisabled": "La localisation du téléphone est désactivée.",
+  "weatherPermissionDenied": "L’autorisation de localisation a été refusée. Vous pouvez réessayer.",
+  "weatherPermissionBlocked": "L’autorisation est bloquée. Autorisez la localisation dans les réglages de l’application.",
+  "weatherLocationUnavailable": "La position actuelle est indisponible. Vérifiez le signal GPS puis réessayez.",
+  "weatherNetworkError": "Connexion impossible. Vérifiez votre réseau puis réessayez.",
+  "weatherApiError": "Le service météo est momentanément indisponible.",
+  "weatherDataError": "Les données reçues du service météo sont invalides.",
+  "weatherSettingsError": "Impossible d’ouvrir les réglages de localisation.",
+  "weatherOpenGpsSettings": "Activer dans les réglages",
+  "weatherOpenAppSettings": "Ouvrir les réglages de l’application",
+  "weatherTryAgain": "Réessayer",
+  "weatherRefresh": "Actualiser",
+  "weatherUpdatedAt": "Mis à jour à {time}",
+  "@weatherUpdatedAt": { "placeholders": { "time": {} } },
+  "weatherFeelsLike": "Ressenti {temperature}",
+  "@weatherFeelsLike": { "placeholders": { "temperature": {} } },
+  "weatherHumidity": "Humidité",
+  "weatherWind": "Vent",
+  "weatherPrecipitation": "Précipitations",
+  "weatherDailyRange": "Max / min aujourd’hui",
+  "weatherClear": "Ciel dégagé",
+  "weatherPartlyCloudy": "Partiellement nuageux",
+  "weatherOvercast": "Couvert",
+  "weatherFog": "Brouillard",
+  "weatherDrizzle": "Bruine",
+  "weatherRain": "Pluie",
+  "weatherSnow": "Neige",
+  "weatherShowers": "Averses",
+  "weatherThunderstorm": "Orage",
+  "weatherUnknown": "Conditions variables",
+  "assistantTitle": "Assistant de la ferme",
+  "assistantMenuDescription": "Posez des questions sur les statistiques de votre ferme.",
+  "assistantWelcome": "Je peux répondre à vos questions sur les statistiques de votre ferme, comme le nombre d’animaux par espèce, par type ou par âge.",
+  "assistantExamplesTitle": "Essayez une question",
+  "assistantExampleAnimals": "Combien d’animaux sont enregistrés ?",
+  "assistantExampleCattle": "Combien de vaches ont moins de 2 ans ?",
+  "assistantExampleUsers": "Combien d’employés sont enregistrés ?",
+  "assistantPrivacyTitle": "Données et confidentialité",
+  "assistantPrivacyNotice": "Vos derniers messages et les statistiques agrégées de la ferme (sans noms ni identifiants) sont envoyés à Google Gemini. Avec l’offre gratuite, Google peut utiliser ces contenus pour améliorer ses services et des examinateurs peuvent les consulter. N’envoyez aucune donnée personnelle, sensible ou confidentielle. L’application ne conserve pas la conversation.",
+  "assistantInputHint": "Posez une question sur votre ferme…",
+  "assistantSend": "Envoyer",
+  "assistantThinking": "L’assistant prépare sa réponse…",
+  "assistantError": "L’assistant est momentanément indisponible. Réessayez.",
+  "assistantNotConfigured": "L’assistant IA n’est pas configuré. L’administrateur doit vérifier la configuration Gemini du serveur.",
+  "assistantInvalidKey": "La clé ou la requête Gemini est invalide. L’administrateur doit vérifier la configuration du serveur.",
+  "assistantQuota": "Le quota ou la limite de requêtes Gemini est atteint. Réessayez plus tard.",
+  "assistantModelMissing": "Le modèle Gemini configuré est introuvable. L’administrateur doit vérifier son nom.",
+  "assistantBackendMissing": "Le backend ne reconnaît pas encore l’assistant IA. Il doit être mis à jour.",
+  "assistantNetworkError": "Connexion impossible. Vérifiez votre réseau puis réessayez.",
+  "assistantInvalidResponse": "La réponse reçue est invalide. Réessayez.",
+  "assistantRetry": "Réessayer",
+  "navigationShow": "Afficher la navigation",
+  "navigationHide": "Masquer la navigation",
+  "navigationMore": "Plus",
+  "herdsTab": "Troupeaux",
+  "alertsTab": "Alertes",
+  "animalsTab": "Animaux",
+  "historyTab": "Historique",
+  "workTimeTab": "Temps de travail",
+  "workTimeTitle": "Mon temps de travail",
+  "workTimeSubtitle": "Suivez votre activité quotidienne.",
+  "workDay": "Journée",
+  "workDayNotStarted": "Aucune journée de travail en cours.",
+  "workDayActiveSince": "Journée commencée à",
+  "workStartDay": "Débuter ma journée",
+  "workFinishDay": "Terminer ma journée",
+  "workDayStarted": "Journée démarrée.",
+  "workDayFinished": "Journée terminée.",
+  "workTasks": "Tâches",
+  "workTaskName": "Nom de la tâche",
+  "workTaskHint": "Ex. : soins aux animaux",
+  "workStartTask": "Débuter une tâche",
+  "workFinishTask": "Terminer la tâche",
+  "workTaskActiveSince": "Tâche en cours depuis",
+  "workStartDayFirst": "Débutez votre journée pour enregistrer une tâche.",
+  "workNoActiveTask": "Aucune tâche en cours.",
+  "workTasksToday": "Tâches enregistrées",
+  "workTaskStarted": "Tâche démarrée.",
+  "workTaskFinished": "Tâche terminée.",
+  "workHours": "h",
+  "workMinutes": "min",
+  "workOffline": "Hors connexion : les actions seront synchronisées au retour du réseau.",
+  "workPending": "{count} événement(s) en attente de synchronisation.",
+  "@workPending": { "placeholders": { "count": { "type": "int" } } },
+  "workEventSavedOffline": "Action enregistrée hors connexion.",
+  "workAdminTitle": "Temps de travail des utilisateurs",
+  "salaryPageTitle": "Salaires",
+  "salaryPageDescription": "Définissez un tarif horaire et consultez les montants calculés selon les heures travaillées.",
+  "salarySelectUser": "Choisir un utilisateur",
+  "salaryHourlyRate": "Tarif horaire",
+  "salaryHourlyRateHint": "Ex. 8,500",
+  "salarySaveRate": "Enregistrer le tarif",
+  "salaryRateSaved": "Tarif horaire enregistré.",
+  "salaryRateInvalid": "Saisissez un montant valide supérieur à zéro.",
+  "salaryRateNotSet": "Aucun tarif horaire n’est défini pour cet utilisateur.",
+  "salaryPeriod": "Période du {start} au {end}",
+  "@salaryPeriod": { "placeholders": { "start": {}, "end": {} } },
+  "salaryTotal": "Salaire total estimé",
+  "salaryDaily": "Détail par jour",
+  "salaryDailyAmount": "Salaire : {amount}",
+  "@salaryDailyAmount": { "placeholders": { "amount": {} } },
+  "salaryNoUsers": "Aucun utilisateur disponible pour calculer les salaires.",
+  "salaryLoadError": "Impossible de charger les salaires.",
+  "workPresenceTitle": "Présence des utilisateurs",
+  "workPresenceDescription": "La présence GPS est vérifiée toutes les 10 minutes uniquement pendant une journée active. Le serveur conserve l’état de présence, pas les coordonnées précises.",
+  "workPresenceZoneMissing": "Le propriétaire doit définir le centre de la ferme depuis son appareil, sur place.",
+  "workPresenceSetZone": "Définir le centre depuis ma position",
+  "workPresenceRadius": "Rayon de la zone de travail (m)",
+  "workPresenceRadiusInvalid": "Le rayon doit être compris entre 30 et 5 000 mètres.",
+  "workPresenceZoneSaved": "La zone de travail a été enregistrée.",
+  "workPresenceStatusInside": "Dans la ferme",
+  "workPresenceStatusOutside": "Hors de la ferme",
+  "workPresenceStatusUnverified": "Présence non vérifiée",
+  "workPresenceStatusNotWorking": "Pas de journée active",
+  "workPresenceStatusZoneMissing": "Zone non configurée",
+  "workPresenceStatusLowAccuracy": "Précision insuffisante",
+  "workPresenceLastCheck": "Dernière vérification",
+  "workPresenceTask": "Tâche déclarée : {task}",
+  "@workPresenceTask": { "placeholders": { "task": { "type": "String" } } },
+  "workPresenceNoEmployees": "Aucun utilisateur à superviser.",
+  "workPresenceRequestAdminDescription": "Touchez un utilisateur pour lui envoyer une demande. Sa position sera transmise uniquement après son accord.",
+  "workPresenceRequestTitle": "Demande de partage de position",
+  "workPresenceRequestDescription": "Votre administrateur vous demande de partager votre position actuelle. Si vous acceptez, une seule position sera envoyée et visible sur la carte pendant 15 minutes.",
+  "workPresenceRequestAccept": "Partager ma position",
+  "workPresenceRequestDecline": "Refuser la demande",
+  "workPresenceRequestSent": "Votre position a été envoyée à l’administrateur.",
+  "workPresenceRequestDeclined": "Vous avez refusé la demande de position.",
+  "workPresenceRequestSentAdmin": "Demande envoyée. La position sera visible après l’accord de l’utilisateur.",
+  "workPresenceRequestPending": "Demande envoyée : en attente de réponse",
+  "workPresenceRequestReceived": "Position partagée après accord",
+  "workPresenceRequestRefused": "Demande refusée",
+  "workPresenceViewMap": "Afficher la position sur la carte",
+  "workPresenceTrackingActive": "La vérification GPS est active pendant cette journée de travail.",
+  "workPresenceTrackingUnavailable": "Présence non vérifiée : le suivi GPS n’est pas actif.",
+  "workPresenceResumeTracking": "Reprendre le suivi GPS",
+  "workPresencePermission": "Autorisez la localisation pendant l’utilisation de l’application.",
+  "workPresenceBackgroundPermission": "Autorisez la localisation en arrière-plan pour vérifier la présence pendant que l’application est fermée.",
+  "workPresenceLocationUnavailable": "Position indisponible. Activez le GPS et réessayez.",
+  "workPresenceOpenLocationSettings": "Ouvrir les réglages de localisation",
+  "workPresenceLocationImprecise": "La position GPS est trop imprécise. Activez la localisation précise et réessayez dans une zone dégagée.",
+  "workPresenceMockLocation": "Une position simulée ne peut pas définir la zone de la ferme.",
+  "workPresenceZoneDescription": "Cette zone est distincte de celle des animaux. Seul l’état « dans la ferme / hors de la ferme » est transmis à la supervision.",
+  "workPresenceServiceUnavailable": "Le suivi de présence n’a pas pu démarrer.",
+  "workPresenceAndroidOnly": "Le suivi de présence est actuellement disponible sur Android.",
+  "workStatsPeriod": "Durées déclarées sur les 30 derniers jours",
+  "workStatsEmpty": "Aucune activité enregistrée sur cette période.",
+  "workStatsError": "Impossible de charger les statistiques.",
+  "workDaysCount": "{count} jour(s)",
+  "@workDaysCount": { "placeholders": { "count": { "type": "int" } } },
+  "settingsTab": "Réglages",
+  "account": "Compte",
+  "toggleBackgroundImage": "Atténuer l’image de fond",
+  "showBackgroundImage": "Afficher l’image en couleurs",
+  "disconnect": "Se déconnecter",
+  "login": "Connexion",
+  "register": "Inscription",
+  "start": "Commencer",
+  "authorizedAccess": "Accès réservé aux comptes autorisés",
+  "authConnecting": "Connexion au serveur…",
+  "authWelcome": "Bienvenue",
+  "authCreateMainAccount": "Créer le compte principal",
+  "authFirstAccountDescription": "Aucun compte n’existe encore. Ce compte sera le client propriétaire de cet espace : il pourra ajouter des utilisateurs et choisir leurs pages accessibles.",
+  "authLoginDescription": "Connectez-vous pour accéder au suivi de votre troupeau.",
+  "loginFarmCode": "Code de la ferme (8 chiffres)",
+  "loginLinkFarm": "Associer une ferme",
+  "loginChangeFarm": "Changer de ferme associée",
+  "loginLink": "Associer",
+  "authName": "Nom",
+  "authEnterName": "Entrez votre nom",
+  "authNameRequired": "Le nom est obligatoire.",
+  "authMinNameLength": "Au moins 2 caractères.",
+  "authPassword": "Mot de passe",
+  "authPasswordRequired": "Le mot de passe est obligatoire.",
+  "authMinPasswordLength": "Au moins 8 caractères.",
+  "authConfirmPassword": "Confirmer le mot de passe",
+  "authPasswordsMismatch": "Les mots de passe diffèrent.",
+  "authShowPassword": "Afficher",
+  "authHidePassword": "Masquer",
+  "authCreateAccount": "Créer le compte",
+  "authNetworkError": "Connexion impossible. Vérifiez votre réseau puis réessayez.",
+  "authInvalidInformation": "Certaines informations sont invalides.",
+  "authServerError": "Erreur serveur ({statusCode}).",
+  "@authServerError": { "placeholders": { "statusCode": { "type": "int" } } },
+  "roleTitle": "Le rôle de l'application",
+  "appRoleDescription": "Traceur vous permet de localiser vos animaux en temps réel, de surveiller leurs déplacements et d'être alerté dès qu'un animal quitte la zone autorisée.",
+  "trackingByGps": "SUIVI DU TROUPEAU PAR GPS",
+  "configuration": "CONFIGURATION",
+  "liveLocation": "Localisation en direct",
+  "liveLocationDescription": "Visualisez la position de chaque animal sur la carte, en temps réel.",
+  "securityZone": "Zone de sécurité",
+  "securityZoneDescription": "Définissez un périmètre autour du pâturage pour garder le troupeau sous contrôle.",
+  "instantAlerts": "Alertes instantanées",
+  "instantAlertsDescription": "Soyez prévenu immédiatement en cas de sortie de zone ou d'anomalie.",
+  "routeHistory": "Historique des trajets",
+  "routeHistoryDescription": "Consultez les déplacements passés pour mieux comprendre le comportement du troupeau.",
+  "herdMonitoring": "Surveillance du troupeau",
+  "herdMonitoringDescription": "Personnalisez les seuils et les alertes selon vos besoins.",
+  "availableParameters": "{count} paramètres disponibles",
+  "@availableParameters": { "placeholders": { "count": {} } },
+  "loadingParameters": "Chargement des paramètres…",
+  "loadingImpossible": "Chargement impossible",
+  "retry": "Réessayer",
+  "saveParameters": "Enregistrer les paramètres",
+  "settingsLanguageSection": "Langue",
+  "languageToggleHint": "Choisissez votre langue préférée",
+  "settingsSubtitle": "Personnalisez votre expérience et le suivi de votre troupeau",
+  "settingsAppearanceTitle": "Apparence",
+  "settingsAppearanceDescription": "Choisissez le mode d’affichage de l’application.",
+  "settingsThemeLight": "Clair",
+  "settingsThemeDark": "Sombre",
+  "settingsThresholdsTitle": "SURVEILLANCE ET SEUILS D’ALERTE",
+  "distanceAlertSection": "Alertes de distance",
+  "distanceAlertSectionDescription": "Détectez les animaux qui s’éloignent au-delà de la distance définie.",
+  "parameterGroupingDistance": "Distance de regroupement",
+  "parameterGroupingDistanceDescription": "Deux animaux plus proches que cette distance sont dans le même groupe.",
+  "parameterMaximumDistance": "Éloignement maximal",
+  "parameterMaximumDistanceDescription": "Au-delà de cette distance du troupeau, l’animal est considéré comme isolé.",
+  "parameterMinimumHerdSize": "Taille minimale du troupeau",
+  "parameterMinimumHerdSizeDescription": "Nombre minimum d’animaux pour former un troupeau.",
+  "parameterMaximumSpeed": "Vitesse maximale",
+  "parameterMaximumSpeedDescription": "Au-dessus de cette vitesse, un dépassement est détecté.",
+  "parameterImmobilityDuration": "Durée d’immobilité",
+  "parameterImmobilityDurationDescription": "Temps sans déplacement avant de déclencher une alerte.",
+  "parameterCollarSignalDelay": "Délai sans signal du collier",
+  "parameterCollarSignalDelayDescription": "Temps sans nouvelle donnée avant de déclencher une alerte.",
+  "herdGroupingSection": "Regroupement du troupeau",
+  "herdGroupingSectionDescription": "Comment les animaux sont regroupés et suivis.",
+  "speedAndImmobilitySection": "Vitesse et immobilité",
+  "speedAndImmobilitySectionDescription": "Seuils de vitesse et de repos des animaux.",
+  "collarSignalSection": "Signal du collier",
+  "collarSignalSectionDescription": "Surveillance du signal envoyé par le collier.",
+  "settingsLoadError": "Impossible de charger les paramètres. Vérifiez votre connexion, puis réessayez.",
+  "settingsSaveSuccess": "Les paramètres ont bien été enregistrés.",
+  "settingsSaveError": "Enregistrement impossible. Vérifiez votre connexion puis réessayez.",
+  "notificationsTitle": "Notifications",
+  "notificationsControlCenter": "CENTRE DE CONTRÔLE",
+  "notificationsSubtitle": "Restez informé de votre troupeau",
+  "notificationsDescription": "Surveillez les alertes de votre troupeau pendant la durée choisie.",
+  "monitoringDurationLabel": "Durée de surveillance",
+  "monitoringStart": "Activer la surveillance",
+  "monitoringStop": "Arrêter la surveillance",
+  "monitoringActive": "Surveillance active",
+  "monitoringInactive": "Surveillance inactive",
+  "monitoringStatusLoading": "Chargement",
+  "monitoringStatusActive": "Active",
+  "monitoringStatusInactive": "Inactive",
+  "monitoringStatusError": "Erreur",
+  "monitoringRunningDescription": "Les alertes sont vérifiées toutes les 30 secondes, pendant la durée choisie. Une connexion Internet est nécessaire.",
+  "monitoringPermissionDenied": "Autorisez les notifications dans Android pour recevoir les alertes.",
+  "monitoringOperationError": "Impossible de modifier la surveillance des alertes.",
+  "messagesNotifications": "Notifications de messages",
+  "messagesNotificationsDescription": "Recevez une notification à l’arrivée d’un nouveau message, même si l’application est fermée.",
+  "messagesNotificationsEnabled": "Notifications de messages activées.",
+  "messagesNotificationsDisabled": "Notifications de messages désactivées.",
+  "notificationsPermissionRequired": "Autorisez les notifications dans les réglages Android pour continuer.",
+  "notificationDurationMinutes": "{minutes} min",
+  "@notificationDurationMinutes": { "placeholders": { "minutes": { "type": "int" } } },
+  "notificationDurationHours": "{hours} h",
+  "@notificationDurationHours": { "placeholders": { "hours": { "type": "int" } } },
+  "settingsUnexpectedError": "Une erreur est survenue.",
+  "settingsServerError": "Le serveur a répondu avec le code {statusCode}.",
+  "@settingsServerError": { "placeholders": { "statusCode": { "type": "int" } } },
+  "settingsInvalidValue": "{label} : saisissez une valeur valide.",
+  "@settingsInvalidValue": { "placeholders": { "label": {} } },
+  "requiredField": "Obligatoire.",
+  "integerRequired": "Nombre entier requis.",
+  "numberRequired": "Nombre requis.",
+  "settingsSaving": "Enregistrement…",
+  "settingsChangesApplied": "Les changements sont appliqués après leur enregistrement.",
+  "languageFrenchOption": "Français",
+  "languageArabicOption": "العربية",
+  "close": "Fermer",
+  "countAlerts": "{count} en alerte",
+  "@countAlerts": { "placeholders": { "count": {} } },
+  "searchAnimalsAndCoordinates": "Rechercher un animal ou des coordonnées",
+  "zoneLabel": "Zone : {name}",
+  "@zoneLabel": { "placeholders": { "name": {} } },
+  "unknownZone": "pâturage",
+  "positionLive": "Position en direct",
+  "collarNoSignal": "Collier sans signal",
+  "alertActive": "Alerte active",
+  "largestGroupTitle": "Le plus grand groupe",
+  "herdGroupLabel": "Grand troupeau",
+  "smallHerdLabel": "Petit troupeau {number}",
+  "@smallHerdLabel": { "placeholders": { "number": {} } },
+  "isolatedCow": "Vache isolée · {id}",
+  "@isolatedCow": { "placeholders": { "id": {} } },
+  "settingsTitle": "Réglages",
+  "languageSection": "Langue",
+  "save": "Enregistrer",
+  "cancel": "Annuler",
+  "countAnimals": "{count} animaux",
+  "@countAnimals": { "placeholders": { "count": {} } },
+  "onlineStatus": "En ligne",
+  "offlineStatus": "Hors ligne",
+  "alertsTitle": "Alertes",
+  "alertsMonitoring": "Surveillance du troupeau",
+  "alertsToHandle": "Alertes à traiter",
+  "alertsToHandleMessage": "Les alertes se mettent à jour en direct.",
+  "active": "Active",
+  "information": "Information",
+  "alertSection": "Alertes",
+  "infoSection": "Information",
+  "noAlertsActive": "Aucune alerte active",
+  "noAlertsMessage": "Votre troupeau est sous surveillance. Les nouvelles alertes apparaîtront ici.",
+  "connectionInterrupted": "Connexion interrompue",
+  "connectionInterruptedMessage": "La connexion est interrompue. Les alertes apparaîtront lorsque la connexion sera rétablie.",
+  "animalLeftHerd": "Cet animal s'est éloigné du reste du troupeau",
+  "animalOutsidePasture": "Cet animal est sorti du pâturage",
+  "animalAtDistanceFromLimit": "Il se trouve à {distance} m de la limite.",
+  "@animalAtDistanceFromLimit": { "placeholders": { "distance": {} } },
+  "animalInactive": "Cet animal n'a presque pas bougé depuis longtemps. Vérifiez qu'il n'est pas blessé ou malade.",
+  "abnormalMovement": "Cet animal se déplace plus vite ou plus loin que d'habitude.",
+  "collarSilent": "Le collier n'envoie plus de signal. Vérifiez la batterie ou la couverture réseau.",
+  "abnormalBehavior": "Le comportement de cet animal a changé par rapport à ses habitudes.",
+  "noDetailProvided": "Aucun détail fourni.",
+  "dateUnavailable": "Date non disponible",
+  "lstmPageTitle": "Mouvements inhabituels du troupeau",
+  "lstmPageSubtitle": "Surveillance automatique du troupeau",
+  "lstmEventTitle": "Mouvement inhabituel du troupeau",
+  "lstmExpectedPosition": "Position attendue",
+  "lstmActualPosition": "Position réelle",
+  "lstmDistanceLabel": "Écart : {distance}",
+  "@lstmDistanceLabel": { "placeholders": { "distance": {} } },
+  "lstmMeters": "{distance} m",
+  "@lstmMeters": { "placeholders": { "distance": { "type": "int" } } },
+  "lstmKilometers": "{distance} km",
+  "@lstmKilometers": { "placeholders": { "distance": {} } },
+  "lstmMovementDescription": "D’après les déplacements habituels du troupeau, son centre devait se trouver au point bleu. Il est détecté au point rouge, à environ {distance}.",
+  "@lstmMovementDescription": { "placeholders": { "distance": {} } },
+  "lstmAdviceStrong": "Ce déplacement du troupeau est très inhabituel : nous vous conseillons de vérifier sa situation.",
+  "lstmAdviceMarked": "Ce déplacement du troupeau est inhabituel : une vérification est conseillée.",
+  "lstmAdviceModerate": "Ce déplacement du troupeau est un peu inhabituel : à surveiller.",
+  "lstmLegacyPositionUnavailable": "Les positions de cette ancienne alerte ne sont pas disponibles. Les prochaines alertes afficheront la carte.",
+  "lstmTodayAt": "Aujourd’hui à {time}",
+  "@lstmTodayAt": { "placeholders": { "time": {} } },
+  "lstmYesterdayAt": "Hier à {time}",
+  "@lstmYesterdayAt": { "placeholders": { "time": {} } },
+  "lstmDateAt": "{day}/{month}/{year} à {time}",
+  "@lstmDateAt": {
+    "placeholders": {
+      "day": {},
+      "month": {},
+      "year": { "type": "int" },
+      "time": {}
+    }
+  },
+  "lstmLoadError": "Impossible de charger les données. Vérifiez la connexion puis réessayez.",
+  "lstmNoEvents": "Aucun mouvement inhabituel du troupeau",
+  "lstmNoEventsMessage": "Le troupeau semble se déplacer normalement. Les nouvelles alertes apparaîtront ici.",
+  "startedAt": "Début ·",
+  "viewActivityHistory": "Voir l'historique d'activité",
+  "animalNotIdentified": "Animal non identifié",
+  "unknownAlert": "Alerte",
+  "animalSeparatedFromGroup": "animal est actuellement séparé du groupe",
+  "animalsSeparatedFromGroup": "animaux sont actuellement séparés du groupe",
+  "alertTypeOutOfZone": "Animal éloigné du troupeau",
+  "alertTypeOutsidePasture": "Animal sorti du pâturage",
+  "alertTypeInactive": "Animal immobile depuis longtemps",
+  "alertTypeUnusualMovement": "Déplacement anormal",
+  "alertTypeCollarSilent": "Collier sans signal",
+  "alertTypeUnusualBehavior": "Comportement inhabituel",
+  "herdOverviewTitle": "Vue d’ensemble des groupes",
+  "herdManagementSubtitle": "Gestion intelligente de vos animaux",
+  "herdConnectionActive": "Suivi connecté",
+  "herdConnectionOffline": "Hors connexion",
+  "herdActiveAnimals": "Animaux actifs",
+  "herdGroupsToWatch": "Groupes à surveiller",
+  "herdAtRisk": "À risque",
+  "herdNoGroupsToWatch": "Aucun groupe n’a dépassé le seuil de distance.",
+  "herdViewAnimals": "Voir les animaux",
+  "waitingForData": "En attente des données",
+  "groupsWillAppearHere": "Les groupes apparaîtront ici dès réception des premières données.",
+  "herdDataIncomplete": "Données de troupeau incomplètes",
+  "grandHerdNotYetDisplayed": "Le grand troupeau ne peut pas encore être affiché. Vérifiez les données reçues.",
+  "noHerdDetected": "Pas encore de troupeau détecté",
+  "groupAppearsWhenEnoughAnimals": "Un groupe apparaîtra lorsqu’il y aura suffisamment d’animaux actifs.",
+  "zoomIn": "Zoom avant",
+  "zoomOut": "Zoom arrière",
+  "centerPasture": "Centrer sur la zone de pâturage",
+  "centerAnimals": "Centrer sur les animaux",
+  "waitingForFirstPositions": "En attente des premières positions…",
+  "trackingConnectionInterrupted": "Connexion au suivi interrompue",
+  "noPositionsAvailable": "Aucune position disponible pour le moment",
+  "noPastureRecorded": "Aucune zone de pâturage enregistrée",
+  "noAnimalMatches": "Aucun animal ne correspond à « {query} »",
+  "@noAnimalMatches": { "placeholders": { "query": {} } },
+  "enterCoordinatesFormat": "Saisissez les coordonnées sous la forme 36.80, 10.18",
+  "invalidCoordinatesExample": "Coordonnées invalides. Exemple : 36.80, 10.18",
+  "pastureName": "Pâturage",
+  "mainPastureName": "Pâturage principal",
+  "automaticModeLabel": "auto",
+  "noGroupsDetected": "aucun groupe détecté",
+  "groupCount": "{count, plural, =0{aucun groupe} one{{count} groupe} other{{count} groupes}}",
+  "@groupCount": { "placeholders": { "count": { "type": "int" } } },
+  "detectedGroups": "GROUPES DÉTECTÉS",
+  "liveTrackedAnimals": "Animaux suivis en direct",
+  "animalInAlert": "Animal en alerte",
+  "alertSuffix": "alerte",
+  "pastureZone": "Zone de pâturage",
+  "distanceToMainHerd": "Trait : distance au grand troupeau",
+  "animalsInGroup": "{count, plural, =0{0 animal} one{1 animal} other{{count} animaux}}",
+  "@animalsInGroup": { "placeholders": { "count": { "type": "int" } } },
+  "animalsOutsideZone": "{count, plural, one{# animal hors de la zone : {ids}} other{# animaux hors de la zone : {ids}}}",
+  "@animalsOutsideZone": { "placeholders": { "count": { "type": "int" }, "ids": {} } },
+  "openStreetMapAttribution": "© les contributeurs d’OpenStreetMap"
+  ,"herdTracking": "SUIVI DU TROUPEAU"
+  ,"currentComposition": "Composition actuelle"
+  ,"herdCompositionDescription": "Retrouvez les groupes et les animaux isolés."
+  ,"isolatedGroups": "Groupes isolés"
+  ,"animalsAlone": "Animaux seuls"
+  ,"animalsInGroupLabel": "Animaux dans le groupe"
+  ,"otherGroups": "Autres groupes"
+  ,"noOtherGroups": "Aucun autre groupe détecté pour le moment."
+  ,"isolatedAnimal": "Animal isolé"
+  ,"smallHerd": "Petit troupeau"
+  ,"distanceUnavailable": "Distance indisponible"
+  ,"distanceFromMainHerd": "À {distance} m du grand troupeau"
+  ,"@distanceFromMainHerd": { "placeholders": { "distance": {} } }
+  ,"thresholdExceeded": "Seuil dépassé"
+  ,"belowThreshold": "Sous le seuil"
+  ,"animalIdsUnavailable": "Identifiants des animaux indisponibles."
+  ,"myHerd": "Mon troupeau"
+  ,"animalTrackingPageTitle": "Suivi des animaux"
+  ,"animalTrackingPageSubtitle": "Consultez et gérez vos animaux"
+  ,"animalListTitle": "Liste des animaux"
+  ,"filterAnimals": "Filtrer les animaux"
+  ,"allAnimals": "Tous"
+  ,"animalTrackingLive": "Suivi des animaux en direct"
+  ,"trackedAnimals": "Animaux suivis"
+  ,"searchAnimalsGroupsTypes": "Rechercher un animal, un groupe ou un type"
+  ,"clearSearch": "Effacer la recherche"
+  ,"cardsView": "Cartes"
+  ,"tableView": "Tableau"
+  ,"animalsHeading": "ANIMAUX"
+  ,"resultCount": "{count, plural, one{{count} résultat} other{{count} résultats}}"
+  ,"@resultCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"identifier": "Identifiant"
+  ,"group": "Groupe"
+  ,"type": "Type"
+  ,"sex": "Sexe"
+  ,"age": "Âge"
+  ,"weight": "Poids"
+  ,"gps": "GPS"
+  ,"lastMeasurement": "Dernière mesure"
+  ,"action": "Action"
+  ,"edit": "Modifier"
+  ,"editInformation": "Modifier les informations"
+  ,"unknownGroup": "Groupe inconnu"
+  ,"addAnimalDetails": "Compléter les informations"
+  ,"animalInfoSaved": "Informations de {id} enregistrées"
+  ,"@animalInfoSaved": { "placeholders": { "id": {} } }
+  ,"animalInfoUnavailable": "Informations des animaux indisponibles."
+  ,"now": "À l’instant"
+  ,"timeAgo": "Il y a {count} {unit}"
+  ,"@timeAgo": { "placeholders": { "count": {}, "unit": {} } }
+  ,"secondsShort": "s"
+  ,"minutesShort": "min"
+  ,"hoursShort": "h"
+  ,"daysShort": "j"
+  ,"gpsUnavailable": "GPS indisponible"
+  ,"animalFeatures": "Caractéristiques de l’animal"
+  ,"typeAndBreed": "Type / race"
+  ,"currentValue": "Valeur actuelle"
+  ,"female": "Femelle"
+  ,"male": "Mâle"
+  ,"yearsUnit": "ans"
+  ,"monthsUnit": "mois"
+  ,"ageYears": "{count, plural, one{{count} an} other{{count} ans}}"
+  ,"@ageYears": { "placeholders": { "count": { "type": "int" } } }
+  ,"ageMonths": "{count} mois"
+  ,"invalidNumber": "Nombre invalide"
+  ,"ageRangeError": "Entre 0 et 480 mois"
+  ,"weightRangeError": "Entre 1 et 1500 kg"
+  ,"saveFailed": "Enregistrement impossible."
+  ,"cancel": "Annuler"
+  ,"save": "Enregistrer"
+  ,"waitingPositions": "En attente des positions…"
+  ,"trackingOffline": "Suivi hors ligne"
+  ,"noAnimalFound": "Aucun animal trouvé"
+  ,"animalsAppearOnGps": "Les animaux apparaîtront ici dès la prochaine mise à jour GPS."
+  ,"connectionInterruptedAnimals": "La connexion est interrompue. Les positions réapparaîtront à la reconnexion."
+  ,"tryDifferentSearch": "Essayez un autre identifiant, groupe ou type."
+  ,"resetSearch": "Réinitialiser la recherche"
+  ,"speciesCattle": "Vaches"
+  ,"speciesSheep": "Moutons"
+  ,"speciesHorses": "Chevaux"
+  ,"breedHolstein": "Prim’Holstein (Pie-noire)"
+  ,"breedBrownSwiss": "Brune des Alpes (Brune)"
+  ,"breedTarentaise": "Tarentaise (Tarasconnaise)"
+  ,"breedMontbeliarde": "Montbéliarde"
+  ,"breedNormande": "Normande"
+  ,"breedRedPied": "Pie Rouge"
+  ,"breedJersey": "Jersiaise"
+  ,"breedAtlasBrown": "Brune de l’Atlas (vache locale / « Arbi »)"
+  ,"breedCapBonBlonde": "Blonde du Cap-Bon"
+  ,"breedCrossbred": "Races croisées"
+  ,"breedBarbarine": "Barbarine (« Arbi »)"
+  ,"breedFineTail": "Queue Fine de l’Ouest (« Gharbi »)"
+  ,"breedThibar": "Noire de Thibar"
+  ,"breedSiciloSarde": "Sicilo-Sarde"
+  ,"breedCherki": "Cherki (hybride)"
+  ,"breedBarb": "Barbe (Barbe tunisien)"
+  ,"breedArabian": "Pur-Sang Arabe"
+  ,"breedArabBarb": "Arabe-Barbe"
+  ,"breedMogodsPony": "Poney des Mogods"
+  ,"breedThoroughbred": "Pur-Sang (Anglais)"
+  ,"historyTitle": "Historique d’activité"
+  ,"recentAnimalActivity": "Suivi récent de vos animaux"
+  ,"searchAnimalId": "Rechercher par ID (ex : cow01)"
+  ,"clear": "Effacer"
+  ,"yourAnimals": "Vos animaux"
+  ,"selectAnimalForActivity": "Sélectionnez un animal pour consulter son activité."
+  ,"viewActivityForSevenDays": "Voir l’activité sur 7 jours"
+  ,"noHistoryAnimals": "Aucun animal disponible pour l’historique."
+  ,"noSearchResults": "Aucun résultat"
+  ,"noAnimalToDisplay": "Aucun animal à afficher"
+  ,"noAnimalMatchesSearch": "Aucun animal ne correspond à « {query} »."
+  ,"@noAnimalMatchesSearch": { "placeholders": { "query": {} } }
+  ,"lstmAnalysisTitle": "Analyse d’activité par LSTM"
+  ,"purposeOfPage": "À quoi sert cette page ?"
+  ,"lstmExplanation": "Cette page rassemble l’historique d’activité de chaque animal. Les données du collier (position GPS et mouvements) sont analysées par un modèle LSTM, un réseau de neurones conçu pour comprendre des séquences dans le temps : il ne regarde pas une mesure isolée, mais la façon dont le comportement évolue d’heure en heure."
+  ,"collection": "Collecte"
+  ,"collarSendsMovement": "Le collier envoie régulièrement la position et les mouvements de l’animal."
+  ,"lstmAnalysis": "Analyse LSTM"
+  ,"modelStudiesData": "Le modèle étudie l’enchaînement des données pour reconnaître l’activité : repos, marche, course…"
+  ,"result": "Résultat"
+  ,"historyHighlightsBehavior": "L’historique met en évidence les comportements inhabituels pour vous permettre de réagir plus tôt."
+  ,"historyAnalysisTooltip": "Analyse LSTM : mouvements agités"
+  ,"aiAnalysis": "Analyse IA"
+  ,"historyPeriod": "Période à consulter"
+  ,"historyPeriodHint": "Choisissez le nombre de derniers jours à afficher"
+  ,"dayShort": "j"
+  ,"dayCount": "{count, plural, one{{count} jour} other{{count} jours}}"
+  ,"@dayCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"loadingHistory": "Chargement de l’historique…"
+  ,"errorOccurred": "Une erreur est survenue."
+  ,"noMeasurementForAnimal": "Aucune mesure disponible pour cet animal."
+  ,"analysisServiceUnavailable": "Le service d’analyse est momentanément indisponible."
+  ,"historyNetworkError": "Impossible de joindre le serveur. Vérifiez votre connexion, ou réessayez plus tard : le service d’analyse peut être en erreur pour cet animal."
+  ,"invalidHistoryPeriod": "La période demandée est invalide."
+  ,"historyLoadError": "Une erreur est survenue lors du chargement."
+  ,"historyUnavailable": "Historique indisponible"
+  ,"retry": "Réessayer"
+  ,"insufficientAiReference": "Référence IA insuffisante"
+  ,"insufficientHistoryExplanation": "Le modèle n’a pas assez de points de référence pour calculer un rythme habituel."
+  ,"activityChartTitle": "Activité de l’animal"
+  ,"noDataYet": "Pas encore de données"
+  ,"noActivityForAnimal": "Aucune activité à afficher pour cet animal."
+  ,"noActivityData": "Aucune donnée d’activité à afficher."
+  ,"normalActivity": "Normal"
+  ,"calmerThanUsual": "Plus calme que d’habitude"
+  ,"moreActiveThanUsual": "Plus actif que d’habitude"
+  ,"usualRhythmAi": "Rythme habituel (IA)"
+  ,"noMeasurement": "Aucune"
+  ,"calm": "Calme"
+  ,"active": "Actif"
+  ,"measured": "Mesuré"
+  ,"partial": "Partiel"
+  ,"noMeasurementThisDay": "aucune mesure ce jour-là"
+  ,"usualActivity": "activité normale"
+  ,"noReferenceForComparison": "pas encore de référence pour comparer"
+  ,"incompleteDayNoEvaluation": "journée incomplète ({hours} h de mesures) : pas d’évaluation"
+  ,"@incompleteDayNoEvaluation": { "placeholders": { "hours": {} } }
+  ,"calmerThanUsualLong": "plus calme que d’habitude"
+  ,"moreActiveThanUsualLong": "plus actif que d’habitude"
+  ,"daysMondayShort": "lun."
+  ,"daysTuesdayShort": "mar."
+  ,"daysWednesdayShort": "mer."
+  ,"daysThursdayShort": "jeu."
+  ,"daysFridayShort": "ven."
+  ,"daysSaturdayShort": "sam."
+  ,"daysSundayShort": "dim."
+  ,"usualStepsTooltip": "Habituel : {steps} pas"
+  ,"@usualStepsTooltip": { "placeholders": { "steps": {} } }
+  ,"stepCount": "{steps} pas"
+  ,"@stepCount": { "placeholders": { "steps": {} } }
+  ,"historyIncompleteDay": "Données manquantes"
+  ,"messengerTab": "Messages"
+  ,"messengerTitle": "Messagerie"
+  ,"messengerSearch": "Rechercher une conversation"
+  ,"messengerAll": "Tout"
+  ,"messengerPrivate": "Privés"
+  ,"messengerGroups": "Groupes"
+  ,"messengerNewConversation": "Nouvelle conversation"
+  ,"messengerNewDiscussion": "Nouvelle discussion"
+  ,"messengerCreateGroup": "Créer un groupe"
+  ,"messengerChoosePeople": "Choisir les participants"
+  ,"messengerGroupName": "Nom du groupe"
+  ,"messengerMembers": "participants"
+  ,"messengerNoConversations": "Aucune conversation pour le moment."
+  ,"messengerNoConversationsDescription": "Vos conversations apparaîtront ici."
+  ,"messengerNoSearchResults": "Aucun résultat trouvé"
+  ,"messengerRecentContacts": "Contacts récents"
+  ,"messengerNoUsers": "Aucun autre utilisateur n’est disponible."
+  ,"messengerLoadingError": "Impossible de charger les conversations."
+  ,"messengerRetry": "Réessayer"
+  ,"messengerMessageHint": "Écrire un message…"
+  ,"messengerSend": "Envoyer"
+  ,"messengerNoMessages": "Envoyez le premier message."
+  ,"messengerYou": "Vous"
+  ,"messengerCancel": "Annuler"
+  ,"messengerCreate": "Créer"
+  ,"messengerContinue": "Continuer"
+  ,"messengerSelectOne": "Sélectionnez au moins un utilisateur."
+  ,"messengerGroupNameRequired": "Saisissez le nom du groupe."
+  ,"messengerAddMembers": "Ajouter des participants"
+  ,"messengerGroupCreated": "Groupe créé"
+  ,"messengerConnectionError": "La messagerie est momentanément indisponible."
+  ,"messengerMessageError": "Le message n’a pas pu être envoyé."
+  ,"messengerDeleteMessage": "Supprimer le message"
+  ,"messengerDeleteForMe": "Supprimer pour moi"
+  ,"messengerDeleteForEveryone": "Supprimer pour tout le monde"
+  ,"messengerMessageDeleted": "Ce message a été supprimé."
+  ,"messengerToday": "Aujourd’hui"
+  ,"editAnimalPhoto": "Modifier la photo"
+  ,"animalPhotoUpdated": "Photo de {id} mise à jour"
+  ,"@animalPhotoUpdated": { "placeholders": { "id": {} } }
+  ,"animalPhotoUpdateFailed": "Impossible d’enregistrer la photo."
+  ,"animalPhotoBackendNeedsUpdate": "Le backend doit être mis à jour pour accepter les photos. Réessayez après son déploiement."
+  ,"animalPhotoSavedOffline": "Photo enregistrée sur cet appareil ; elle sera synchronisée au retour du réseau."
+  ,"healthTab": "Santé"
+  ,"healthTitle": "Santé des animaux"
+  ,"healthSync": "Synchroniser"
+  ,"healthSavedOffline": "Soin enregistré sur cet appareil ; il sera synchronisé au retour du réseau."
+  ,"healthSaved": "Événement de santé enregistré."
+  ,"healthSyncComplete": "{count} élément(s) synchronisé(s)."
+  ,"@healthSyncComplete": { "placeholders": { "count": { "type": "int" } } }
+  ,"healthSaveError": "Impossible de confirmer l’enregistrement du soin."
+  ,"healthSyncError": "Échec de la synchronisation."
+  ,"healthNoAnimals": "Aucun animal suivi."
+  ,"healthOfflineNoAnimals": "Aucun animal n’a encore été téléchargé sur cet appareil. Connectez-vous une première fois pour les consulter hors connexion."
+  ,"healthChooseAnimal": "Choisir un animal"
+  ,"healthOfflineBanner": "Hors connexion : les données en cache sont affichées. Les soins saisis seront synchronisés au retour du réseau."
+  ,"healthPendingCount": "{count} élément(s) en attente de synchronisation."
+  ,"@healthPendingCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"healthHistory": "Historique des soins"
+  ,"healthAdd": "Ajouter"
+  ,"healthAddTitle": "Ajouter un événement de santé"
+  ,"healthType": "Type de soin"
+  ,"healthTypeVaccination": "Vaccination"
+  ,"healthTypeTreatment": "Traitement"
+  ,"healthTypeConsultation": "Consultation vétérinaire"
+  ,"healthTypeWeight": "Pesée"
+  ,"healthTypeNote": "Note"
+  ,"healthTitleField": "Titre"
+  ,"healthRequired": "Ce champ est obligatoire."
+  ,"healthWeightKg": "Poids (kg)"
+  ,"healthWeightInvalid": "Saisissez un poids supérieur à 0 et inférieur ou égal à 1 500 kg."
+  ,"healthDate": "Date"
+  ,"healthAddDueDate": "Ajouter une échéance (facultatif)"
+  ,"healthDueDate": "Prochaine échéance"
+  ,"healthNote": "Notes (facultatif)"
+  ,"healthPendingSync": "En attente de synchronisation"
+  ,"healthEmpty": "Aucun événement de santé pour cet animal."
+  ,"offlineCacheBanner": "Données enregistrées sur l’appareil"
+  ,"offlineSaveQueued": "Modification enregistrée localement, en attente de synchronisation."
+  ,"animalSaleTab": "Fiches de vente"
+  ,"animalSaleTitle": "Vente privée d’animaux"
+  ,"animalSaleAdd": "Nouvelle fiche"
+  ,"animalSaleFormTitle": "Fiche confidentielle"
+  ,"animalSalePrivacyHint": "Cette fiche reste privée. Seuls les destinataires choisis pourront la consulter."
+  ,"animalSaleEmpty": "Aucune fiche de vente à afficher."
+  ,"animalSaleError": "Impossible de charger ou d’enregistrer la fiche."
+  ,"animalSaleSaved": "La fiche privée a été enregistrée."
+  ,"animalSaleId": "Identifiant de l’animal"
+  ,"animalSaleBreed": "Espèce / race"
+  ,"animalSaleAgeSex": "Âge / sexe"
+  ,"animalSalePrice": "Prix demandé"
+  ,"animalSalePriceInvalid": "Saisissez un prix supérieur à zéro."
+  ,"animalSaleHealth": "État sanitaire"
+  ,"animalSaleNotes": "Observations"
+  ,"animalSaleSavePrivate": "Enregistrer en privé"
+  ,"animalSaleShare": "Partager avec un utilisateur"
+  ,"animalSaleShareTitle": "Choisir un destinataire"
+  ,"animalSaleNoRecipients": "Aucun autre utilisateur disponible dans cette ferme."
+  ,"animalSaleShared": "La fiche a été partagée avec le destinataire choisi."
+  ,"animalSaleSharedWith": "Destinataires autorisés"
+  ,"animalSaleRevokeTitle": "Retirer l’accès à la fiche ?"
+  ,"animalSaleRevokeConfirmation": "Retirer l’accès de {name} à cette fiche ?"
+  ,"@animalSaleRevokeConfirmation": { "placeholders": { "name": {} } }
+  ,"animalSaleRevoke": "Retirer l’accès"
+  ,"animalSaleSharedBy": "Partagée par {name}"
+  ,"@animalSaleSharedBy": { "placeholders": { "name": {} } }
+  ,"animalContractCreate": "Créer un contrat PDF"
+  ,"animalContractTitle": "Contrat de vente d’animaux"
+  ,"animalContractSeller": "Nom du vendeur"
+  ,"animalContractBuyer": "Nom de l’acheteur"
+  ,"animalContractAnimals": "Animal(s) vendu(s)"
+  ,"animalContractAnimalsHint": "Saisissez un identifiant par ligne ou séparez-les par des virgules."
+  ,"animalContractDate": "Date de vente"
+  ,"animalContractTime": "Heure de vente"
+  ,"animalContractPlace": "Lieu de vente"
+  ,"animalContractPrice": "Prix total de la vente"
+  ,"animalContractPriceInvalid": "Saisissez un montant supérieur à zéro."
+  ,"animalContractStatement": "Les parties déclarent avoir convenu de la vente des animaux indiqués ci-dessus."
+  ,"animalContractSellerSignature": "Signature du vendeur"
+  ,"animalContractBuyerSignature": "Signature de l’acheteur"
+  ,"animalContractGeneratePdf": "Générer le PDF"
+  ,"animalContractPrintDialogOpened": "Le dialogue d’impression est ouvert. Choisissez « Enregistrer au format PDF » pour enregistrer le contrat."
+  ,"animalContractPdfError": "Impossible d’ouvrir l’enregistrement du PDF."
+  ,"animalContractFormIntro": "Renseignez clairement les parties et les détails de la vente."
+  ,"animalContractPartiesSection": "Informations des parties"
+  ,"animalContractAnimalsSection": "Animaux vendus"
+  ,"animalContractMeetingSection": "Date, heure et lieu"
+  ,"animalContractPdfSubtitle": "Document constatant l’accord entre le vendeur et l’acheteur."
+  ,"animalContractSellerData": "Données du vendeur"
+  ,"animalContractBuyerData": "Données de l’acheteur"
+  ,"animalContractSaleDetails": "Détails de la vente"
+  ,"phoneDirectoryTitle": "Annuaire téléphonique"
+  ,"phoneDirectoryMyNumber": "Mon numéro"
+  ,"phoneDirectoryPrivacyHint": "Les numéros enregistrés sont visibles par les utilisateurs de cette ferme. Vous pouvez modifier ou supprimer le vôtre."
+  ,"phoneDirectoryNumberEdit": "Modifier mon numéro"
+  ,"phoneDirectoryNumberDelete": "Supprimer mon numéro"
+  ,"phoneDirectoryDeleteConfirmation": "Votre numéro sera retiré de l’annuaire de la ferme. Confirmez-vous sa suppression ?"
+  ,"phoneDirectoryNoPhone": "Aucun numéro enregistré pour l’instant."
+  ,"phoneDirectoryNumberSaved": "Numéro enregistré."
+  ,"phoneDirectoryNumberRemoved": "Numéro supprimé de l’annuaire."
+  ,"phoneDirectoryUpdateError": "Impossible de mettre à jour le numéro."
+  ,"phoneDirectoryLoadError": "Impossible de charger l’annuaire."
+  ,"phoneDirectoryContacts": "Contacts de la ferme"
+  ,"phoneDirectorySearch": "Rechercher un contact..."
+  ,"phoneDirectoryEmpty": "Aucun autre utilisateur n’a encore enregistré son numéro."
+  ,"phoneDirectoryCopied": "Numéro copié."
+  ,"phoneDirectoryCopy": "Copier le numéro"
+  ,"toWatch": "À surveiller"
+  ,"statusAllGrouped": "Tous les animaux sont regroupés"
+  ,"statusAllGroupedDesc": "Aucun animal n’est éloigné du troupeau principal."
+  ,"statusWatch": "Des animaux sont à surveiller"
+  ,"statusAwayCount": "{count, plural, =0{Aucun animal éloigné} one{# animal éloigné} other{# animaux éloignés}}"
+  ,"@statusAwayCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"statusAlert": "Alerte : animaux éloignés"
+  ,"totalAnimals": "Total"
+  ,"inHerd": "Dans le troupeau"
+  ,"awayLabel": "À l’écart"
+  ,"fromMainHerd": "du grand troupeau"
+  ,"seeOnMap": "Voir sur la carte"
+  ,"showLess": "Afficher moins"
+  ,"showAll": "Afficher les {count} animaux"
+  ,"@showAll": { "placeholders": { "count": { "type": "int" } } }
+  ,"plusMenuSubtitle": "Tous vos outils au même endroit"
+  ,"plusMenuClose": "Fermer le menu"
+  ,"plusMenuLivestockSection": "GESTION DE L’ÉLEVAGE"
+  ,"plusMenuActivitySection": "GESTION DE L’ACTIVITÉ"
+  ,"plusMenuAccountSection": "COMPTE"
+  ,"plusMenuAdministrationSection": "ADMINISTRATION"
+  ,"plusMenuOtherSection": "AUTRES OUTILS"
+  ,"plusMenuNotificationsDescription": "Consulter vos alertes"
+  ,"plusMenuAnimalsDescription": "Gérer vos animaux"
+  ,"plusMenuHealthDescription": "Suivi sanitaire"
+  ,"plusMenuHistoryDescription": "Consulter l’activité des animaux"
+  ,"plusMenuMessagesDescription": "Vos conversations"
+  ,"plusMenuSettingsDescription": "Personnaliser l’application"
+  ,"plusMenuWorkTimeDescription": "Suivre les heures travaillées"
+  ,"plusMenuSalesDescription": "Gérer vos ventes"
+  ,"plusMenuWorkAdminDescription": "Suivre l’activité des utilisateurs"
+  ,"plusMenuProfileDescription": "Informations du compte"
+  ,"plusMenuUsersDescription": "Gérer les utilisateurs"
+  ,"plusMenuFallbackDescription": "Ouvrir cette fonctionnalité"
+}

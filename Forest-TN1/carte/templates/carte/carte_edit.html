@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte des capteurs — Édition — Forest-TN</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<style>
+  :root {
+    --bg: #f0f4eb;
+    --foret-mid: #2d5c38;
+    --foret-vert: #3d8c4f;
+    --foret-fonce: #1a3320;
+    --border: rgba(45,92,56,.15);
+    --text: #1a2e1f;
+    --text-muted: rgba(26,46,31,.55);
+    --rouge: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .back-link:hover { color: var(--foret-mid); }
+  .header h1 { font-size: 1.1rem; color: var(--foret-fonce); }
+  .badge {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #c47d1a;
+    border: 1px solid rgba(196,125,26,.3);
+    background: rgba(196,125,26,.08);
+    padding: .25rem .6rem;
+    border-radius: 5px;
+  }
+
+  .layout {
+    display: flex;
+    height: calc(100vh - 62px);
+  }
+
+  #map { flex: 1; }
+
+  .sidebar {
+    width: 320px;
+    background: #fff;
+    border-left: 1px solid var(--border);
+    padding: 1.2rem;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .sidebar h2 {
+    font-size: .9rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    margin-bottom: .8rem;
+  }
+
+  .hint {
+    background: rgba(45,92,56,.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .8rem;
+    font-size: .82rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .form-group { margin-bottom: .9rem; }
+  .form-group label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    margin-bottom: .3rem;
+    color: var(--text);
+  }
+  .form-group input {
+    width: 100%;
+    padding: .55rem .7rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: .85rem;
+    font-family: inherit;
+  }
+  .form-group input:focus { outline: none; border-color: var(--foret-vert); }
+
+  .btn {
+    width: 100%;
+    padding: .65rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-primary { background: var(--foret-mid); color: #fff; }
+  .btn-primary:hover { background: var(--foret-vert); }
+  .btn-primary:disabled { background: rgba(45,92,56,.3); cursor: not-allowed; }
+
+  .points-list { margin-top: 1.5rem; }
+  .point-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .6rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: .5rem;
+    font-size: .8rem;
+  }
+  .point-item .point-info { min-width: 0; }
+  .point-item .point-name { font-weight: 700; color: var(--foret-fonce); }
+  .point-item .point-device { color: var(--text-muted); font-size: .72rem; }
+  .point-item button {
+    background: transparent;
+    border: 1px solid var(--rouge);
+    color: var(--rouge);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: .5rem;
+  }
+  .point-item button:hover { background: rgba(192,57,43,.08); }
+
+  .name-result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .5rem .6rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: .4rem;
+    font-size: .8rem;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .name-result-item:hover {
+    background: rgba(45,92,56,.06);
+    border-color: var(--foret-vert);
+  }
+  .name-result-item .point-name { font-weight: 700; color: var(--foret-fonce); }
+  .name-result-item .point-device { color: var(--text-muted); font-size: .72rem; }
+
+  .status-msg {
+    font-size: .78rem;
+    padding: .5rem .7rem;
+    border-radius: 6px;
+    margin-bottom: .8rem;
+    display: none;
+  }
+  .status-msg.error { background: rgba(192,57,43,.08); color: var(--rouge); display: block; }
+  .status-msg.success { background: rgba(45,92,56,.08); color: var(--foret-mid); display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <a href="{% url 'admininistrateur' %}" class="back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Retour
+    </a>
+    <h1>🌲 Carte des capteurs — Édition</h1>
+  </div>
+  <span class="badge">Zone admin</span>
+</div>
+
+<div class="layout">
+  <div id="map"></div>
+
+  <div class="sidebar">
+    <div class="hint">
+      Clique n'importe où sur la carte pour placer un nouveau point.
+    </div>
+
+    <div id="status" class="status-msg"></div>
+
+    <div id="form-container" style="display:none;">
+      <h2>Nouveau point</h2>
+      <div class="form-group">
+        <label>Device ID *</label>
+        <input type="text" id="input-device-id" placeholder="ex: capteur_principal">
+      </div>
+      <div class="form-group">
+        <label>Nom affiché (optionnel)</label>
+        <input type="text" id="input-nom" placeholder="ex: Zone Nord">
+      </div>
+      <button class="btn btn-primary" id="btn-save">Enregistrer ce point</button>
+    </div>
+
+    <div class="points-list">
+      <h2>Rechercher par nom</h2>
+      <div class="form-group">
+        <label>Nom ou device ID</label>
+        <input type="text" id="search-name" placeholder="ex: Zone Nord">
+      </div>
+      <button class="btn btn-primary" id="btn-search-name">Rechercher</button>
+      <div id="search-name-result" style="margin-top:.8rem;"></div>
+    </div>
+
+    <div class="points-list">
+      <h2>Rechercher par coordonnées</h2>
+      <div class="form-group">
+        <label>Latitude</label>
+        <input type="text" id="search-lat" placeholder="ex: 36.8065">
+      </div>
+      <div class="form-group">
+        <label>Longitude</label>
+        <input type="text" id="search-lng" placeholder="ex: 10.1815">
+      </div>
+      <button class="btn btn-primary" id="btn-search">Trouver le capteur le plus proche</button>
+      <div id="search-result" style="margin-top:.8rem; font-size:.82rem;"></div>
+    </div>
+
+    <div class="points-list">
+      <h2>Points enregistrés</h2>
+      <div id="points-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_LIST = "{% url 'api_list_points' %}";
+  const API_ADD = "{% url 'api_add_point' %}";
+  const API_DELETE_BASE = "/carte/api/points/";
+  const API_MESURE_BASE = "/carte/api/mesure/";
+
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return match ? match[2] : null;
+  }
+
+  // Centre approximatif de la Tunisie
+  const map = L.map('map').setView([34.0, 9.5], 7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  let pendingLatLng = null;
+  let pendingMarker = null;
+  const markers = {}; // id -> marker
+  let allPoints = []; // liste des points chargés, réutilisée pour la recherche par coordonnées et par nom
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371; // rayon de la Terre en km
+    const toRad = (deg) => deg * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function showStatus(message, type) {
+    const el = document.getElementById('status');
+    el.textContent = message;
+    el.className = 'status-msg ' + type;
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function goToPoint(p) {
+    map.setView([p.latitude, p.longitude], 13);
+    if (markers[p.id]) {
+      markers[p.id].openPopup();
+    }
+  }
+
+  function loadPoints() {
+    fetch(API_LIST)
+      .then(r => r.json())
+      .then(data => {
+        allPoints = data.points;
+        const listEl = document.getElementById('points-list');
+        listEl.innerHTML = '';
+
+        // nettoie les anciens marqueurs
+        Object.values(markers).forEach(m => map.removeLayer(m));
+
+        data.points.forEach(p => {
+          const marker = L.marker([p.latitude, p.longitude]).addTo(map);
+          marker.bindPopup(buildPopupContent(p));
+          markers[p.id] = marker;
+
+          const item = document.createElement('div');
+          item.className = 'point-item';
+          item.innerHTML = `
+            <div class="point-info">
+              <div class="point-name">${p.nom || p.device_id}</div>
+              <div class="point-device">${p.device_id}</div>
+            </div>
+            <button title="Supprimer" data-id="${p.id}">✕</button>
+          `;
+          item.querySelector('button').addEventListener('click', () => deletePoint(p.id));
+          listEl.appendChild(item);
+        });
+      });
+  }
+
+  function buildPopupContent(p) {
+    const div = document.createElement('div');
+    div.innerHTML = `<strong>${p.nom || p.device_id}</strong><br><small>${p.device_id}</small><br><em>Chargement des données...</em>`;
+
+    fetch(API_MESURE_BASE + encodeURIComponent(p.device_id) + '/')
+      .then(r => r.json())
+      .then(data => {
+        if (data.found) {
+          div.innerHTML = `
+            <strong>${p.nom || p.device_id}</strong><br>
+            <small>${p.device_id}</small><br>
+            🌡️ ${data.temperature}°C · 💧 ${data.humidite}%<br>
+            📊 ${data.pression} hPa · Gaz: ${data.gaz}<br>
+            <small>Le ${data.recu_le}</small>
+          `;
+        } else {
+          div.innerHTML += '<br><small>Aucune mesure disponible.</small>';
+        }
+      });
+
+    return div;
+  }
+
+  function deletePoint(id) {
+    if (!confirm('Supprimer ce point ?')) return;
+    fetch(API_DELETE_BASE + id + '/supprimer/', {
+      method: 'POST',
+      headers: { 'X-CSRFToken': getCookie('csrftoken') },
+    })
+      .then(r => r.json())
+      .then(() => {
+        showStatus('Point supprimé.', 'success');
+        loadPoints();
+      })
+      .catch(() => showStatus('Erreur lors de la suppression.', 'error'));
+  }
+
+  map.on('click', (e) => {
+    pendingLatLng = e.latlng;
+
+    if (pendingMarker) map.removeLayer(pendingMarker);
+    pendingMarker = L.marker(pendingLatLng, { opacity: 0.6 }).addTo(map);
+
+    document.getElementById('form-container').style.display = 'block';
+    document.getElementById('input-device-id').focus();
+  });
+
+  document.getElementById('btn-save').addEventListener('click', () => {
+    const deviceId = document.getElementById('input-device-id').value.trim();
+    const nom = document.getElementById('input-nom').value.trim();
+
+    if (!deviceId) {
+      showStatus('Le device_id est obligatoire.', 'error');
+      return;
+    }
+    if (!pendingLatLng) {
+      showStatus('Clique d\'abord sur la carte pour choisir un emplacement.', 'error');
+      return;
+    }
+
+    fetch(API_ADD, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCookie('csrftoken'),
+      },
+      body: JSON.stringify({
+        device_id: deviceId,
+        nom: nom,
+        latitude: pendingLatLng.lat,
+        longitude: pendingLatLng.lng,
+      }),
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (data.error) {
+          showStatus(data.error, 'error');
+          return;
+        }
+        showStatus('Point enregistré avec succès.', 'success');
+        document.getElementById('input-device-id').value = '';
+        document.getElementById('input-nom').value = '';
+        document.getElementById('form-container').style.display = 'none';
+
+        if (pendingMarker) { map.removeLayer(pendingMarker); pendingMarker = null; }
+        pendingLatLng = null;
+
+        loadPoints();
+      })
+      .catch(() => showStatus('Erreur lors de l\'enregistrement.', 'error'));
+  });
+
+  document.getElementById('btn-search-name').addEventListener('click', () => {
+    const resultEl = document.getElementById('search-name-result');
+    const query = document.getElementById('search-name').value.trim().toLowerCase();
+
+    if (!query) {
+      resultEl.innerHTML = '<span style="color: var(--rouge);">Entre un nom ou un device ID à rechercher.</span>';
+      return;
+    }
+
+    if (!allPoints.length) {
+      resultEl.innerHTML = '<span style="color: var(--rouge);">Aucun capteur enregistré pour le moment.</span>';
+      return;
+    }
+
+    const matches = allPoints.filter(p =>
+      (p.nom && p.nom.toLowerCase().includes(query)) ||
+      (p.device_id && p.device_id.toLowerCase().includes(query))
+    );
+
+    if (!matches.length) {
+      resultEl.innerHTML = '<span style="color: var(--rouge);">Aucun capteur ne correspond à cette recherche.</span>';
+      return;
+    }
+
+    resultEl.innerHTML = '';
+    matches.forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'name-result-item';
+      item.innerHTML = `
+        <div class="point-info">
+          <div class="point-name">${p.nom || p.device_id}</div>
+          <div class="point-device">${p.device_id}</div>
+        </div>
+      `;
+      item.addEventListener('click', () => goToPoint(p));
+      resultEl.appendChild(item);
+    });
+  });
+
+  // Permet de lancer la recherche par nom avec la touche Entrée
+  document.getElementById('search-name').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      document.getElementById('btn-search-name').click();
+    }
+  });
+
+  document.getElementById('btn-search').addEventListener('click', () => {
+    const resultEl = document.getElementById('search-result');
+    const lat = parseFloat(document.getElementById('search-lat').value);
+    const lng = parseFloat(document.getElementById('search-lng').value);
+
+    if (isNaN(lat) || isNaN(lng)) {
+      resultEl.innerHTML = '<span style="color: var(--rouge);">Latitude et longitude doivent être des nombres valides.</span>';
+      return;
+    }
+
+    if (!allPoints.length) {
+      resultEl.innerHTML = '<span style="color: var(--rouge);">Aucun capteur enregistré pour le moment.</span>';
+      return;
+    }
+
+    let closest = null;
+    let closestDist = Infinity;
+    allPoints.forEach(p => {
+      const dist = haversineKm(lat, lng, p.latitude, p.longitude);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closest = p;
+      }
+    });
+
+    resultEl.innerHTML = `
+      <div style="background: rgba(45,92,56,.06); border: 1px solid var(--border); border-radius: 8px; padding: .7rem;">
+        <strong>${closest.nom || closest.device_id}</strong><br>
+        <span style="color: var(--text-muted);">${closest.device_id}</span><br>
+        Distance : <strong>${closestDist.toFixed(2)} km</strong>
+      </div>
+    `;
+
+    goToPoint(closest);
+  });
+
+  loadPoints();
+</script>
+</body>
+</html>

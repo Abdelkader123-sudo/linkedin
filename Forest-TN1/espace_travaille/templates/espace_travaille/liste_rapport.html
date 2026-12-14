@@ -1,0 +1,482 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utilisateurs — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+    --rouge:       #c0392b;
+    --rouge-bg:    rgba(192,57,43,.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* IMAGE DE FOND FIXE */
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/4.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.93);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  .deconnexion-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    text-decoration: none;
+    padding: .4rem .9rem;
+    border-radius: 6px;
+    border: 1px solid rgba(192,57,43,.2);
+    background: var(--rouge-bg);
+    transition: background .2s, border-color .2s;
+  }
+  .deconnexion-link:hover {
+    background: rgba(192,57,43,.14);
+    border-color: rgba(192,57,43,.35);
+  }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4rem 2rem 7rem;
+    flex: 1;
+    width: 100%;
+  }
+
+  .page-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .page-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: .9rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    letter-spacing: -.025em;
+  }
+
+  /* ── BOUTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .7rem 1.4rem;
+    border-radius: 6px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .25s, transform .2s, box-shadow .25s;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+  }
+  .btn:hover {
+    color: var(--foret-fonce);
+    border-color: rgba(45,92,56,.35);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26,46,31,.08);
+  }
+
+  .btn-ajouter {
+    background: var(--foret-mid);
+    border-color: var(--foret-mid);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(45,92,56,.2);
+  }
+  .btn-ajouter:hover {
+    background: var(--foret-vert);
+    border-color: var(--foret-vert);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(45,92,56,.3);
+    transform: translateY(-2px);
+  }
+
+  /* ── MESSAGES ── */
+  .messages {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .message {
+    padding: .9rem 1.2rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--foret-clair);
+    background: rgba(92,184,112,.08);
+    font-size: .9rem;
+    color: var(--foret-mid);
+    font-weight: 500;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-card);
+    box-shadow: 0 4px 32px rgba(26,46,31,.07);
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+
+  thead th {
+    text-align: left;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(240,244,235,.6);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .2s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(240,244,235,.65); }
+
+  tbody td {
+    padding: 1rem 1.4rem;
+    font-size: .88rem;
+    vertical-align: middle;
+  }
+
+  .user-name {
+    font-weight: 700;
+    color: var(--foret-fonce);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+
+  .user-sub { color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
+
+  .td-muted { color: var(--text-muted); font-size: .85rem; }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    gap: .5rem;
+    justify-content: flex-end;
+  }
+
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--foret-mid);
+    text-decoration: none;
+    transition: background .2s, border-color .2s, transform .2s;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .action-link:hover {
+    background: rgba(61,140,79,.1);
+    border-color: rgba(61,140,79,.35);
+    transform: translateY(-1px);
+  }
+
+  .action-link.danger { color: var(--rouge); }
+  .action-link.danger:hover {
+    background: var(--rouge-bg);
+    border-color: rgba(192,57,43,.3);
+  }
+
+  .action-link svg { width: 15px; height: 15px; }
+
+  /* État vide */
+  .empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-muted);
+    font-size: .95rem;
+  }
+
+  .empty-state svg {
+    width: 48px; height: 48px;
+    stroke: rgba(45,92,56,.2);
+    margin-bottom: 1.25rem;
+    display: block;
+    margin-inline: auto;
+  }
+
+  .empty-state p { margin-bottom: 1.25rem; }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .footer { padding: 2rem 1.25rem; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr {
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      margin-bottom: .75rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    tbody td { padding: .3rem 0; border: none; }
+    .actions { justify-content: flex-start; margin-top: .75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fond image fixe -->
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'admininistrateur' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour
+  </a>
+
+<div class="top-header">
+  <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand"><span class="beacon"></span>Forest-TN</span>
+  </div>
+</div>
+</header>
+
+<main class="page">
+
+  <div class="page-top">
+    <div>
+      <span class="kicker">Administration</span>
+      <h1 class="page-title">Gestion des rapports</h1>
+    </div>
+
+    <div class="page-actions">
+      <a href="{% url 'rapport1' %}" class="btn btn-ajouter">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Ajouter un rapport
+      </a>
+    </div>
+  </div>
+
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="message">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom & Prenom</th>
+          <th>CIN</th>
+          <th>Métier</th>
+          <th>Lieu travaille</th>  
+          <th style="text-align:right;">Descrition</th>
+          <th>Date</th>
+          <th>Temps</th>          
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in rapports %}
+        <tr>
+          <td class="td-muted">{{ u.nom }} {{ u.prenom }}</td>
+          <td class="td-muted">{{ u.cin }}</td>
+          <td class="td-muted">{{ u.metier }}</td>
+          <td class="td-muted">{{ u.lieu_travaille }}</td>
+          <td class="td-muted">{{ u.contenu }}</td>
+          <td class="td-muted">{{ u.date }}</td>
+          <td class="td-muted">{{ u.temps }}</td>
+          <td>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5">
+            <div class="empty-state">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <p>Aucun rapport trouvé.</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+</body>
+</html>

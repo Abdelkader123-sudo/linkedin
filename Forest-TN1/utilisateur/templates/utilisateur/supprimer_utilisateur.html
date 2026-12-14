@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmer la suppression — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+    --rouge:       #c0392b;
+    --rouge-bg:    rgba(192,57,43,.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/27.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.93);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 5rem 2rem 7rem;
+    flex: 1;
+    width: 100%;
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    border-left: 3px solid var(--rouge);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: .9rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    letter-spacing: -.025em;
+    margin-bottom: 2.2rem;
+  }
+
+  /* ── CARD ── */
+  .confirm-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(26,46,31,.07);
+    overflow: hidden;
+  }
+
+  .confirm-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.6rem 2rem;
+    background: var(--rouge-bg);
+    border-bottom: 1px solid rgba(192,57,43,.15);
+  }
+
+  .confirm-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(192,57,43,.12);
+    color: var(--rouge);
+  }
+  .confirm-icon svg { width: 22px; height: 22px; }
+
+  .confirm-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rouge);
+  }
+
+  .confirm-body { padding: 2rem; }
+
+  .confirm-intro {
+    color: var(--text);
+    font-size: .95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .user-summary {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .user-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .user-summary-row:last-child { border-bottom: none; }
+
+  .user-summary-label {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .user-summary-value {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--foret-fonce);
+    text-align: right;
+  }
+
+  .warning-note {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    background: var(--rouge-bg);
+    border: 1px solid rgba(192,57,43,.2);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .warning-note svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--rouge);
+    margin-top: 2px;
+  }
+  .warning-note p {
+    font-size: .85rem;
+    color: var(--rouge);
+    font-weight: 500;
+  }
+
+  /* ── ACTIONS ── */
+  .confirm-actions {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: .8rem 1.6rem;
+    border-radius: 8px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .25s, transform .2s, box-shadow .25s;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    flex: 1;
+  }
+  .btn:hover {
+    color: var(--foret-fonce);
+    border-color: rgba(45,92,56,.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-danger {
+    background: var(--rouge);
+    border-color: var(--rouge);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(192,57,43,.25);
+  }
+  .btn-danger:hover {
+    background: #a53225;
+    border-color: #a53225;
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(192,57,43,.35);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .footer { padding: 2rem 1.25rem; }
+    .confirm-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'liste' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour
+  </a>
+
+  <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand">Forest-TN</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <span class="kicker">Action irréversible</span>
+  <h1 class="page-title">Confirmer la suppression</h1>
+
+  <div class="confirm-card">
+    <div class="confirm-header">
+      <div class="confirm-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+      </div>
+      <h2>Supprimer cet utilisateur ?</h2>
+    </div>
+
+    <div class="confirm-body">
+      <p class="confirm-intro">
+        Vous êtes sur le point de supprimer définitivement l'utilisateur suivant :
+      </p>
+
+      <div class="user-summary">
+        <div class="user-summary-row">
+          <span class="user-summary-label">Nom</span>
+          <span class="user-summary-value">{{ utilisateur.nom }}</span>
+        </div>
+        <div class="user-summary-row">
+          <span class="user-summary-label">Prénom</span>
+          <span class="user-summary-value">{{ utilisateur.prenom }}</span>
+        </div>
+        <div class="user-summary-row">
+          <span class="user-summary-label">CIN</span>
+          <span class="user-summary-value">{{ utilisateur.cin }}</span>
+        </div>
+        <div class="user-summary-row">
+          <span class="user-summary-label">Email</span>
+          <span class="user-summary-value">{{ utilisateur.email }}</span>
+        </div>
+      </div>
+
+      <div class="warning-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>Cette action est irréversible. Toutes les données associées à cet utilisateur seront définitivement perdues.</p>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="confirm-actions">
+          <a href="{% url 'liste' %}" class="btn">Annuler</a>
+          <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+</body>
+</html>

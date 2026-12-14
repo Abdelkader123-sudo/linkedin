@@ -1,0 +1,382 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon profil — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.6);
+    --border:      rgba(45,92,56,.16);
+    --rouge:       #c0392b;
+    --rouge-bg:    rgba(192,57,43,.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/31.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.93);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  .deconnexion-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    text-decoration: none;
+    padding: .5rem 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(192,57,43,.2);
+    background: var(--rouge-bg);
+    transition: background .2s, border-color .2s;
+  }
+  .deconnexion-link:hover {
+    background: rgba(192,57,43,.14);
+    border-color: rgba(192,57,43,.35);
+  }
+  .deconnexion-link svg { width: 14px; height: 14px; }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 4rem 2rem 7rem;
+    flex: 1;
+    width: 100%;
+  }
+
+  .page-top { margin-bottom: 2.5rem; }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: .9rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    letter-spacing: -.025em;
+    margin-bottom: .5rem;
+  }
+
+  .page-sub { color: var(--text-muted); font-size: .95rem; }
+
+  /* ── MESSAGES ── */
+  .messages {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .message {
+    padding: .9rem 1.2rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--foret-clair);
+    background: rgba(92,184,112,.08);
+    font-size: .9rem;
+    color: var(--foret-mid);
+    font-weight: 500;
+  }
+
+  /* ── CARTE PROFIL ── */
+  .profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 40px rgba(26,46,31,.08);
+    overflow: hidden;
+  }
+
+  .profile-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    padding: 2rem 2.2rem;
+    background: linear-gradient(135deg, rgba(61,140,79,.1), rgba(196,125,26,.06));
+    border-bottom: 1px solid var(--border);
+  }
+
+  .profile-avatar {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700; font-size: 1.7rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--foret-vert), var(--foret-mid));
+    box-shadow: 0 6px 18px rgba(45,92,56,.25);
+  }
+
+  .profile-identity h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--foret-fonce);
+    letter-spacing: -.01em;
+  }
+
+  .profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: .4rem;
+    padding: .25rem .7rem;
+    border-radius: 20px;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--foret-mid);
+    background: rgba(61,140,79,.1);
+    border: 1px solid rgba(61,140,79,.25);
+  }
+
+  .profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-field {
+    padding: 1.3rem 2.2rem;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .profile-field:nth-child(2n) { border-right: none; }
+
+  .field-label {
+    display: block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--foret-mid);
+    margin-bottom: .4rem;
+  }
+
+  .field-value {
+    font-size: .95rem;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .field-value.muted {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .footer { padding: 2rem 1.25rem; }
+    .profile-banner { padding: 1.5rem; flex-wrap: wrap; }
+    .profile-fields { grid-template-columns: 1fr; }
+    .profile-field { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'espace' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour
+  </a>
+
+<div class="top-header">
+  <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand"><span class="beacon"></span>Forest-TN</span>
+  </div>
+</div>
+</header>
+
+<main class="page">
+
+  <div class="page-top">
+    <span class="kicker">Profil</span>
+    <h1 class="page-title">{{ utilisateur.prenom }} {{ utilisateur.nom }}</h1>
+    <p class="page-sub">Vos informations personnelles enregistrées sur Forest-TN.</p>
+  </div>
+
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+      <div class="message">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="profile-card">
+    <div class="profile-banner">
+      <div class="profile-avatar">{{ utilisateur.prenom|default:"?"|slice:":1"|upper }}</div>
+      <div class="profile-identity">
+        <h2>{{ utilisateur.prenom }} {{ utilisateur.nom }}</h2>
+        {% if utilisateur.metier %}
+          <span class="profile-role">{{ utilisateur.metier }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="profile-fields">
+      <div class="profile-field">
+        <span class="field-label">CIN</span>
+        <span class="field-value {% if not utilisateur.cin %}muted{% endif %}">
+          {{ utilisateur.cin|default:"Non renseigné" }}
+        </span>
+      </div>
+      <div class="profile-field">
+        <span class="field-label">Âge</span>
+        <span class="field-value {% if not utilisateur.age %}muted{% endif %}">
+          {{ utilisateur.age|default:"Non renseigné" }}
+        </span>
+      </div>
+      <div class="profile-field">
+        <span class="field-label">Email</span>
+        <span class="field-value {% if not utilisateur.email %}muted{% endif %}">
+          {{ utilisateur.email|default:"Non renseigné" }}
+        </span>
+      </div>
+      <div class="profile-field">
+        <span class="field-label">Date de naissance</span>
+        <span class="field-value {% if not utilisateur.date_naissance %}muted{% endif %}">
+          {{ utilisateur.date_naissance|default:"Non renseignée" }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+</body>
+</html>

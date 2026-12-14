@@ -1,0 +1,733 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #eef7ec;
+    --bg-card:     #ffffff;
+    --foret-fonce: #163a23;
+    --foret-mid:   #2d7a44;
+    --foret-vert:  #39a46d;
+    --foret-clair: #8dd5aa;
+    --ambre:       #c47d1a;
+    --text:        #101d2b;
+    --text-muted:  rgba(16,29,43,.55);
+    --border:      rgba(45,122,68,.15);
+    --rouge:       #c0392b;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+    body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/56.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.93);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  /* ── PAGE ── */
+  .page {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 4rem 2rem 7rem;
+    position: relative;
+    flex: 1;
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    margin-bottom: 1rem;
+    letter-spacing: -.025em;
+  }
+
+  .page-subtitle {
+    font-size: .98rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  /* ── BOUTON FLÈCHE FIXE SUR LE CÔTÉ ── */
+  .side-trigger {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 1rem .9rem;
+    background: var(--foret-mid);
+    color: #fff;
+    border: none;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    box-shadow: -4px 0 20px rgba(26,46,31,.18);
+    transition: background .25s, padding-right .25s;
+  }
+
+  .side-trigger:hover {
+    background: var(--foret-vert);
+    padding-right: 1.2rem;
+  }
+
+  .side-trigger svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .3s ease;
+    flex-shrink: 0;
+  }
+
+  .side-trigger.open svg { transform: rotate(180deg); }
+
+  .side-trigger-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  /* ── OVERLAY ── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,46,31,.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 55;
+  }
+  .overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── PANNEAU LATÉRAL ── */
+  .side-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 360px;
+    max-width: 85vw;
+    background: var(--bg-card);
+    box-shadow: -8px 0 48px rgba(26,46,31,.18);
+    transform: translateX(100%);
+    transition: transform .35s ease;
+    z-index: 65;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side-panel.open {
+    transform: translateX(0);
+  }
+
+  /* En-tête avec image de fond + voile bleu */
+  .side-panel-header {
+    padding: 2rem 1.8rem 1.6rem;
+    background-image: linear-gradient(135deg, rgba(16,44,71,.90), rgba(29,92,140,.82)),
+                       url("{% static 'accueil/images/10.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .side-panel-header::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+  }
+
+  .side-panel-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+
+  .side-panel-title-group { position: relative; z-index: 1; }
+
+  .side-panel-kicker {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+    display: block;
+    margin-bottom: .3rem;
+  }
+
+  .side-panel-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .side-panel-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .side-panel-close:hover { background: rgba(255,255,255,.22); }
+  .side-panel-close svg { width: 15px; height: 15px; }
+
+  /* ── LISTE (version améliorée) ── */
+  .link-list {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.4rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+  }
+
+  .link-list li {
+    border: none;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: linkIn .45s ease forwards;
+  }
+  .link-list li:nth-child(1) { animation-delay: .05s; }
+  .link-list li:nth-child(2) { animation-delay: .12s; }
+  .link-list li:nth-child(n+3) { animation-delay: .19s; }
+
+  @keyframes linkIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .link-list a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 600;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 2px 10px rgba(26,46,31,.05);
+    transition: background .25s ease, border-color .25s ease,
+                transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+  }
+
+  /* Liseré animé qui apparaît sur le bord gauche au survol */
+  .link-list a::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--foret-clair), var(--foret-vert));
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform .25s ease;
+  }
+
+  /* Lueur douce qui balaie la carte au survol */
+  .link-list a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(180px 70px at 0% 50%, rgba(61,140,79,.16), transparent 70%);
+    opacity: 0;
+    transition: opacity .3s ease;
+    z-index: -1;
+  }
+
+  .link-list a:hover {
+    border-color: rgba(61,140,79,.4);
+    transform: translateX(5px) scale(1.02);
+    box-shadow: 0 10px 26px rgba(26,46,31,.12);
+  }
+
+  .link-list a:hover::before { transform: scaleY(1); }
+  .link-list a:hover::after  { opacity: 1; }
+
+  .link-list a:active {
+    transform: translateX(3px) scale(.985);
+  }
+  /* Avatar avec initiale + pastille de statut */
+  .link-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--foret-vert), var(--foret-fonce));
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(22,58,35,.28), inset 0 1px 0 rgba(255,255,255,.15);
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .link-avatar svg {
+    width: 20px;
+    height: 20px;
+    stroke: #fff;
+  }
+
+  .link-list a:hover .link-avatar { transform: rotate(-4deg) scale(1.08); }
+
+  .link-avatar.avatar-users      { background: linear-gradient(135deg, #e3a940, var(--ambre)); }
+  .link-avatar.avatar-rapports   { background: linear-gradient(135deg, #d9534f, #a6362f); }
+  .link-avatar.avatar-assistant  { background: linear-gradient(135deg, #a78bfa, #6d4fc4); }
+  .link-avatar.avatar-carte      { background: linear-gradient(135deg, #4d9bd8, #1d5c8c); }
+
+  .link-status {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--foret-clair);
+    border: 2.5px solid #fff;
+    box-shadow: 0 0 0 rgba(111,195,232,.6);
+    animation: pulseStatus 2.2s ease-out infinite;
+  }
+
+  @keyframes pulseStatus {
+    0%   { box-shadow: 0 0 0 0 rgba(111,195,232,.55); }
+    70%  { box-shadow: 0 0 0 6px rgba(111,195,232,0); }
+    100% { box-shadow: 0 0 0 0 rgba(111,195,232,0); }
+  }
+
+  .link-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .link-name {
+    color: var(--foret-fonce);
+    font-weight: 700;
+    font-size: .92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .link-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .link-role::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--foret-clair);
+    flex-shrink: 0;
+  }
+
+  .link-list a svg {
+    width: 15px;
+    height: 15px;
+    color: var(--foret-mid);
+    opacity: .35;
+    transition: opacity .25s ease, transform .25s cubic-bezier(.34,1.56,.64,1);
+    flex-shrink: 0;
+  }
+
+  .link-list a:hover svg {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  .side-panel-footer {
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: .8rem 1.5rem;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text-muted);
+    transition: background .25s, border-color .25s, color .25s;
+  }
+
+  .btn:hover {
+    color: var(--foret-fonce);
+    border-color: rgba(45,92,56,.3);
+    background: rgba(240,244,235,.8);
+  }
+
+  /* ── BOUTON RETOUR PRINCIPAL ── */
+  .form-actions {
+    display: flex;
+    margin-top: 2.5rem;
+  }
+
+  .form-actions .btn { width: auto; padding: .8rem 1.5rem; }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+    margin-top: auto;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  @media (max-width: 640px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 5rem; }
+    .footer { padding: 2rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'espace' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour
+  </a>
+<div class="top-header">
+  <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand"><span class="beacon"></span>Forest-TN</span>
+  </div>
+</div>
+</header>
+
+<main class="page">
+  <span class="kicker">Administration</span>
+  <h1 class="page-title">Bienvenue les admins</h1>
+  <p class="page-subtitle">
+    Ceci est l'espace des administrateurs. Cliquez sur la flèche à droite de l'écran pour accéder à la liste des pages.
+  </p>
+
+ 
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+<!-- ── Flèche fixe sur le côté droit ── -->
+<button class="side-trigger" id="sideTrigger">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+       stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="15 18 9 12 15 6"/>
+  </svg>
+  <span class="side-trigger-label"></span>
+</button>
+
+<!-- ── Overlay ── -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ── Panneau latéral caché ── -->
+<aside class="side-panel" id="sidePanel">
+  <div class="side-panel-header">
+    <div class="side-panel-title-group">
+      <span class="side-panel-kicker">Forest-TN</span>
+    </div>
+    <button class="side-panel-close" id="panelClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <ul class="link-list">
+    <li>
+      <a href="{% url 'liste' %}">
+        <span class="link-avatar avatar-users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="link-status"></span>
+        </span>
+        <span class="link-text">
+          <span class="link-name">Gestion des utilisateurs</span>
+          <span class="link-role">Consulter et gérer les comptes de l'équipe</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </li>
+     <li>
+      <a href="{% url 'liste_rapport' %}">
+        <span class="link-avatar avatar-rapports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <span class="link-status"></span>
+        </span>
+        <span class="link-text">
+          <span class="link-name">Gestion des rapports</span>
+          <span class="link-role">Consulter les rapports envoyés par le terrain</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </li>
+
+<li>
+      <a href="{% url 'start_conversation' %}">
+        <span class="link-avatar avatar-assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 4.4L18 9.2l-4.2 1.8L12 15.4l-1.8-4.4L6 9.2l4.2-1.8L12 3z"/>
+            <path d="M19 15l.8 1.9L21.7 17.7l-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8L19 15z"/>
+          </svg>
+          <span class="link-status"></span>
+        </span>
+        <span class="link-text">
+          <span class="link-name">Assistant IA</span>
+          <span class="link-role">Répond à vos questions, à tout moment</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </li>
+<li>
+      <a href="{% url 'carte_edit' %}">
+        <span class="link-avatar avatar-carte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+        </span>
+        <span class="link-text">
+          <span class="link-name">Carte</span>
+          <span class="link-role">Visualiser les capteurs sur une carte</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </li>
+
+  </ul>
+  <div class="side-panel-footer">
+    <button class="btn" id="panelBackBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Retour
+    </button>
+  </div>
+</aside>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const trigger  = document.getElementById('sideTrigger');
+  const panel    = document.getElementById('sidePanel');
+  const overlay  = document.getElementById('overlay');
+  const closeBtn = document.getElementById('panelClose');
+  const backBtn  = document.getElementById('panelBackBtn');
+
+  function openPanel() {
+    panel.classList.add('open');
+    overlay.classList.add('visible');
+    trigger.classList.add('open');
+  }
+
+  function closePanel() {
+    panel.classList.remove('open');
+    overlay.classList.remove('visible');
+    trigger.classList.remove('open');
+  }
+
+  trigger.addEventListener('click', function () {
+    panel.classList.contains('open') ? closePanel() : openPanel();
+  });
+
+  closeBtn.addEventListener('click', closePanel);
+  backBtn.addEventListener('click', closePanel);
+  overlay.addEventListener('click', closePanel);
+});
+</script>
+
+</body>
+</html>

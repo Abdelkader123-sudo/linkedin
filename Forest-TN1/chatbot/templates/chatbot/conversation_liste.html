@@ -1,0 +1,318 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes conversations — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f0f4eb;
+    --bg-card: #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid: #2d5c38;
+    --foret-vert: #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre: #c47d1a;
+    --text: #1a2e1f;
+    --text-muted: rgba(26,46,31,.55);
+    --border: rgba(45,92,56,.15);
+    --rouge: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .25s ease, color .25s ease;
+  }
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/7.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 1;
+    transition: filter .25s ease, opacity .25s ease;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.88);
+  }
+  body.dark-mode {
+    --bg: #0f1713;
+    --bg-card: rgba(255,255,255,.08);
+    --foret-fonce: #ecf7ea;
+    --foret-mid: #92d18a;
+    --foret-vert: #6ecb78;
+    --text: #f2f7ee;
+    --text-muted: rgba(242,247,238,.75);
+    --border: rgba(255,255,255,.14);
+  }
+  body.dark-mode .page-bg {
+    filter: brightness(0.7) saturate(0.9);
+  }
+  body.dark-mode .page-bg::after {
+    background: rgba(0,0,0,.42) !important;
+  }
+  body.dark-mode .header,
+  body.dark-mode .conv-card,
+  body.dark-mode .empty-state,
+  body.dark-mode .new-conv-btn {
+    background: rgba(255,255,255,.08) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+  }
+  body.dark-mode .header {
+    backdrop-filter: blur(14px);
+  }
+  body.dark-mode .conv-card:hover {
+    background: rgba(255,255,255,.12) !important;
+  }
+  body.dark-mode .back-link,
+  body.dark-mode .header-brand,
+  body.dark-mode .page-title,
+  body.dark-mode .conv-title,
+  body.dark-mode .conv-date,
+  body.dark-mode .empty-state {
+    color: var(--text) !important;
+  }
+  body.dark-mode .icon-btn {
+    background: rgba(255,255,255,.06);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  body.dark-mode .icon-btn:hover {
+    background: rgba(255,255,255,.14);
+    color: var(--foret-mid);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(255,255,255,.9);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--foret-mid); }
+
+  .wrap {
+    max-width: 720px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--foret-fonce);
+    margin-bottom: 1.5rem;
+  }
+
+  .new-conv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--foret-mid);
+    color: #fff;
+    text-decoration: none;
+    padding: .7rem 1.3rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: .85rem;
+    margin-bottom: 1.5rem;
+    transition: background .2s;
+  }
+  .new-conv-btn:hover { background: var(--foret-vert); }
+
+  .conv-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: .75rem;
+    box-shadow: 0 1px 8px rgba(26,46,31,.04);
+  }
+
+  .conv-link {
+    flex: 1;
+    text-decoration: none;
+    color: var(--text);
+    min-width: 0;
+  }
+  .conv-title {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--foret-fonce);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .conv-date {
+    font-size: .75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .conv-actions {
+    display: flex;
+    gap: .5rem;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .icon-btn:hover { background: rgba(45,92,56,.08); color: var(--foret-mid); border-color: var(--foret-mid); }
+  .icon-btn.danger:hover { background: rgba(192,57,43,.08); color: var(--rouge); border-color: var(--rouge); }
+  .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+  }
+
+  .rename-form {
+    display: none;
+    gap: .5rem;
+    flex: 1;
+  }
+  .rename-form.active { display: flex; }
+  .rename-form input {
+    flex: 1;
+    border: 1.5px solid var(--foret-vert);
+    border-radius: 8px;
+    padding: .4rem .7rem;
+    font-family: inherit;
+    font-size: .9rem;
+  }
+  .rename-form button {
+    background: var(--foret-mid);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 .9rem;
+    font-size: .8rem;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'start_conversation' %}" class="back-link">← Retour</a>
+   <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand">Forest-TN</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page-title">Mes conversations</h1>
+
+  <a href="{% url 'new_conversation' %}" class="new-conv-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+    Nouvelle conversation
+  </a>
+
+  {% if conversations %}
+    {% for conversation in conversations %}
+    <div class="conv-card" id="card-{{ conversation.id }}">
+      <a href="{% url 'chat' conversation.id %}" class="conv-link" id="link-{{ conversation.id }}">
+        <div class="conv-title">{{ conversation.title|default:"Nouvelle discussion" }}</div>
+        <div class="conv-date">{{ conversation.created_at|date:"d/m/Y à H:i" }}</div>
+      </a>
+
+      <form class="rename-form" id="rename-form-{{ conversation.id }}" action="{% url 'rename_conversation' conversation.id %}" method="post">
+        {% csrf_token %}
+        <input type="text" name="title" value="{{ conversation.title }}" placeholder="Nom de la conversation" autocomplete="off">
+        <button type="submit">OK</button>
+      </form>
+
+      <div class="conv-actions">
+        <button type="button" class="icon-btn" title="Renommer" onclick="toggleRename({{ conversation.id }})">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
+        </button>
+
+        <form action="{% url 'delete_conversation' conversation.id %}" method="post" onsubmit="return confirm('Supprimer cette conversation définitivement ?');">
+          {% csrf_token %}
+          <button type="submit" class="icon-btn danger" title="Supprimer">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      Aucune conversation pour l'instant.<br>Clique sur « Nouvelle conversation » pour commencer.
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  function toggleRename(id) {
+    document.getElementById('link-' + id).style.display =
+      document.getElementById('link-' + id).style.display === 'none' ? 'block' : 'none';
+    document.getElementById('rename-form-' + id).classList.toggle('active');
+  }
+
+  (function () {
+    const storageKey = 'forestwatch-theme-mode';
+    const saved = localStorage.getItem(storageKey);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const mode = saved === 'dark' || (!saved && prefersDark) ? 'dark' : 'light';
+    document.body.classList.toggle('dark-mode', mode === 'dark');
+  })();
+</script>
+
+</body>
+</html>

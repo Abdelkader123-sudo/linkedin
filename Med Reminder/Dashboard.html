@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedReminder - Dashboard Medical</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --teal: #0d9488; --teal-d: #0f766e; --teal-l: #14b8a6; --teal-pale: #f0fdfa;
+            --teal-glow: rgba(13,148,136,.2); --bg: #f0f4f8; --bg-card: #ffffff;
+            --bg-input: #f5f7fa; --nav-bg: rgba(255,255,255,.95); --txt: #0d1b2a;
+            --txt-2: #3d5166; --txt-3: #7a8fa6; --border: #dde4ee;
+            --shadow: 0 2px 12px rgba(0,0,0,.06), 0 8px 32px rgba(0,0,0,.05);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,.1); --radius: 20px;
+        }
+        body.dark-mode {
+            --bg: #0b1120; --bg-card: #111c2e; --bg-input: #1a2540;
+            --nav-bg: rgba(11,17,32,.97); --txt: #e8f0fe; --txt-2: #9ab0c8;
+            --txt-3: #5a7a96; --border: #1e2f45;
+            --shadow: 0 2px 12px rgba(0,0,0,.2), 0 8px 32px rgba(0,0,0,.25);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,.45); --teal-pale: rgba(13,148,136,.08);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            min-height: 100vh; line-height: 1.65; background: var(--bg); color: var(--txt);
+            transition: background .35s, color .35s; overflow-x: hidden;
+        }
+        .dashboard-nav {
+            background: var(--nav-bg); border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 200; backdrop-filter: blur(20px);
+            transition: background .35s, border-color .35s;
+        }
+        .nav-inner {
+            max-width: 1300px; margin: 0 auto; padding: .85rem 1.75rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+        .nav-brand-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-d));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: #fff; box-shadow: 0 3px 10px var(--teal-glow);
+        }
+        .nav-brand-name {
+            font-family: 'DM Serif Display', serif; font-size: 1.22rem; font-weight: 400;
+            color: var(--txt); letter-spacing: -.2px;
+        }
+        .nav-right { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+        .nav-user-info { display: flex; align-items: center; gap: .55rem; }
+        .nav-user-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex; align-items: center; justify-content: center;
+            font-size: .8rem; font-weight: 700; color: #fff;
+        }
+        .nav-user-label { font-size: .82rem; font-weight: 600; color: var(--txt-2); }
+        .nav-role-badge {
+            font-size: .72rem; font-weight: 700; letter-spacing: .3px;
+            padding: .25rem .75rem; border-radius: 20px;
+            background: rgba(139,92,246,.12); color: #8b5cf6;
+            border: 1px solid rgba(139,92,246,.2);
+        }
+        .nav-icon-btn {
+            width: 36px; height: 36px; border-radius: 10px;
+            border: 1.5px solid var(--border); background: var(--bg-input);
+            display: flex; align-items: center; justify-content: center;
+            font-size: .9rem; color: var(--txt-2); cursor: pointer; transition: all .2s;
+        }
+        .nav-icon-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+        .nav-logout-btn {
+            display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 10px;
+            background: rgba(239,68,68,.08); border: 1.5px solid rgba(239,68,68,.2);
+            color: #ef4444; font-size: .82rem; font-weight: 600; cursor: pointer; transition: all .22s;
+        }
+        .nav-logout-btn:hover { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); }
+        .nav-link-btn {
+            display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 10px;
+            background: rgba(13,148,136,.1); border: 1.5px solid rgba(13,148,136,.25);
+            color: var(--teal-l); font-size: .82rem; font-weight: 600;
+            text-decoration: none; transition: all .22s;
+        }
+        .nav-link-btn:hover { background: rgba(13,148,136,.18); transform: translateY(-1px); }
+        .nav-link-btn i { font-size: .85rem; }
+        .profile-edit-btn {
+            display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 10px;
+            background: rgba(99,102,241,.1); border: 1.5px solid rgba(99,102,241,.25);
+            color: #6366f1; font-size: .82rem; font-weight: 600; cursor: pointer; transition: all .22s;
+        }
+        .profile-edit-btn:hover { background: rgba(99,102,241,.18); transform: translateY(-1px); }
+        .dashboard-body {
+            max-width: 1300px; margin: 0 auto; padding: 1.75rem;
+            display: flex; flex-direction: column; gap: 1.25rem;
+        }
+        .clock-card {
+            background: linear-gradient(135deg, #0a2540 0%, #0d3060 50%, var(--teal-d) 100%);
+            border-radius: var(--radius); padding: 1.75rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative; overflow: hidden; box-shadow: 0 8px 32px rgba(13,148,136,.2);
+        }
+        .clock-card::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 80% 50%, rgba(20,184,166,.18), transparent 60%);
+            pointer-events: none;
+        }
+        .clock-left { position: relative; z-index: 1; }
+        .clock-time {
+            font-family: 'DM Serif Display', serif; font-size: 3.2rem; font-weight: 400;
+            color: #fff; line-height: 1; letter-spacing: -1px;
+        }
+        .clock-date { color: rgba(255,255,255,.6); font-size: .88rem; margin-top: .4rem; font-weight: 500; }
+        .clock-status {
+            display: flex; align-items: center; gap: .5rem;
+            background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50px; padding: .4rem .95rem; font-size: .78rem;
+            color: rgba(255,255,255,.8); font-weight: 600; position: relative; z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        .clock-status-dot {
+            width: 7px; height: 7px; border-radius: 50%; background: #5eead4;
+            animation: blink 2s ease infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+        .card {
+            background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);
+            padding: 1.5rem; box-shadow: var(--shadow);
+            transition: background .35s, border-color .35s, box-shadow .3s;
+        }
+        .card:hover { box-shadow: 0 6px 32px rgba(0,0,0,.1); }
+        .card-title {
+            font-family: 'DM Serif Display', serif; font-size: 1.15rem; font-weight: 400;
+            color: var(--txt); margin-bottom: 1.25rem; display: flex; align-items: center; gap: .55rem;
+            letter-spacing: -.1px;
+        }
+        .card-title i { color: var(--teal); }
+        .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+        .mode-card {
+            border-radius: 16px; padding: 1.35rem; text-align: center;
+            transition: all .28s cubic-bezier(.23,1,.32,1); border: 1.5px solid transparent;
+            cursor: pointer; position: relative; overflow: hidden;
+        }
+        .mode-normal { background: rgba(99,102,241,.07); border-color: rgba(99,102,241,.3); }
+        .mode-scan { background: rgba(16,185,129,.07); border-color: rgba(16,185,129,.3); }
+        .mode-identify { background: rgba(245,158,11,.07); border-color: rgba(245,158,11,.3); }
+        .mode-active { transform: scale(1.03) !important; box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+        .mode-normal.mode-active { border-color: #6366f1; box-shadow: 0 6px 24px rgba(99,102,241,.2); }
+        .mode-scan.mode-active { border-color: #10b981; box-shadow: 0 6px 24px rgba(16,185,129,.2); }
+        .mode-identify.mode-active { border-color: #f59e0b; box-shadow: 0 6px 24px rgba(245,158,11,.2); }
+        .mode-card:hover { transform: translateY(-3px); }
+        .mode-icon { font-size: 2rem; margin-bottom: .5rem; }
+        .mode-title { font-weight: 700; font-size: .95rem; color: var(--txt); }
+        .mode-desc { font-size: .78rem; color: var(--txt-2); margin-top: .25rem; line-height: 1.5; }
+        .mode-status { margin-top: .6rem; font-size: .72rem; font-weight: 700; }
+        .scan-area {
+            background: var(--teal-pale); border: 2px dashed rgba(13,148,136,.3);
+            border-radius: 16px; padding: 3rem; text-align: center;
+        }
+        .scan-area i { color: var(--teal); animation: scanPulse 2s ease infinite; }
+        @keyframes scanPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.7;transform:scale(.95)} }
+        .scan-prompt { font-size: 1.05rem; font-weight: 600; color: var(--txt); margin-top: 1rem; }
+        .history-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-input); border-radius: 12px; padding: .85rem 1.1rem;
+            margin-bottom: .5rem; border: 1px solid var(--border); transition: all .22s;
+        }
+        .history-item:hover { border-color: var(--teal); transform: translateX(4px); box-shadow: 0 3px 12px rgba(13,148,136,.08); }
+        .tabs-nav {
+            display: flex; gap: 4px; margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border); padding-bottom: .75rem; flex-wrap: wrap;
+        }
+        .tab {
+            padding: .5rem 1.1rem; border-radius: 10px; font-weight: 600; font-size: .84rem;
+            color: var(--txt-2); cursor: pointer; transition: all .2s;
+        }
+        .tab:hover { background: var(--bg-input); color: var(--txt); }
+        .tab-active {
+            background: linear-gradient(135deg, var(--teal), var(--teal-d)) !important;
+            color: white !important; box-shadow: 0 3px 10px var(--teal-glow);
+        }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.35rem 1.5rem;
+            text-align: center; box-shadow: var(--shadow); transition: all .28s;
+        }
+        .stat-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: var(--shadow-lg); }
+        .stat-icon { font-size: 1.75rem; margin-bottom: .4rem; }
+        .stat-val {
+            font-family: 'DM Serif Display', serif; font-size: 2rem; font-weight: 400;
+            color: var(--teal); line-height: 1; letter-spacing: -.5px;
+        }
+        .stat-lbl { font-size: .75rem; font-weight: 600; color: var(--txt-3); margin-top: .3rem; text-transform: uppercase; letter-spacing: .6px; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal), var(--teal-d)); color: white;
+            padding: .6rem 1.25rem; border-radius: 11px; border: none;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: .88rem;
+            box-shadow: 0 3px 12px var(--teal-glow); cursor: pointer; transition: all .22s;
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px var(--teal-glow); }
+        .btn-secondary {
+            background: var(--bg-input); color: var(--txt-2); padding: .6rem 1.25rem;
+            border-radius: 11px; border: 1.5px solid var(--border);
+            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: .88rem;
+            cursor: pointer; transition: all .22s;
+        }
+        .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626); color: white;
+            padding: .55rem 1rem; border-radius: 10px; border: none;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: .85rem;
+            cursor: pointer; box-shadow: 0 3px 10px rgba(239,68,68,.25); transition: all .22s;
+        }
+        .btn-danger:hover { transform: translateY(-1px); }
+        table { border-collapse: collapse; width: 100%; }
+        th {
+            text-align: left; padding: .85rem 1rem; font-size: .75rem; font-weight: 700;
+            letter-spacing: .5px; text-transform: uppercase; color: var(--txt-3);
+            border-bottom: 2px solid var(--border);
+        }
+        td { padding: .85rem 1rem; border-bottom: 1px solid var(--border); font-size: .9rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--teal-pale); }
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; padding: .75rem 1.25rem;
+            border-radius: 14px; color: white; z-index: 9999;
+            transform: translateY(80px) scale(.95); opacity: 0;
+            transition: transform .35s, opacity .3s; font-size: .88rem; font-weight: 600;
+            box-shadow: 0 8px 32px rgba(0,0,0,.2); display: flex; align-items: center; gap: .5rem;
+            border: 1px solid rgba(255,255,255,.15);
+        }
+        .toast.show { transform: translateY(0) scale(1); opacity: 1; }
+        .realtime-badge {
+            position: fixed; bottom: 24px; left: 24px; padding: .4rem 1rem;
+            border-radius: 50px; font-size: .75rem; font-weight: 600;
+            background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--txt-2); display: flex; align-items: center; gap: .4rem;
+            box-shadow: var(--shadow);
+        }
+        .realtime-badge i { color: #10b981; animation: blink 1.5s ease infinite; }
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,.55);
+            backdrop-filter: blur(8px); display: none;
+            align-items: center; justify-content: center; z-index: 1000;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: var(--bg-card); border-radius: 24px; padding: 2rem;
+            max-width: 480px; width: calc(100% - 2rem);
+            border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+            animation: modalIn .35s cubic-bezier(.23,1,.32,1) both;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(.92) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-title {
+            font-family: 'DM Serif Display', serif; font-size: 1.3rem;
+            color: var(--txt); margin-bottom: 1.4rem; font-weight: 400;
+        }
+        .form-input {
+            width: 100%; padding: .75rem 1rem; background: var(--bg-input);
+            border: 1.5px solid var(--border); border-radius: 11px; margin-bottom: .85rem;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: .92rem; color: var(--txt);
+            outline: none; transition: all .22s;
+        }
+        .form-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.12); }
+        .form-input::placeholder { color: var(--txt-3); }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+        .reminder-active-card {
+            border: 1.5px solid rgba(245,158,11,.4);
+            background: linear-gradient(135deg, rgba(245,158,11,.06), rgba(245,158,11,.02));
+            border-radius: var(--radius); padding: 1.5rem;
+            box-shadow: 0 4px 24px rgba(245,158,11,.12);
+            animation: pulseCardGlow 3s ease-in-out infinite;
+        }
+        @keyframes pulseCardGlow {
+            0%,100% { box-shadow: 0 4px 24px rgba(245,158,11,.12); }
+            50% { box-shadow: 0 6px 32px rgba(245,158,11,.22); }
+        }
+        .progress-bar-wrap { height: 8px; background: var(--border); border-radius: 10px; overflow: hidden; }
+        .progress-bar-fill {
+            height: 100%; border-radius: 10px;
+            background: linear-gradient(90deg, var(--teal), var(--teal-l)); transition: width .6s;
+        }
+        .med-item-pending {
+            border: 1px solid rgba(245,158,11,.3); border-radius: 14px; padding: 1rem;
+            margin-bottom: .65rem; background: rgba(245,158,11,.06);
+        }
+        .med-item-taken {
+            border: 1px solid rgba(16,185,129,.2); border-radius: 14px; padding: 1rem;
+            margin-bottom: .65rem; background: rgba(16,185,129,.05); opacity: .8;
+        }
+        @keyframes bellShake {
+            0%,100% { transform: rotate(0); } 15% { transform: rotate(14deg); }
+            30% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); }
+            60% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); }
+        }
+        .auto-switch-banner {
+            background: linear-gradient(135deg, #ef4444, #dc2626); color: white;
+            border-radius: 12px; padding: .75rem 1.25rem; margin-bottom: 1rem;
+            display: none; align-items: center; gap: .75rem; font-size: .88rem; font-weight: 600;
+            animation: slideDown .4s ease both; box-shadow: 0 4px 16px rgba(239,68,68,.3);
+        }
+        .auto-switch-banner.show { display: flex; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 700px) {
+            .nav-user-label, .nav-role-badge { display: none; }
+            .clock-status { display: none; }
+            .dashboard-body { padding: 1rem; }
+            .nav-link-btn span { display: none; }
+            .nav-link-btn { padding: .45rem .6rem; }
+        }
+    </style>
+<!-- FIX: base target=_blank supprime car il detruit sessionStorage sur navigation -->
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div id="autoSwitchBanner" class="auto-switch-banner">
+    <i class="fas fa-bell" style="font-size:1.1rem"></i>
+    <span id="autoSwitchText">Heure de medicament atteinte ! Basculement automatique en mode Normal...</span>
+</div>
+
+<nav class="dashboard-nav">
+    <div class="nav-inner">
+        <a class="nav-brand" href="#">
+            <div class="nav-brand-icon">💊</div>
+            <span class="nav-brand-name">MedReminder</span>
+        </a>
+        <div class="nav-right">
+            <button class="nav-icon-btn" onclick="toggleTheme()" id="themeBtn" title="Mode sombre/clair">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+            <a href="ManageUsers.html" class="nav-link-btn" id="navUsersBtn" title="Gestion des utilisateurs" style="display:none;">
+                <i class="fas fa-users-cog"></i><span>Utilisateurs</span>
+            </a>
+            <a href="Historique.html" class="nav-link-btn" title="Historique des prises" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.25);color:#f59e0b;">
+                <i class="fas fa-clock-rotate-left"></i><span>Historique</span>
+            </a>
+            <a href="Conversation.html" class="nav-link-btn" title="Conversations" style="background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.25);color:#6366f1;">
+                <i class="fas fa-comments"></i><span>Conversation</span>
+            </a>
+            <button class="profile-edit-btn" onclick="openProfileModal()" title="Modifier mon profil">
+                <i class="fas fa-user-pen"></i><span>Profil</span>
+            </button>
+            <div class="nav-user-info">
+                <div class="nav-user-avatar"><i class="fas fa-user-md" style="font-size:.8rem"></i></div>
+                <span class="nav-user-label" id="navUserName">Utilisateur</span>
+                <span class="nav-role-badge" id="navRoleBadge">User</span>
+            </div>
+            <button class="nav-logout-btn" onclick="handleLogout()" title="Se deconnecter">
+                <i class="fas fa-right-from-bracket"></i> Deconnexion
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="dashboard-body">
+    <div class="clock-card">
+        <div class="clock-left">
+            <div id="clockTime" class="clock-time">--:--:--</div>
+            <div id="clockDate" class="clock-date">-- / -- / ----</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;position:relative;z-index:1">
+        <div class="clock-status">
+            <div class="clock-status-dot" id="clockStatusDot"></div><span id="clockStatusLabel">Surveillance active</span>
+        </div>
+        <div id="piStatusBadge" style="font-size:.72rem;font-weight:600;padding:.3rem .8rem;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);position:relative;z-index:1;margin-top:.4rem">
+            ○ Connexion Pi...
+        </div>
+    </div>
+    </div>
+    <div id="reminderSystem"></div>
+    <div id="modeControl"></div>
+    <div id="mainContent"></div>
+</div>
+
+<div id="realtimeBadge" class="realtime-badge">
+    <i class="fas fa-circle" style="font-size:7px"></i> Temps reel
+</div>
+
+<div id="medModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-title" id="medModalTitle">Medicament</div>
+        <input type="hidden" id="medId">
+        <input type="text" id="medName" class="form-input" placeholder="Nom du medicament">
+        <input type="text" id="medIdCode" class="form-input" placeholder="ID d'identification">
+        <input type="time" id="medTime" class="form-input" value="08:00">
+        <textarea id="medNotes" class="form-input" placeholder="Notes (optionnel)" rows="3"></textarea>
+        <div style="display:flex;gap:.75rem;margin-top:.5rem">
+            <button onclick="closeMedModal()" class="btn-secondary" style="flex:1">Annuler</button>
+            <button onclick="saveMed()" class="btn-primary" style="flex:1">Enregistrer</button>
+        </div>
+    </div>
+</div>
+
+<div id="profileModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-title"><i class="fas fa-user-pen" style="color:var(--teal);margin-right:.5rem"></i> Modifier mon profil</div>
+        <input type="hidden" id="profileUserId">
+        <div style="display:flex;gap:1rem;margin-bottom:.85rem">
+            <div style="flex:1">
+                <label style="font-size:.76rem;font-weight:700;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:.45rem">Prenom</label>
+                <input type="text" id="profileFirstName" class="form-input" placeholder="Prenom">
+            </div>
+            <div style="flex:1">
+                <label style="font-size:.76rem;font-weight:700;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:.45rem">Nom</label>
+                <input type="text" id="profileLastName" class="form-input" placeholder="Nom">
+            </div>
+        </div>
+        <div style="margin-bottom:.85rem">
+            <label style="font-size:.76rem;font-weight:700;color:var(--txt-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:.45rem">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
+            <div style="position:relative">
+                <input type="password" id="profilePassword" class="form-input" placeholder="Nouveau mot de passe" style="padding-right:2.5rem">
+                <button type="button" onclick="generateRandomPassword()" style="position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:var(--teal-pale);border:none;color:var(--teal);padding:.3rem .6rem;border-radius:6px;font-size:.75rem;cursor:pointer;font-weight:600">
+                    <i class="fas fa-dice"></i> Aleatoire
+                </button>
+            </div>
+        </div>
+        <div style="display:flex;gap:.75rem;margin-top:.5rem">
+            <button onclick="closeProfileModal()" class="btn-secondary" style="flex:1">Annuler</button>
+            <button onclick="saveProfile()" class="btn-primary" style="flex:1"><i class="fas fa-floppy-disk"></i> Enregistrer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function guardSession() {
+    // Redirection vers login si pas de session authentifiée
+    if (sessionStorage.getItem('mr-auth') !== 'true') {
+        window.location.replace('index.html');
+        return;
+    }
+    // FIX compte-qui-change : reconstruire le displayName depuis toutes les clés disponibles
+    // pour éviter l'affichage "Utilisateur" si mr-firstname est vide au retour d'une autre page
+    const firstName  = sessionStorage.getItem('mr-firstname') || '';
+    const lastName   = sessionStorage.getItem('mr-lastname')  || '';
+    const fullName   = sessionStorage.getItem('mr-user')      || '';
+    const role       = sessionStorage.getItem('mr-role')      || 'user';
+    const displayName = (firstName + ' ' + lastName).trim()
+                     || fullName
+                     || sessionStorage.getItem('mr-email')
+                     || 'Utilisateur';
+    const nameEl = document.getElementById('navUserName');
+    if (nameEl) nameEl.textContent = displayName;
+    const roleEl = document.getElementById('navRoleBadge');
+    if (roleEl) {
+        const roleLabels = { admin: 'Admin', doctor: 'Medecin', nurse: 'Infirmier', user: 'Utilisateur' };
+        roleEl.textContent = roleLabels[role] || role;
+    }
+    const usersBtn = document.getElementById('navUsersBtn');
+    if (usersBtn && role === 'admin') usersBtn.style.display = 'flex';
+})();
+
+let darkMode = false;
+window.toggleTheme = function() {
+    darkMode = !darkMode;
+    document.body.classList.toggle("dark-mode", darkMode);
+    const ico = document.getElementById('themeIcon');
+    if (ico) ico.className = darkMode ? 'fas fa-sun' : 'fas fa-moon';
+    localStorage.setItem('medreminder-theme', darkMode ? 'dark' : 'light');
+};
+(function() {
+    const saved = localStorage.getItem('medreminder-theme');
+    if (saved === 'dark') {
+        darkMode = true;
+        document.body.classList.add('dark-mode');
+        const ico = document.getElementById('themeIcon');
+        if (ico) ico.className = 'fas fa-sun';
+    }
+})();
+
+window.handleLogout = function() {
+    if (confirm("Voulez-vous vraiment vous deconnecter ?")) {
+        sessionStorage.clear();
+        window.location.href = 'index.html';
+    }
+};
+
+window.openProfileModal = function() {
+    const userId = sessionStorage.getItem('mr-user-id');
+    const firstName = sessionStorage.getItem('mr-firstname') || '';
+    const lastName = sessionStorage.getItem('mr-lastname') || '';
+    document.getElementById('profileUserId').value = userId;
+    document.getElementById('profileFirstName').value = firstName;
+    document.getElementById('profileLastName').value = lastName;
+    document.getElementById('profilePassword').value = '';
+    document.getElementById('profileModal').classList.add('open');
+};
+
+window.closeProfileModal = function() {
+    document.getElementById('profileModal').classList.remove('open');
+};
+
+window.generateRandomPassword = function() {
+    let pass = '';
+    for (let i = 0; i < 8; i++) pass += Math.floor(Math.random() * 10);
+    document.getElementById('profilePassword').value = pass;
+    document.getElementById('profilePassword').type = 'text';
+    setTimeout(() => { document.getElementById('profilePassword').type = 'password'; }, 3000);
+};
+</script>
+
+<script type="importmap">
+    {
+        "imports": {
+            "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+        }
+    }
+</script>
+
+<script type="module">
+    import { initializeApp } from "firebase/app";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, where } from "firebase/firestore";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD6dWeuhg6-B1-aEdm7vqueLxN0cXIDwwU",
+        authDomain: "medication-reminder-68279.firebaseapp.com",
+        projectId: "medication-reminder-68279",
+        storageBucket: "medication-reminder-68279.firebasestorage.app",
+        messagingSenderId: "17520126693",
+        appId: "1:17520126693:web:d37fffcb28051073c0820c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+    window.db = db;
+
+    // ============================================
+    // CONFIGURATION EMAILJS
+    // ============================================
+    const EMAILJS_SERVICE_ID = "service_y4ert2x";
+    const EMAILJS_TEMPLATE_ID = "template_cvdnq2g";
+    const EMAILJS_PUBLIC_KEY = "A5LwRfriaaskHL0KK";
+
+    // Initialize EmailJS
+    let emailjsReady = false;
+    try {
+        if (typeof emailjs !== 'undefined') {
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+            emailjsReady = true;
+            console.log("[EmailJS] Initialized successfully");
+        } else {
+            console.warn("[EmailJS] SDK not loaded - email notifications disabled");
+        }
+    } catch(e) {
+        console.warn("[EmailJS] Init failed:", e);
+    }
+
+    let medications = [];
+    let currentMode = "normal";
+    let reminderActive = false;
+    let pendingMeds = [];
+    let takenMeds = [];
+    let currentAlertHour = null;
+    let clockInterval = null;
+    let activeAdminTab = "meds";
+    let scansUnsubscribe = null;
+    let modeUnsubscribe = null;
+    let medsUnsubscribe = null;
+    let autoSwitchInProgress = false;
+
+    const currentUserRole = sessionStorage.getItem('mr-role') || 'user';
+    const currentUserId = sessionStorage.getItem('mr-user-id');
+    const currentUserEmail = sessionStorage.getItem('mr-email') || '';
+    const currentUserName = (sessionStorage.getItem('mr-firstname') || '') + ' ' + (sessionStorage.getItem('mr-lastname') || '');
+
+    function $(id) { return document.getElementById(id); }
+    function esc(str) {
+        if (!str) return "";
+        return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function showToast(msg, isError = false) {
+        const toast = $("toast");
+        toast.innerHTML = (isError ? '<i class="fas fa-circle-exclamation"></i> ' : '<i class="fas fa-circle-check"></i> ') + msg;
+        toast.style.background = isError ? 'linear-gradient(135deg,#dc2626,#b91c1c)' : 'linear-gradient(135deg,#0d9488,#0f766e)';
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3500);
+    }
+
+    function showAutoSwitchBanner(medNames) {
+        const banner = $("autoSwitchBanner");
+        const text = $("autoSwitchText");
+        text.textContent = `Heure de prise atteinte (${medNames}) ! Basculement automatique en mode Normal...`;
+        banner.classList.add("show");
+        setTimeout(() => banner.classList.remove("show"), 5000);
+    }
+
+    if (Notification.permission === "default") Notification.requestPermission();
+
+    // ============================================
+    // FONCTION D'ENVOI D'EMAIL EMAILJS
+    // ============================================
+    async function sendPasswordChangeEmail(toEmail, toName, newPassword) {
+        if (!emailjsReady || typeof emailjs === 'undefined') {
+            console.log("[EmailJS] Notification skipped - EmailJS not available");
+            return false;
+        }
+        
+        try {
+            const roleLabels = { admin: 'Administrateur', doctor: 'Medecin', nurse: 'Infirmier(e)', user: 'Utilisateur' };
+            const templateParams = {
+                to_email: toEmail,
+                to_name: toName,
+                subject: "Mot de passe modifie - MedReminder",
+                action_type: "password_change",
+                details: "Votre mot de passe a ete modifie depuis le tableau de bord MedReminder.",
+                role_label: roleLabels[currentUserRole] || currentUserRole,
+                password: newPassword,
+                app_name: "MedReminder",
+                date_time: new Date().toLocaleString('fr-FR', { 
+                    day: '2-digit', month: 'long', year: 'numeric', 
+                    hour: '2-digit', minute: '2-digit' 
+                }),
+                admin_name: currentUserName.trim() || currentUserEmail
+            };
+            
+            await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+            console.log("[EmailJS] Password change notification sent successfully to:", toEmail);
+            return true;
+        } catch (error) {
+            console.error("[EmailJS] Failed to send email:", error);
+            return false;
+        }
+    }
+
+    function setupModeListener() {
+        const modeRef = doc(db, "system_config", "rfid_mode");
+        modeUnsubscribe = onSnapshot(modeRef, (docSnap) => {
+            if (docSnap.exists()) {
+                const newMode = docSnap.data().mode || "normal";
+                if (newMode !== currentMode) {
+                    currentMode = newMode;
+                    renderModeControl();
+                    renderMainContent();
+                    showToast(`Mode change: ${newMode === "normal" ? "Normal" : newMode === "scan_only" ? "Scan simple" : "Identification"}`);
+                }
+            }
+        });
+    }
+
+    function setupMedsListener() {
+        const medsRef = collection(db, "medications");
+        medsUnsubscribe = onSnapshot(medsRef, (snapshot) => {
+            medications = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderMainContent();
+            renderReminderSystem();
+        });
+    }
+
+    function renderScanMode() {
+        const container = $("mainContent");
+        if (!container) return;
+        container.innerHTML = `
+            <div class="card">
+                <div class="card-title"><i class="fas fa-qrcode" style="color:#10b981"></i> Mode Scan</div>
+                <div class="scan-area">
+                    <i class="fas fa-qrcode" style="font-size:56px"></i>
+                    <p class="scan-prompt">En attente de scan...</p>
+                    <p style="font-size:.82rem;color:var(--txt-3);margin-top:.5rem">Approchez un badge du lecteur</p>
+                </div>
+                <div id="scanHistoryList" style="margin-top:1.5rem"></div>
+            </div>`;
+
+        if (scansUnsubscribe) scansUnsubscribe();
+        const q = query(collection(db, "temp_scans"), orderBy("timestamp", "desc"), limit(50));
+        scansUnsubscribe = onSnapshot(q, (snapshot) => {
+            const historyHtml = $("scanHistoryList");
+            if (!historyHtml) return;
+            if (snapshot.empty) {
+                historyHtml.innerHTML = '<p style="text-align:center;color:var(--txt-3);padding:2rem">Aucun scan enregistre</p>';
+                return;
+            }
+            const uniqueIds = new Set();
+            let html = '<h4 style="font-weight:600;margin-bottom:1rem;color:var(--txt-2);font-size:.85rem;text-transform:uppercase;letter-spacing:.4px"><i class="fas fa-satellite-dish" style="color:var(--teal);margin-right:.4rem"></i>Liste des ID uniques</h4>';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const id = data.rfidId || "???";
+                if (!uniqueIds.has(id)) {
+                    uniqueIds.add(id);
+                    html += `<div class="history-item"><div><div style="font-weight:700;font-family:monospace;color:var(--txt)">${esc(id)}</div></div></div>`;
+                }
+            });
+            historyHtml.innerHTML = html;
+        });
+    }
+
+    function renderIdentifyMode() {
+        const container = $("mainContent");
+        container.innerHTML = `
+            <div class="card">
+                <div class="card-title"><i class="fas fa-magnifying-glass" style="color:#f59e0b"></i> Mode Identification</div>
+                <div class="scan-area">
+                    <i class="fas fa-magnifying-glass" style="font-size:56px;color:#f59e0b"></i>
+                    <p class="scan-prompt">Approchez un badge du lecteur</p>
+                </div>
+                <div style="margin-top:1.5rem">
+                    <div style="font-weight:600;margin-bottom:.85rem;color:var(--txt-2);font-size:.85rem;letter-spacing:.3px;text-transform:uppercase">
+                        <i class="fas fa-list" style="color:var(--teal);margin-right:.4rem"></i>Liste des medicaments
+                    </div>
+                    ${medications.map(med => `
+                        <div class="history-item">
+                            <div>
+                                <div style="font-weight:700;font-size:.95rem">${esc(med.name)}</div>
+                                <div style="font-size:.75rem;font-family:monospace;color:var(--txt-3)">ID: ${esc(med.rfidId)}</div>
+                                ${med.notes ? `<div style="font-size:.72rem;color:var(--txt-2);margin-top:.2rem"><i class="fas fa-note-sticky"></i> ${esc(med.notes)}</div>` : ""}
+                            </div>
+                            <span style="background:var(--teal-pale);color:var(--teal);padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:700;white-space:nowrap">
+                                <i class="fas fa-clock" style="margin-right:.3rem"></i>${esc(med.scheduledTime)}
+                            </span>
+                        </div>
+                    `).join('') || "<p style='color:var(--txt-3);text-align:center;padding:1.5rem'>Aucun medicament enregistre</p>"}
+                </div>
+            </div>`;
+    }
+
+    function canEditMedications() {
+        return currentUserRole === 'doctor' || currentUserRole === 'nurse';
+    }
+
+    function renderAdminDashboard() {
+        const container = $("mainContent");
+        const canEditMeds = canEditMedications();
+        
+        container.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:0">
+                <div class="stat-card"><div class="stat-icon">💊</div><div id="statMeds" class="stat-val">${medications.length}</div><div class="stat-lbl">Medicaments</div></div>
+                <div class="stat-card"><div class="stat-icon">📡</div><div id="statScans" class="stat-val">—</div><div class="stat-lbl">Scans</div></div>
+                </div>
+            <div class="card">
+                <div class="tabs-nav">
+                    <div onclick="switchAdminTab('meds')" id="adminTabMeds" class="tab tab-active">💊 Medicaments</div>
+                    <div onclick="switchAdminTab('scans')" id="adminTabScans" class="tab">📡 Scans</div>
+                </div>
+                <div id="adminTabContent"></div>
+            </div>`;
+
+        getDocs(collection(db, "temp_scans")).then(snap => {
+            if ($("statScans")) $("statScans").textContent = snap.size;
+        }).catch(() => {});
+
+        renderAdminMeds();
+    }
+
+    function renderAdminMeds() {
+        const container = $("adminTabContent");
+        if (!container) return;
+        const canEdit = canEditMedications();
+        
+        let html = `<div>`;
+        if (canEdit) {
+            html += `<button onclick="openMedModal()" class="btn-primary" style="margin-bottom:1.25rem"><i class="fas fa-plus" style="margin-right:.4rem"></i>Ajouter un medicament</button>`;
+        } else {
+            html += `<div style="background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.3);border-radius:12px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--txt-2);display:flex;align-items:center;gap:.5rem"><i class="fas fa-lock" style="color:#f59e0b"></i> Seuls les medecins et infirmiers peuvent gerer les medicaments</div>`;
+        }
+        html += `<div style="overflow-x:auto"><table><thead><tr><th>Nom</th><th>ID</th><th>Heure</th><th>Notes</th>${canEdit ? '<th>Actions</th>' : ''}</tr></thead><tbody>`;
+        html += medications.map(med => `
+            <tr>
+                <td style="font-weight:600">${esc(med.name)}</td>
+                <td style="font-family:monospace;font-size:.85rem;color:var(--txt-3)">${esc(med.rfidId)}</td>
+                <td><span style="background:var(--teal-pale);color:var(--teal);padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700">${esc(med.scheduledTime)}</span></td>
+                <td style="font-size:.85rem;color:var(--txt-3)">${med.notes ? (med.notes.length > 30 ? med.notes.substring(0,30)+"..." : esc(med.notes)) : "—"}</td>
+                ${canEdit ? `<td>
+                    <button onclick="editMed('${med.id}')" style="background:rgba(13,148,136,.1);border:none;color:var(--teal);margin-right:6px;font-size:.88rem;padding:.3rem .65rem;border-radius:8px;cursor:pointer" title="Modifier"><i class="fas fa-pen"></i></button>
+                    <button onclick="deleteMed('${med.id}')" style="background:rgba(239,68,68,.1);border:none;color:#ef4444;font-size:.88rem;padding:.3rem .65rem;border-radius:8px;cursor:pointer" title="Supprimer"><i class="fas fa-trash"></i></button>
+                </td>` : ''}
+            </tr>
+        `).join('');
+        html += `${medications.length === 0 ? '<tr><td colspan="' + (canEdit ? 5 : 4) + '" style="padding:2rem;text-align:center;color:var(--txt-3)"><i class="fas fa-inbox" style="font-size:1.5rem;margin-bottom:.5rem;display:block"></i>Aucun medicament enregistre</td></tr>' : ''}</tbody></table></div></div>`;
+        container.innerHTML = html;
+    }
+
+    function renderAdminScans() {
+        const container = $("adminTabContent");
+        if (!container) return;
+        container.innerHTML = `<div id="adminScanList" style="color:var(--txt-3);text-align:center;padding:2rem"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>`;
+        const q = query(collection(db, "temp_scans"), orderBy("timestamp", "desc"), limit(100));
+        onSnapshot(q, (snap) => {
+            const div = $("adminScanList");
+            if (!div) return;
+            if (snap.empty) { div.innerHTML = "<p style='text-align:center;padding:2rem;color:var(--txt-3)'>Aucun scan enregistre</p>"; return; }
+            const uniqueIds = new Set();
+            let html = '<div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>ID</th><th>Date</th></tr></thead><tbody>';
+            snap.forEach(doc => {
+                const d = doc.data();
+                const id = d.rfidId || "-";
+                if (!uniqueIds.has(id)) {
+                    uniqueIds.add(id);
+                    const date = d.timestamp ? new Date(d.timestamp.toDate()).toLocaleString("fr-FR") : "-";
+                    html += `<tr><td style="font-family:monospace;font-size:.85rem">${esc(id)}</td><td style="font-size:.85rem">${date}</td></tr>`;
+                }
+            });
+            html += "</tbody></table></div>";
+            div.innerHTML = html;
+        });
+    }
+
+    window.switchAdminTab = function(tab) {
+        activeAdminTab = tab;
+        $("adminTabMeds")?.classList.remove("tab-active");
+        $("adminTabScans")?.classList.remove("tab-active");
+        if (tab === "meds") { $("adminTabMeds")?.classList.add("tab-active"); renderAdminMeds(); }
+        else { $("adminTabScans")?.classList.add("tab-active"); renderAdminScans(); }
+    };
+
+    function renderModeControl() {
+        const container = $("modeControl");
+        if (!container) return;
+        container.innerHTML = `
+            <div class="card">
+                <div class="card-title"><i class="fas fa-sliders-h"></i> Controle des modes</div>
+                <div class="mode-grid">
+                    <div onclick="setMode('normal')" class="mode-card mode-normal ${currentMode==="normal"?"mode-active":""}">
+                        <div class="mode-icon">🔔</div><div class="mode-title">Mode Normal</div>
+                        <div class="mode-desc">Alarme + Verification ID</div>
+                        <div class="mode-status" style="color:${currentMode==="normal"?"#6366f1":"var(--txt-3)"}">${currentMode==="normal"?"● Actif":"○ Inactif"}</div>
+                    </div>
+                    <div onclick="setMode('scan_only')" class="mode-card mode-scan ${currentMode==="scan_only"?"mode-active":""}">
+                        <div class="mode-icon">📡</div><div class="mode-title">Mode Scan</div>
+                        <div class="mode-desc">Lecture simple</div>
+                        <div class="mode-status" style="color:${currentMode==="scan_only"?"#10b981":"var(--txt-3)"}">${currentMode==="scan_only"?"● Actif":"○ Inactif"}</div>
+                    </div>
+                    <div onclick="setMode('identify')" class="mode-card mode-identify ${currentMode==="identify"?"mode-active":""}">
+                        <div class="mode-icon">🔍</div><div class="mode-title">Mode Identification</div>
+                        <div class="mode-desc">Trouve le medicament</div>
+                        <div class="mode-status" style="color:${currentMode==="identify"?"#f59e0b":"var(--txt-3)"}">${currentMode==="identify"?"● Actif":"○ Inactif"}</div>
+                    </div>
+                </div>
+            </div>`;
+    }
+
+    function renderMainContent() {
+        if (currentMode === "scan_only") { renderScanMode(); return; }
+        if (currentMode === "identify") { renderIdentifyMode(); return; }
+        renderAdminDashboard();
+    }
+
+    function renderReminderSystem() {
+        const container = $("reminderSystem");
+        if (!container) return;
+        if (!reminderActive || pendingMeds.length === 0) {
+            container.innerHTML = `<div class="card" style="text-align:center;padding:1.25rem"><p style="color:var(--txt-3);font-size:.9rem"><i class="fas fa-clock" style="margin-right:.4rem"></i>Aucun rappel actif pour l'instant</p></div>`;
+            return;
+        }
+        const takenCount = takenMeds.length;
+        const total = pendingMeds.length;
+        const pct = total > 0 ? (takenCount / total) * 100 : 0;
+        container.innerHTML = `
+            <div class="reminder-active-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                    <div>
+                        <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;display:flex;align-items:center;gap:.5rem">
+                            <i class="fas fa-bell" style="color:#f59e0b;animation:bellShake 1s ease-in-out infinite"></i> Rappel actif
+                        </div>
+                        <p style="color:var(--txt-3);font-size:.82rem;margin-top:.2rem">Heure prevue : <strong>${currentAlertHour}</strong></p>
+                    </div>
+                </div>
+                <div style="margin-bottom:1.25rem">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.82rem;color:var(--txt-2)">
+                        <span>Progression</span><span style="font-weight:700;color:var(--teal)">${pct.toFixed(0)}%</span>
+                    </div>
+                    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+                </div>
+                ${pendingMeds.map(med => `
+                    <div class="${med.taken ? 'med-item-taken' : 'med-item-pending'}">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div style="font-weight:700;font-size:.95rem">${esc(med.name)}</div>
+                                <div style="font-size:.78rem;color:var(--txt-3);font-family:monospace">ID: ${esc(med.rfidId)}</div>
+                            </div>
+                            ${med.taken ? '<span style="color:#10b981;font-weight:700;font-size:.85rem"><i class="fas fa-circle-check"></i> Pris</span>' : `<button onclick="markMedTaken('${med.id}')" class="btn-primary" style="font-size:.82rem;padding:.45rem .9rem"><i class="fas fa-check"></i> Marquer pris</button>`}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>`;
+    }
+
+    // FIX: markMedTaken persiste la prise dans Firestore medication_logs
+    // FIX #10 v2.7: Vérification doublon améliorée avec gestion d'erreur index
+    window.markMedTaken = async function(medId) {
+        const idx = pendingMeds.findIndex(m => m.id === medId);
+        if (idx !== -1 && !pendingMeds[idx].taken) {
+            pendingMeds[idx].taken = true;
+            pendingMeds[idx].takenAt = Date.now();
+            takenMeds.push(medId);
+            renderReminderSystem();
+            showToast(`${pendingMeds[idx].name} marque comme pris`);
+
+            // Écriture dans medication_logs pour synchroniser avec Historique.html
+            try {
+                const med = pendingMeds[idx];
+                // FIX timezone v2.7: Utiliser toLocaleDateString avec timezone explicite
+                const today = new Date().toLocaleDateString('fr-CA', { 
+                    timeZone: 'Africa/Tunis',
+                    year: 'numeric', month: '2-digit', day: '2-digit'
+                });
+                const nowHM = new Date().toLocaleTimeString('fr-FR', {
+                    timeZone: 'Africa/Tunis',
+                    hour:'2-digit', minute:'2-digit'
+                });
+
+                // FIX #10 v2.7 : Vérifier si un log existe déjà pour ce médicament aujourd'hui
+                const { getDocs, query, where, collection: col, limit } =
+                    await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+
+                let existingTaken = null;
+                let existingMissed = null;
+
+                try {
+                    existingTaken = await getDocs(
+                        query(col(db, "medication_logs"),
+                            where("medicationId", "==", med.id),
+                            where("date", "==", today),
+                            where("status", "==", "taken"),
+                            limit(1))
+                    );
+                } catch(indexErr) {
+                    console.warn("[markMedTaken] Index manquant pour verification taken:", indexErr.message);
+                    // Continuer sans vérification (risque de doublon mais mieux que de perdre la donnée)
+                }
+
+                try {
+                    existingMissed = await getDocs(
+                        query(col(db, "medication_logs"),
+                            where("medicationId", "==", med.id),
+                            where("date", "==", today),
+                            where("status", "==", "missed"),
+                            limit(1))
+                    );
+                } catch(indexErr) {
+                    console.warn("[markMedTaken] Index manquant pour verification missed:", indexErr.message);
+                }
+
+                if (existingTaken && !existingTaken.empty) {
+                    console.log("[markMedTaken] Log taken existant détecté, pas de doublon créé.");
+                } else {
+                    // Si un log missed existe, le supprimer avant de créer le log taken
+                    if (existingMissed && !existingMissed.empty) {
+                        console.log("[markMedTaken] Log missed existant, suppression avant création taken...");
+                        for (const docSnap of existingMissed.docs) {
+                            await deleteDoc(doc(db, "medication_logs", docSnap.id));
+                        }
+                    }
+
+                    await addDoc(collection(db, "medication_logs"), {
+                        medicationId:   med.id,
+                        medicationName: med.name || 'Inconnu',
+                        rfidId:         med.rfidId || '',
+                        scheduledTime:  med.scheduledTime || nowHM,
+                        date:           today,
+                        status:         'taken',
+                        reason:         'Prise confirmee manuellement (Dashboard)',
+                        detectedAt:     serverTimestamp(),
+                        userId:         sessionStorage.getItem('mr-user-id') || 'dashboard_user',
+                        source:         'manual_dashboard',
+                        success:        true,
+                        method:         'manual',
+                        device:         'web_dashboard'
+                    });
+                    console.log("[markMedTaken] Log taken créé avec succès");
+                }
+            } catch(e) {
+                console.error("[markMedTaken] Erreur ecriture medication_logs:", e);
+                showToast("Erreur de synchronisation avec l'historique", true);
+            }
+
+            if (takenMeds.length === pendingMeds.length) {
+                showToast("Tous les medicaments ont ete pris !");
+                setTimeout(() => { reminderActive = false; pendingMeds = []; takenMeds = []; currentAlertHour = null; renderReminderSystem(); }, 3000);
+            }
+        }
+    };
+
+    async function autoSwitchToNormal(matchingMeds) {
+        if (autoSwitchInProgress) return;
+        autoSwitchInProgress = true;
+        const medNames = matchingMeds.map(m => m.name).join(", ");
+        showAutoSwitchBanner(medNames);
+        try {
+            await setDoc(doc(db, "system_config", "rfid_mode"), { 
+                mode: "normal", updatedAt: serverTimestamp(), updatedBy: "system_auto", reason: "medication_time_reached"
+            });
+            currentMode = "normal";
+            renderModeControl();
+            renderMainContent();
+            showToast(`Mode Normal active automatiquement — heure de prise atteinte (${medNames})`);
+        } catch(e) {
+            console.error("Auto-switch error:", e);
+            showToast("Erreur lors du basculement automatique", true);
+        } finally {
+            // BUG-D2 FIX: Reset immédiat après succès (2s) pour ne pas bloquer
+            // les futurs auto-switches d'autres médicaments planifiés différemment.
+            setTimeout(() => { autoSwitchInProgress = false; }, 2000);
+        }
+    }
+
+    // FIX v2.7: Détection améliorée avec timezone explicite
+    function checkMedTime(h, m) {
+        const nowStr = `${h}:${m}`;
+        const matching = medications.filter(med => med.scheduledTime === nowStr);
+        if (matching.length > 0 && !reminderActive) {
+            if (currentMode !== "normal") {
+                autoSwitchToNormal(matching);
+                return;
+            }
+            // Vérifier que les médicaments n'ont pas déjà été pris aujourd'hui
+            const today = new Date().toLocaleDateString('fr-CA', { 
+                timeZone: 'Africa/Tunis',
+                year: 'numeric', month: '2-digit', day: '2-digit'
+            });
+
+            // Vérifier dans medication_logs si déjà pris
+            const alreadyTaken = matching.filter(med => {
+                // Vérification simple: si le médicament est dans takenMeds
+                return takenMeds.includes(med.id);
+            });
+
+            if (alreadyTaken.length === matching.length) {
+                console.log("[checkMedTime] Tous les médicaments déjà pris pour", nowStr);
+                return;
+            }
+
+            const pending = matching.filter(med => !takenMeds.includes(med.id));
+
+            reminderActive = true;
+            currentAlertHour = nowStr;
+            pendingMeds = pending.map(med => ({ ...med, taken: false }));
+            takenMeds = [];
+            renderReminderSystem();
+            if (Notification.permission === "granted") {
+                new Notification("MedReminder — Rappel medicament", {
+                    body: `Il est ${nowStr} — temps de prendre ${pending.map(m => m.name).join(", ")}`,
+                    icon: "https://cdn-icons-png.flaticon.com/512/3063/3063470.png"
+                });
+            }
+            showToast(`Heure de prendre ${pending.map(m => m.name).join(", ")}`);
+        }
+    }
+
+    // [FIX-TIMEZONE v2.8] tickClock force Africa/Tunis pour que la detection
+    // d'heure de medicament soit identique au Raspberry Pi.
+    // Avant: new Date().getHours() utilisait le timezone du navigateur
+    // (risque de decalage 1h si le navigateur est en UTC).
+    function tickClock() {
+        const now = new Date();
+        const ct = $("clockTime");
+        const cd = $("clockDate");
+
+        // Heure forcee sur Africa/Tunis (meme timezone que le Pi)
+        const parts = new Intl.DateTimeFormat('fr-CA', {
+            timeZone: 'Africa/Tunis',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hour12: false
+        }).formatToParts(now);
+        const H = parts.find(p => p.type === 'hour').value;
+        const M = parts.find(p => p.type === 'minute').value;
+        const S = parts.find(p => p.type === 'second').value;
+
+        // Date aussi en Africa/Tunis
+        const dateParts = new Intl.DateTimeFormat('fr-FR', {
+            timeZone: 'Africa/Tunis',
+            day: '2-digit', month: '2-digit', year: 'numeric'
+        }).formatToParts(now);
+        const day   = dateParts.find(p => p.type === 'day').value;
+        const month = dateParts.find(p => p.type === 'month').value;
+        const year  = dateParts.find(p => p.type === 'year').value;
+
+        if (ct) ct.textContent = `${H}:${M}:${S}`;
+        if (cd) cd.textContent = `${day}/${month}/${year}`;
+        checkMedTime(H, M);
+    }
+
+    async function loadMedications() {
+        try {
+            const snap = await getDocs(collection(db, "medications"));
+            medications = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } catch(e) { medications = []; }
+    }
+
+    async function getCurrentMode() {
+        try {
+            const docRef = await getDoc(doc(db, "system_config", "rfid_mode"));
+            currentMode = docRef.exists() ? (docRef.data().mode || "normal") : "normal";
+            if (!docRef.exists()) await setDoc(doc(db, "system_config", "rfid_mode"), { mode: "normal", updatedAt: serverTimestamp() });
+        } catch(e) { currentMode = "normal"; }
+    }
+
+    window.setMode = async function(mode) {
+        try {
+            await setDoc(doc(db, "system_config", "rfid_mode"), { mode, updatedAt: serverTimestamp(), updatedBy: "admin" });
+            currentMode = mode;
+            renderModeControl();
+            renderMainContent();
+            showToast(`Mode ${mode === "normal" ? "Normal" : mode === "scan_only" ? "Scan simple" : "Identification"} active`);
+        } catch(e) { showToast("Erreur lors du changement de mode", true); }
+    };
+
+    window.openMedModal = async function(id) {
+        if (!canEditMedications()) {
+            showToast("Seuls les medecins et infirmiers peuvent modifier les medicaments", true);
+            return;
+        }
+        
+        const med = id ? medications.find(m => m.id === id) : null;
+        if ($("medId")) $("medId").value = med?.id || "";
+        if ($("medName")) $("medName").value = med?.name || "";
+        if ($("medIdCode")) $("medIdCode").value = med?.rfidId || "";
+        if ($("medTime")) $("medTime").value = med?.scheduledTime || "08:00";
+        if ($("medNotes")) $("medNotes").value = med?.notes || "";
+        if ($("medModalTitle")) $("medModalTitle").textContent = med ? "Modifier le medicament" : "Ajouter un medicament";
+        $("medModal")?.classList.add("open");
+    };
+
+    window.closeMedModal = function() { $("medModal")?.classList.remove("open"); };
+
+    window.saveMed = async function() {
+        if (!canEditMedications()) {
+            showToast("Permission refusee", true);
+            return;
+        }
+        
+        const id = $("medId").value;
+        const data = { 
+            name: $("medName").value.trim(), 
+            rfidId: $("medIdCode").value.trim(), 
+            scheduledTime: $("medTime").value, 
+            notes: $("medNotes").value.trim() 
+        };
+        if (!data.name || !data.rfidId || !data.scheduledTime) { showToast("Champs requis (Nom, ID, Heure)", true); return; }
+        try {
+            if (id) { await updateDoc(doc(db, "medications", id), data); showToast("Medicament modifie"); }
+            else { await addDoc(collection(db, "medications"), { ...data, createdAt: serverTimestamp() }); showToast("Medicament ajoute"); }
+            closeMedModal();
+        } catch(e) { showToast("Erreur: " + e.message, true); }
+    };
+
+    window.editMed = (id) => openMedModal(id);
+    
+    window.deleteMed = async function(id) {
+        if (!canEditMedications()) {
+            showToast("Permission refusee", true);
+            return;
+        }
+        
+        if (confirm("Supprimer definitivement ce medicament ?")) {
+            try { await deleteDoc(doc(db, "medications", id)); showToast("Medicament supprime"); }
+            catch(e) { showToast("Erreur lors de la suppression", true); }
+        }
+    };
+
+    // ============================================
+    // FONCTION saveProfile CORRIGÉE AVEC EMAILJS
+    // ============================================
+    window.saveProfile = async function() {
+        console.log("=== saveProfile() démarré ===");
+        
+        const userId = document.getElementById('profileUserId').value;
+        const firstName = document.getElementById('profileFirstName').value.trim();
+        const lastName = document.getElementById('profileLastName').value.trim();
+        const passwordInput = document.getElementById('profilePassword');
+        const password = passwordInput.value;
+        
+        console.log("userId:", userId);
+        console.log("firstName:", firstName);
+        console.log("lastName:", lastName);
+        console.log("password (brut):", password);
+        console.log("password length:", password.length);
+        console.log("password type:", typeof password);
+        
+        if (!firstName || !lastName) { 
+            showToast("Prenom et nom sont requis", true); 
+            return; 
+        }
+        
+        let passwordWasChanged = false;
+        
+        try {
+            const userRef = doc(db, "users", userId);
+            const userSnap = await getDoc(userRef);
+            
+            console.log("Document existe?", userSnap.exists());
+            
+            // Construire les données à mettre à jour
+            const data = { 
+                firstName: firstName, 
+                lastName: lastName, 
+                name: `${firstName} ${lastName}`.trim(), 
+                updatedAt: serverTimestamp() 
+            };
+            
+            console.log("Données de base:", JSON.stringify(data));
+            
+            // CORRECTION CRITIQUE: Vérifier explicitement si le mot de passe est non-vide
+            const hasPassword = password !== null && password !== undefined && password.trim() !== '';
+            console.log("hasPassword:", hasPassword);
+            
+            if (hasPassword) {
+                if (password.length < 6) { 
+                    showToast("Mot de passe trop court (min. 6 caracteres)", true); 
+                    return; 
+                }
+                // FORCER l'ajout du mot de passe dans les données
+                data.password = password;
+                passwordWasChanged = true;
+                console.log("Mot de passe AJOUTE aux données:", data.password);
+            } else {
+                console.log("Mot de passe VIDE - pas de mise à jour du mot de passe");
+            }
+            
+            console.log("Données finales à envoyer:", JSON.stringify(data));
+            
+            // Si le document n'existe pas, le créer avec setDoc
+            if (!userSnap.exists()) {
+                data.email = sessionStorage.getItem('mr-email') || '';
+                data.role = sessionStorage.getItem('mr-role') || 'user';
+                data.createdAt = serverTimestamp();
+                console.log("Création du document avec setDoc...");
+                await setDoc(userRef, data);
+                console.log("Document créé avec succès");
+            } else {
+                // Mettre à jour le document existant
+                console.log("Mise à jour du document avec updateDoc...");
+                await updateDoc(userRef, data);
+                console.log("Document mis à jour avec succès");
+            }
+            
+            // Vérification: relire le document pour confirmer
+            const verifySnap = await getDoc(userRef);
+            const verifyData = verifySnap.data();
+            console.log("Vérification - password dans Firestore:", verifyData.password ? "PRÉSENT" : "ABSENT");
+            
+            // ============================================
+            // ENVOI D'EMAIL SI MOT DE PASSE MODIFIÉ
+            // ============================================
+            if (passwordWasChanged) {
+                const userEmail = sessionStorage.getItem('mr-email') || '';
+                const userDisplayName = `${firstName} ${lastName}`.trim();
+                
+                console.log("[EmailJS] Tentative d'envoi d'email à:", userEmail);
+                
+                const emailSent = await sendPasswordChangeEmail(userEmail, userDisplayName, password);
+                
+                if (emailSent) {
+                    showToast("Profil mis a jour — Email de confirmation envoye");
+                } else {
+                    showToast("Profil mis a jour — Email non envoye (service indisponible)");
+                }
+            } else {
+                showToast("Profil mis a jour");
+            }
+            
+            // Mettre à jour sessionStorage
+            sessionStorage.setItem('mr-firstname', firstName);
+            sessionStorage.setItem('mr-lastname', lastName);
+            const displayName = `${firstName} ${lastName}`.trim();
+            const nameEl = document.getElementById('navUserName');
+            if (nameEl) nameEl.textContent = displayName;
+            
+            // Vider le champ mot de passe pour la prochaine fois
+            passwordInput.value = '';
+            
+            closeProfileModal();
+        } catch(e) { 
+            console.error("ERREUR saveProfile:", e);
+            showToast("Erreur: " + e.message, true); 
+        }
+        
+        console.log("=== saveProfile() terminé ===");
+    };
+
+    // [FIX-PISTATUS v2.8] Lecture temps reel du statut Raspberry Pi
+    // Le Pi ecrit dans system_status/raspberry_pi toutes les 3s.
+    // On affiche l'etat connexion dans la clock card.
+    function setupPiStatusListener() {
+        try {
+            const piRef = doc(db, "system_status", "raspberry_pi");
+            onSnapshot(piRef, (snap) => {
+                const badge = $("piStatusBadge");
+                const dot   = $("clockStatusDot");
+                const label = $("clockStatusLabel");
+                if (!snap.exists()) {
+                    if (badge) { badge.textContent = '○ Pi hors ligne'; badge.style.color = '#ef4444'; }
+                    if (dot)   dot.style.background = '#ef4444';
+                    if (label) label.textContent = 'Pi hors ligne';
+                    return;
+                }
+                const data = snap.data();
+                const lastSeen = data.lastSeen ? data.lastSeen.toDate() : null;
+                const isOnline = lastSeen && (Date.now() - lastSeen.getTime() < 15000);
+                const piMode   = data.mode || '?';
+                const piAlarm  = data.alarmActive ? ' 🔔 ALARME' : '';
+                const piVersion = data.version ? ` v${data.version}` : '';
+
+                if (badge) {
+                    badge.textContent = isOnline
+                        ? `● Pi connecté | Mode: ${piMode}${piAlarm}`
+                        : '○ Pi hors ligne';
+                    badge.style.color = isOnline ? '#5eead4' : '#ef4444';
+                    badge.title = isOnline
+                        ? `IP: ${data.ipAddress || '?'} | ${data.medicationsCount || 0} méd. | ${piVersion}`
+                        : 'Raspberry Pi non detecte (verifier alimentation et connexion)';
+                }
+                if (dot)   dot.style.background = isOnline ? '#5eead4' : '#ef4444';
+                if (label) label.textContent = isOnline ? 'Surveillance active' : 'Pi hors ligne';
+            }, (err) => {
+                console.warn("[PiStatus] Erreur listener:", err.message);
+            });
+        } catch(e) {
+            console.warn("[PiStatus] Setup echoue:", e.message);
+        }
+    }
+    async function init() {
+        await loadMedications();
+        await getCurrentMode();
+        setupModeListener();
+        setupMedsListener();
+        setupPiStatusListener();   // [FIX-PISTATUS v2.8]
+        clockInterval = setInterval(tickClock, 1000);
+        tickClock();
+        renderModeControl();
+        renderMainContent();
+        renderReminderSystem();
+    }
+
+    init();
+</script>
+
+</body>
+</html>

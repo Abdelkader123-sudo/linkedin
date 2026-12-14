@@ -1,0 +1,34 @@
+<resources>
+    <string name="monitoring_title">Surveillance des alertes</string>
+    <string name="monitoring_running">Suivi actif jusqu’à la fin de la durée choisie.</string>
+    <string name="monitoring_retry">Connexion impossible. Nouvelle tentative en cours.</string>
+    <string name="monitoring_channel">Surveillance du troupeau</string>
+    <string name="monitoring_alert_title">Alerte du troupeau</string>
+    <string name="monitoring_alert_detected">Une alerte active a été détectée.</string>
+    <string name="monitoring_action_open">Voir les alertes</string>
+    <string name="work_presence_title">Présence au travail</string>
+    <string name="work_presence_active">Vérification GPS active pendant votre journée de travail.</string>
+    <string name="work_presence_retry">Position en attente. Vérifiez le GPS et la connexion.</string>
+    <string name="work_presence_inside">Présence confirmée dans la zone de travail.</string>
+    <string name="work_presence_outside">La position indique que vous êtes hors de la zone de travail.</string>
+    <string name="work_presence_uncertain">Position reçue, mais sa précision ne permet pas de confirmer la zone.</string>
+    <string name="work_presence_channel">Présence au travail</string>
+    <string name="unknown_animal">Animal</string>
+    <string name="message_notification_title">Nouveau message</string>
+    <string name="message_notification_body">Vous avez reçu un nouveau message.</string>
+    <string name="message_notification_channel">Messages</string>
+    <string name="alertes_widget_name">Ferme TN</string>
+    <string name="alertes_widget_title">GPS bétail</string>
+    <string name="alertes_widget_attention">Alertes actives</string>
+    <string name="alertes_widget_stable">Tout va bien</string>
+    <string name="alertes_widget_pending">Synchronisation</string>
+    <string name="alertes_widget_offline">Hors connexion</string>
+    <string name="alertes_widget_subtitle">Surveillance intelligente</string>
+    <string name="alertes_widget_singular">alerte active</string>
+    <string name="alertes_widget_plural">alertes actives</string>
+    <string name="alertes_widget_last_update">Dernière mise à jour</string>
+    <string name="alertes_widget_never_updated">Jamais synchronisé</string>
+    <string name="alertes_widget_refresh">Rafraîchir</string>
+    <string name="alertes_widget_view">Voir les alertes</string>
+    <string name="alertes_widget_view_short">Alertes</string>
+</resources>

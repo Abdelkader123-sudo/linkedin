@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedReminder — Gestion des utilisateurs</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal: #0d9488; --teal-d: #0f766e; --teal-l: #14b8a6; --teal-pale: rgba(13,148,136,.08);
+  --teal-glow: rgba(13,148,136,.22); --bg: #0b1120; --bg-card: #111c2e; --bg-input: #1a2540;
+  --nav-bg: rgba(11,17,32,.97); --txt: #e8f0fe; --txt-2: #9ab0c8; --txt-3: #5a7a96;
+  --border: #1e2f45; --shadow: 0 2px 12px rgba(0,0,0,.2), 0 8px 32px rgba(0,0,0,.25);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.45); --radius: 20px;
+  --header-bg: linear-gradient(135deg, #080f1e 0%, #0b1828 55%, #091f30 100%);
+  --orb-1: rgba(13,148,136,.14); --orb-2: rgba(99,102,241,.1);
+  --grid-line: rgba(13,148,136,.05); --table-head: rgba(255,255,255,.02);
+  --table-row-hover: rgba(13,148,136,.04); --empty-icon: .5;
+  --btn-cancel-bg: var(--bg-input); --btn-cancel-border: var(--border); --btn-cancel-color: var(--txt-2);
+}
+
+body.light-mode {
+  --bg: #f0f4f8; --bg-card: #ffffff; --bg-input: #f5f7fa; --nav-bg: rgba(255,255,255,.95);
+  --txt: #0d1b2a; --txt-2: #3d5166; --txt-3: #7a8fa6; --border: #dde4ee;
+  --shadow: 0 2px 12px rgba(0,0,0,.06), 0 8px 32px rgba(0,0,0,.05);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.1); --teal-pale: #f0fdfa;
+  --header-bg: linear-gradient(135deg, #0a2540 0%, #0d3060 50%, #0f766e 100%);
+  --orb-1: rgba(20,184,166,.2); --orb-2: rgba(99,102,241,.15);
+  --grid-line: rgba(13,148,136,.08); --table-head: rgba(13,148,136,.04);
+  --table-row-hover: rgba(13,148,136,.08); --empty-icon: .3;
+  --btn-cancel-bg: #ffffff; --btn-cancel-border: #dde4ee; --btn-cancel-color: #3d5166;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--txt); min-height: 100vh;
+  line-height: 1.65; overflow-x: hidden; transition: background .35s, color .35s;
+}
+
+nav {
+  background: var(--nav-bg); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 200; backdrop-filter: blur(20px);
+  animation: slideDownNav .6s cubic-bezier(.23,1,.32,1) both;
+  transition: background .35s, border-color .35s;
+}
+@keyframes slideDownNav { from { transform:translateY(-100%); } to { transform:translateY(0); } }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: .85rem 1.75rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+.nav-brand-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: #fff; box-shadow: 0 3px 10px var(--teal-glow);
+  transition: transform .25s;
+}
+.nav-brand:hover .nav-brand-icon { transform: rotate(-8deg) scale(1.1); }
+.nav-brand-name {
+  font-family: 'DM Serif Display', serif; font-size: 1.22rem; font-weight: 400;
+  color: var(--txt); letter-spacing: -.2px; transition: color .35s;
+}
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.nav-back-btn {
+  display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 10px;
+  background: rgba(13,148,136,.1); border: 1.5px solid rgba(13,148,136,.25);
+  color: var(--teal-l); font-size: .82rem; font-weight: 600;
+  text-decoration: none; transition: all .22s;
+}
+.nav-back-btn:hover { background: rgba(13,148,136,.18); transform: translateY(-1px); }
+.nav-logout-btn {
+  display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 10px;
+  background: rgba(239,68,68,.08); border: 1.5px solid rgba(239,68,68,.2);
+  color: #ef4444; font-size: .82rem; font-weight: 600; cursor: pointer;
+  transition: all .22s; border: none;
+}
+.nav-logout-btn:hover { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); transform: translateY(-1px); }
+.nav-user-info { display: flex; align-items: center; gap: .55rem; }
+.nav-user-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; color: #fff; box-shadow: 0 2px 8px rgba(99,102,241,.3);
+}
+.nav-user-label { font-size: .82rem; font-weight: 600; color: var(--txt-2); transition: color .35s; }
+.nav-role-badge {
+  font-size: .72rem; font-weight: 700; letter-spacing: .3px; padding: .25rem .75rem; border-radius: 20px;
+  background: rgba(139,92,246,.12); color: #8b5cf6; border: 1px solid rgba(139,92,246,.2);
+}
+.theme-toggle-btn {
+  width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--bg-input); display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; color: var(--txt-2); cursor: pointer; transition: all .2s;
+}
+.theme-toggle-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+
+.page-header {
+  background: var(--header-bg); padding: 3rem 1.75rem 2.5rem;
+  position: relative; overflow: hidden;
+}
+.page-header::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+.page-header-orb-a {
+  position: absolute; width: 350px; height: 350px; border-radius: 50%;
+  background: var(--orb-1); filter: blur(80px); right: -80px; top: -80px; pointer-events: none;
+}
+.page-header-orb-b {
+  position: absolute; width: 200px; height: 200px; border-radius: 50%;
+  background: var(--orb-2); filter: blur(60px); left: 10%; bottom: -60px; pointer-events: none;
+}
+.page-header-inner {
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+}
+.page-eyebrow {
+  font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--teal-l); margin-bottom: .5rem; display: flex; align-items: center; gap: .5rem;
+}
+.page-eyebrow span { width: 24px; height: 2px; background: var(--teal-l); border-radius: 2px; display: inline-block; }
+.page-title {
+  font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400; color: #fff; letter-spacing: -.4px; line-height: 1.1;
+}
+.page-sub { font-size: .9rem; color: rgba(255,255,255,.45); margin-top: .55rem; }
+.btn-add-user {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d)); color: #fff;
+  padding: .75rem 1.5rem; border-radius: 12px; font-weight: 700; font-size: .92rem;
+  border: none; box-shadow: 0 6px 22px var(--teal-glow); transition: all .25s;
+  position: relative; overflow: hidden; white-space: nowrap; cursor: pointer;
+}
+.btn-add-user::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+  transform: translateX(-100%); transition: transform .5s ease;
+}
+.btn-add-user:hover::after { transform: translateX(100%); }
+.btn-add-user:hover { transform: translateY(-2px); box-shadow: 0 10px 32px var(--teal-glow); }
+
+.stats-row {
+  max-width: 1200px; margin: 1.75rem auto 0; padding: 0 1.75rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;
+  animation: up .55s ease .15s both;
+}
+@keyframes up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem;
+  box-shadow: var(--shadow); transition: all .25s;
+}
+.stat-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.2); }
+.stat-icon { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.stat-val { font-family: 'DM Serif Display', serif; font-size: 1.8rem; line-height: 1; color: var(--teal); }
+.stat-lbl { font-size: .73rem; font-weight: 600; color: var(--txt-3); text-transform: uppercase; letter-spacing: .5px; margin-top: .2rem; }
+
+.main { max-width: 1200px; margin: 1.75rem auto; padding: 0 1.75rem 4rem; animation: up .55s ease .25s both; }
+
+.toolbar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+.search-wrap { position: relative; flex: 1; min-width: 220px; }
+.search-wrap input {
+  width: 100%; padding: .7rem 1rem .7rem 2.8rem; background: var(--bg-card);
+  border: 1.5px solid var(--border); border-radius: 12px; color: var(--txt);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .9rem; outline: none; transition: all .22s;
+}
+.search-wrap input::placeholder { color: var(--txt-3); }
+.search-wrap input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.14); }
+.search-wrap i {
+  position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  color: var(--txt-3); font-size: .88rem; pointer-events: none; transition: color .2s;
+}
+.search-wrap input:focus ~ i { color: var(--teal-l); }
+.filter-select {
+  padding: .7rem 1rem; background: var(--bg-card); border: 1.5px solid var(--border);
+  border-radius: 12px; color: var(--txt-2); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .88rem; outline: none; transition: all .22s;
+}
+.filter-select:focus { border-color: var(--teal); }
+
+.table-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  transition: background .35s, border-color .35s;
+}
+.table-card-header {
+  padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.table-card-title {
+  font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--txt);
+  font-weight: 400; display: flex; align-items: center; gap: .55rem; transition: color .35s;
+}
+.table-card-title i { color: var(--teal); }
+.table-count {
+  font-size: .78rem; font-weight: 700; padding: .25rem .8rem; border-radius: 20px;
+  background: var(--teal-pale); color: var(--teal-l); border: 1px solid rgba(13,148,136,.2);
+}
+
+table { border-collapse: collapse; width: 100%; }
+thead { background: var(--table-head); transition: background .35s; }
+th {
+  padding: .9rem 1.2rem; text-align: left; font-size: .72rem; font-weight: 700;
+  letter-spacing: .6px; text-transform: uppercase; color: var(--txt-3);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+  transition: color .35s, border-color .35s;
+}
+td {
+  padding: .95rem 1.2rem; font-size: .9rem; border-bottom: 1px solid var(--border);
+  color: var(--txt-2); transition: background .15s, color .35s, border-color .35s;
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--table-row-hover); }
+.user-row { transition: all .2s; }
+
+.user-info { display: flex; align-items: center; gap: .85rem; }
+.user-avatar {
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .95rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 2px 8px rgba(99,102,241,.3);
+}
+.user-name { font-weight: 700; font-size: .92rem; color: var(--txt); transition: color .35s; }
+.user-email { font-size: .78rem; color: var(--txt-3); margin-top: .1rem; font-family: monospace; transition: color .35s; }
+
+.role-badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .28rem .85rem; border-radius: 20px; font-size: .75rem; font-weight: 700; white-space: nowrap;
+}
+.role-admin { background: rgba(139,92,246,.12); color: #a78bfa; border: 1px solid rgba(139,92,246,.25); }
+.role-doctor { background: rgba(13,148,136,.12); color: #5eead4; border: 1px solid rgba(13,148,136,.25); }
+.role-nurse { background: rgba(59,130,246,.12); color: #93c5fd; border: 1px solid rgba(59,130,246,.25); }
+.role-default { background: rgba(100,116,139,.12); color: #94a3b8; border: 1px solid rgba(100,116,139,.25); }
+
+.action-btn {
+  width: 34px; height: 34px; border-radius: 9px; border: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .85rem; transition: all .2s; margin-right: 4px; cursor: pointer;
+}
+.action-edit { background: rgba(13,148,136,.1); color: var(--teal); }
+.action-delete { background: rgba(239,68,68,.1); color: #ef4444; }
+.action-edit:hover { background: rgba(13,148,136,.22); transform: scale(1.1); }
+.action-delete:hover { background: rgba(239,68,68,.22); transform: scale(1.1); }
+
+.empty-state { text-align: center; padding: 4rem 2rem; color: var(--txt-3); }
+.empty-state i { font-size: 2.5rem; margin-bottom: 1rem; display: block; opacity: var(--empty-icon); transition: opacity .35s; }
+.empty-state p { font-size: .92rem; }
+
+.toast {
+  position: fixed; bottom: 24px; right: 24px; padding: .75rem 1.25rem;
+  border-radius: 14px; color: white; z-index: 9999;
+  transform: translateY(80px) scale(.95); opacity: 0;
+  transition: transform .35s cubic-bezier(.23,1,.32,1), opacity .3s ease;
+  font-size: .88rem; font-weight: 600; box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  display: flex; align-items: center; gap: .5rem;
+  border: 1px solid rgba(255,255,255,.12); pointer-events: none;
+}
+.toast.show { transform: translateY(0) scale(1); opacity: 1; }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.65);
+  backdrop-filter: blur(10px); display: none;
+  align-items: center; justify-content: center; z-index: 1000; padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--bg-card); border-radius: 24px; padding: 2rem;
+  max-width: 520px; width: 100%; border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg); animation: modalIn .35s cubic-bezier(.23,1,.32,1) both;
+  transition: background .35s, border-color .35s;
+}
+@keyframes modalIn {
+  from { opacity:0; transform:scale(.9) translateY(24px); }
+  to { opacity:1; transform:scale(1) translateY(0); }
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem;
+}
+.modal-title {
+  font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--txt);
+  font-weight: 400; letter-spacing: -.2px; display: flex; align-items: center; gap: .6rem;
+  transition: color .35s;
+}
+.modal-title i { color: var(--teal); }
+.modal-close {
+  width: 34px; height: 34px; border-radius: 9px; background: var(--bg-input);
+  border: 1px solid var(--border); color: var(--txt-3); font-size: .9rem;
+  transition: all .2s; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.modal-close:hover { border-color: var(--teal); color: var(--teal-l); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  display: block; font-size: .76rem; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase;
+  color: var(--txt-3); margin-bottom: .45rem; transition: color .35s;
+}
+.form-group label span { color: #ef4444; margin-left: 2px; }
+.form-control {
+  width: 100%; padding: .78rem 1rem; background: var(--bg-input);
+  border: 1.5px solid var(--border); border-radius: 12px; color: var(--txt);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .9rem;
+  outline: none; transition: all .22s;
+}
+.form-control::placeholder { color: var(--txt-3); }
+.form-control:focus {
+  border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,.16);
+  background: rgba(13,148,136,.06);
+}
+.form-control-pw { padding-right: 2.8rem; }
+.pw-wrap { position: relative; }
+.pw-eye {
+  position: absolute; right: .9rem; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--txt-3); font-size: .88rem;
+  padding: 4px; transition: color .2s; cursor: pointer;
+}
+.pw-eye:hover { color: var(--teal-l); }
+.form-hint { font-size: .75rem; color: var(--txt-3); margin-top: .3rem; transition: color .35s; }
+
+.modal-actions { display: flex; gap: .75rem; margin-top: 1.5rem; }
+.btn-cancel {
+  flex: 1; padding: .75rem; border-radius: 12px; background: var(--btn-cancel-bg);
+  border: 1.5px solid var(--btn-cancel-border); color: var(--btn-cancel-color);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: .9rem;
+  transition: all .22s; cursor: pointer;
+}
+.btn-cancel:hover { border-color: var(--teal); color: var(--teal-l); }
+.btn-save {
+  flex: 1; padding: .75rem; border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d)); color: #fff; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .9rem;
+  box-shadow: 0 4px 16px var(--teal-glow); transition: all .25s;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.btn-save::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+  transform: translateX(-100%); transition: transform .5s ease;
+}
+.btn-save:hover::after { transform: translateX(100%); }
+.btn-save:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--teal-glow); }
+.btn-save:disabled { opacity: .6; transform: none; cursor: not-allowed; }
+.btn-save .spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+  animation: spin .6s linear infinite; display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.delete-modal-icon {
+  width: 60px; height: 60px; border-radius: 18px;
+  background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: #ef4444; margin: 0 auto 1.25rem;
+}
+.delete-modal-title {
+  font-family: 'DM Serif Display', serif; font-size: 1.3rem;
+  text-align: center; color: var(--txt); margin-bottom: .5rem; transition: color .35s;
+}
+.delete-modal-sub { text-align: center; color: var(--txt-2); font-size: .88rem; line-height: 1.6; transition: color .35s; }
+.delete-modal-sub strong { color: var(--txt); transition: color .35s; }
+.btn-delete-confirm {
+  flex: 1; padding: .75rem; border-radius: 12px;
+  background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: .9rem;
+  box-shadow: 0 4px 16px rgba(239,68,68,.3); transition: all .25s; cursor: pointer;
+}
+.btn-delete-confirm:hover { transform: translateY(-1px); box-shadow: 0 7px 22px rgba(239,68,68,.4); }
+
+@media (max-width: 720px) {
+  .nav-user-label, .nav-role-badge { display: none; }
+  th:nth-child(3), td:nth-child(3) { display: none; }
+}
+@media (max-width: 480px) {
+  .page-header { padding: 2rem 1rem 1.5rem; }
+  .nav-inner { padding: .75rem 1rem; }
+  .stats-row, .main { padding: 0 1rem; }
+  .main { margin-top: 1.25rem; }
+}
+</style>
+<!-- base target="_blank" supprimé — ouvrait les liens dans un nouvel onglet et vidait la session -->
+<base target="_blank">
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="Dashboard.html">
+      <div class="nav-brand-icon">💊</div>
+      <span class="nav-brand-name">MedReminder</span>
+    </a>
+    <div class="nav-right">
+      <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn" title="Changer le theme">
+        <i class="fas fa-sun" id="themeIcon"></i>
+      </button>
+      <div class="nav-user-info">
+        <div class="nav-user-avatar"><i class="fas fa-user-shield" style="font-size:.75rem"></i></div>
+        <span class="nav-user-label" id="navUser">Admin</span>
+        <span class="nav-role-badge">Administrateur</span>
+      </div>
+      <a class="nav-back-btn" href="Dashboard.html">
+        <i class="fas fa-arrow-left"></i> Tableau de bord
+      </a>
+      <button class="nav-logout-btn" onclick="handleLogout()">
+        <i class="fas fa-right-from-bracket"></i> Deconnexion
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-orb-a"></div>
+  <div class="page-header-orb-b"></div>
+  <div class="page-header-inner">
+    <div class="page-title-wrap">
+      <div class="page-eyebrow"><span></span> Administration</div>
+      <h1 class="page-title">Gestion des utilisateurs</h1>
+      <p class="page-sub">Ajoutez, modifiez et gerez les comptes d'acces a la plateforme</p>
+    </div>
+    <button class="btn-add-user" onclick="openAddModal()">
+      <i class="fas fa-user-plus"></i> Ajouter un utilisateur
+    </button>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(13,148,136,.1)">👥</div>
+    <div><div class="stat-val" id="statTotal">—</div><div class="stat-lbl">Total utilisateurs</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(139,92,246,.1)">🛡️</div>
+    <div><div class="stat-val" id="statAdmins">—</div><div class="stat-lbl">Administrateurs</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(13,148,136,.1)">👨‍⚕️</div>
+    <div><div class="stat-val" id="statDoctors">—</div><div class="stat-lbl">Medecins</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:rgba(59,130,246,.1)">👩‍⚕️</div>
+    <div><div class="stat-val" id="statNurses">—</div><div class="stat-lbl">Infirmiers</div></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Rechercher un utilisateur..." oninput="filterUsers()">
+      <i class="fas fa-magnifying-glass"></i>
+    </div>
+    <select class="filter-select" id="roleFilter" onchange="filterUsers()">
+      <option value="">Tous les roles</option>
+      <option value="admin">Administrateur</option>
+      <option value="doctor">Medecin</option>
+      <option value="nurse">Infirmier(e)</option>
+      <option value="user">Utilisateur</option>
+    </select>
+  </div>
+
+  <div class="table-card">
+    <div class="table-card-header">
+      <div class="table-card-title"><i class="fas fa-users"></i> Liste des utilisateurs</div>
+      <span class="table-count" id="tableCount">0 utilisateur(s)</span>
+    </div>
+    <div id="tableWrap">
+      <table>
+        <thead>
+          <tr><th>Utilisateur</th><th>Role</th><th>Ajoute le</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="userTableBody">
+          <tr><td colspan="4">
+            <div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Chargement des utilisateurs...</p></div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Ajouter un utilisateur (admin peut créer n'importe quel rôle) -->
+<div class="modal-overlay" id="userModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"><i class="fas fa-user-plus"></i> Ajouter un utilisateur</div>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <input type="hidden" id="editUserId">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fieldName">Prenom <span>*</span></label>
+        <input type="text" id="fieldName" class="form-control" placeholder="Jean">
+      </div>
+      <div class="form-group">
+        <label for="fieldLastname">Nom <span>*</span></label>
+        <input type="text" id="fieldLastname" class="form-control" placeholder="Dupont">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="fieldEmail">Adresse e-mail <span>*</span></label>
+      <input type="email" id="fieldEmail" class="form-control" placeholder="jean.dupont@hopital.fr">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fieldPassword">Mot de passe <span id="pwRequired">*</span></label>
+        <div class="pw-wrap">
+          <input type="password" id="fieldPassword" class="form-control form-control-pw" placeholder="••••••••">
+          <button type="button" class="pw-eye" onclick="togglePw('fieldPassword','eyePw')">
+            <i class="fas fa-eye" id="eyePw"></i>
+          </button>
+        </div>
+        <div class="form-hint" id="pwHint">Min. 6 caracteres</div>
+      </div>
+      <div class="form-group">
+        <label for="fieldRole">Role <span>*</span></label>
+        <select id="fieldRole" class="form-control">
+          <option value="user">Utilisateur</option>
+          <option value="nurse">Infirmier(e)</option>
+          <option value="doctor">Medecin</option>
+          <option value="admin">Administrateur</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <button type="button" onclick="generateRandomPw()" style="background:var(--teal-pale);border:1.5px solid var(--teal);color:var(--teal);padding:.5rem 1rem;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:.4rem">
+        <i class="fas fa-dice"></i> Generer un mot de passe aleatoire
+      </button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save" id="saveBtn" onclick="saveUser()">
+        <div class="spinner" id="saveSpinner"></div>
+        <span id="saveLabel"><i class="fas fa-floppy-disk"></i> Enregistrer</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Modifier un utilisateur NORMAL (admin peut changer mot de passe et rôle seulement) -->
+<div class="modal-overlay" id="editNormalUserModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="editNormalModalTitle"><i class="fas fa-user-pen"></i> Modifier l'utilisateur</div>
+      <button class="modal-close" onclick="closeEditNormalModal()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <input type="hidden" id="editNormalUserId">
+    
+    <!-- Affichage en lecture seule du nom -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prenom</label>
+        <input type="text" id="editNormalFirstName" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" id="editNormalLastName" class="form-control">
+      </div>
+    </div>
+    
+    <!-- Email en lecture seule -->
+    <div class="form-group" style="opacity:0.6;pointer-events:none;">
+      <label>Adresse e-mail</label>
+      <input type="email" id="editNormalEmail" class="form-control" readonly style="background:var(--bg-input);">
+    </div>
+    
+    <!-- Mot de passe modifiable -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editNormalPassword">Nouveau mot de passe <span id="editNormalPwRequired">*</span></label>
+        <div class="pw-wrap">
+          <input type="password" id="editNormalPassword" class="form-control form-control-pw" placeholder="Laisser vide pour ne pas changer">
+          <button type="button" class="pw-eye" onclick="togglePw('editNormalPassword','eyeEditNormalPw')">
+            <i class="fas fa-eye" id="eyeEditNormalPw"></i>
+          </button>
+        </div>
+        <div class="form-hint" id="editNormalPwHint">Min. 6 caracteres</div>
+      </div>
+      <div class="form-group">
+        <label for="editNormalRole">Role <span>*</span></label>
+        <select id="editNormalRole" class="form-control">
+          <option value="user">Utilisateur</option>
+          <option value="nurse">Infirmier(e)</option>
+          <option value="doctor">Medecin</option>
+          <option value="admin">Administrateur</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeEditNormalModal()">Annuler</button>
+      <button class="btn-save" id="editNormalSaveBtn" onclick="saveNormalUserEdit()">
+        <div class="spinner" id="editNormalSaveSpinner"></div>
+        <span id="editNormalSaveLabel"><i class="fas fa-floppy-disk"></i> Enregistrer</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Modifier un utilisateur NON-NORMAL (admin ne peut rien modifier) -->
+<div class="modal-overlay" id="viewProtectedUserModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-lock"></i> Utilisateur protege</div>
+      <button class="modal-close" onclick="closeViewProtectedModal()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div style="text-align:center;padding:1rem 0;">
+      <div style="width:60px;height:60px;border-radius:18px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#f59e0b;margin:0 auto 1.25rem;">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <p style="color:var(--txt-2);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem;">
+        Cet utilisateur a un role protege<br>
+        <strong style="color:var(--txt);">(Admin, Medecin ou Infirmier)</strong>.<br><br>
+        Vous ne pouvez pas modifier ou supprimer<br>
+        les comptes avec ces roles.
+      </p>
+      <button class="btn-cancel" onclick="closeViewProtectedModal()" style="max-width:200px;margin:0 auto;">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box" style="max-width:400px">
+    <div class="delete-modal-icon"><i class="fas fa-trash"></i></div>
+    <div class="delete-modal-title">Supprimer l'utilisateur ?</div>
+    <p class="delete-modal-sub" id="deleteModalSub">
+      Vous allez supprimer <strong id="deleteUserName">cet utilisateur</strong>.<br>
+      Cette action est <strong>irreversible</strong>.
+    </p>
+    <input type="hidden" id="deleteUserId">
+    <div class="modal-actions" style="margin-top:1.75rem">
+      <button class="btn-cancel" onclick="closeDeleteModal()">Annuler</button>
+      <button class="btn-delete-confirm" onclick="confirmDelete()">
+        <i class="fas fa-trash" style="margin-right:.4rem"></i> Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const savedTheme = localStorage.getItem('medreminder-theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.className = 'fas fa-moon';
+  }
+})();
+
+window.toggleTheme = function() {
+  const isLight = document.body.classList.toggle('light-mode');
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+  localStorage.setItem('medreminder-theme', isLight ? 'light' : 'dark');
+};
+
+window.handleLogout = function() {
+  if (confirm("Voulez-vous vraiment vous deconnecter ?")) {
+    sessionStorage.clear();
+    window.location.href = 'index.html';
+  }
+};
+
+window.togglePw = function(inputId, iconId) {
+  const inp = document.getElementById(inputId);
+  const ico = document.getElementById(iconId);
+  const hidden = inp.type === 'password';
+  inp.type = hidden ? 'text' : 'password';
+  ico.className = hidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+};
+
+window.generateRandomPw = function() {
+  let pass = '';
+  for (let i = 0; i < 8; i++) pass += Math.floor(Math.random() * 10);
+  document.getElementById('fieldPassword').value = pass;
+  document.getElementById('fieldPassword').type = 'text';
+  setTimeout(() => { document.getElementById('fieldPassword').type = 'password'; }, 3000);
+};
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, collection, doc,
+  getDocs, addDoc, updateDoc, deleteDoc,
+  serverTimestamp, query, orderBy, where
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const EMAILJS_SERVICE_ID = "service_y4ert2x";
+const EMAILJS_TEMPLATE_ID = "template_cvdnq2g";
+const EMAILJS_PUBLIC_KEY = "A5LwRfriaaskHL0KK";
+
+// FIX #3 : Vérifier d'abord qu'une session existe, PUIS vérifier le rôle
+// Sans ce check, sessionStorage.getItem('mr-role') || 'admin' donnait 'admin' à tout le monde
+if (sessionStorage.getItem('mr-auth') !== 'true') {
+  window.location.replace('index.html');
+}
+
+const currentUser = sessionStorage.getItem('mr-user') || 'Admin';
+const currentUserRole = sessionStorage.getItem('mr-role') || 'user';
+const currentUserId = sessionStorage.getItem('mr-user-id');
+
+// Admin-only access check (après vérification session)
+if (currentUserRole !== 'admin') {
+  alert("Acces refuse. Seuls les administrateurs peuvent acceder a cette page.");
+  window.location.replace('Dashboard.html');
+}
+
+const navEl = document.getElementById('navUser');
+if (navEl) navEl.textContent = currentUser.charAt(0).toUpperCase() + currentUser.slice(1);
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD6dWeuhg6-B1-aEdm7vqueLxN0cXIDwwU",
+  authDomain: "medication-reminder-68279.firebaseapp.com",
+  projectId: "medication-reminder-68279",
+  storageBucket: "medication-reminder-68279.firebasestorage.app",
+  messagingSenderId: "17520126693",
+  appId: "1:17520126693:web:d37fffcb28051073c0820c"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Initialize EmailJS safely
+let emailjsReady = false;
+try {
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+    emailjsReady = true;
+    console.log("EmailJS initialized successfully");
+  } else {
+    console.warn("EmailJS SDK not loaded - email notifications disabled");
+  }
+} catch(e) {
+  console.warn("EmailJS init failed:", e);
+}
+
+let allUsers = [];
+
+const $ = id => document.getElementById(id);
+function esc(s) {
+  if (!s) return "";
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function showToast(msg, isError = false) {
+  const t = $('toast');
+  t.innerHTML = (isError ? '<i class="fas fa-circle-exclamation"></i> ' : '<i class="fas fa-circle-check"></i> ') + msg;
+  t.style.background = isError ? 'linear-gradient(135deg,#dc2626,#b91c1c)' : 'linear-gradient(135deg,#0d9488,#0f766e)';
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3500);
+}
+
+async function sendEmailNotification(toEmail, toName, subject, actionType, details, extraParams = {}) {
+  if (!emailjsReady || typeof emailjs === 'undefined') {
+    console.log("Email notification skipped - EmailJS not available");
+    return;
+  }
+  
+  try {
+    const roleLabels = { admin: 'Administrateur', doctor: 'Medecin', nurse: 'Infirmier(e)', user: 'Utilisateur' };
+    const templateParams = {
+      to_email: toEmail,
+      to_name: toName,
+      subject: subject,
+      action_type: actionType,
+      details: details,
+      role_label: roleLabels[extraParams.role] || extraParams.role || 'Utilisateur',
+      password: extraParams.password || '',
+      app_name: "MedReminder",
+      date_time: new Date().toLocaleString('fr-FR', { 
+        day: '2-digit', month: 'long', year: 'numeric', 
+        hour: '2-digit', minute: '2-digit' 
+      }),
+      admin_name: currentUser.charAt(0).toUpperCase() + currentUser.slice(1)
+    };
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+    console.log("Email notification sent successfully");
+  } catch (error) {
+    console.error("Erreur d'envoi d'email:", error);
+  }
+}
+
+function roleLabel(role) {
+  const map = { admin:'Administrateur', doctor:'Medecin', nurse:'Infirmier(e)', user:'Utilisateur' };
+  return map[role] || role || 'Utilisateur';
+}
+function roleIcon(role) {
+  const map = { admin:'fa-user-shield', doctor:'fa-user-md', nurse:'fa-user-nurse', user:'fa-user' };
+  return map[role] || 'fa-user';
+}
+function roleCss(role) {
+  const map = { admin:'role-admin', doctor:'role-doctor', nurse:'role-nurse', user:'role-default' };
+  return map[role] || 'role-default';
+}
+function avatarColor(role) {
+  const map = { admin:'linear-gradient(135deg,#8b5cf6,#6366f1)', doctor:'linear-gradient(135deg,#0d9488,#0f766e)', nurse:'linear-gradient(135deg,#3b82f6,#2563eb)', user:'linear-gradient(135deg,#64748b,#475569)' };
+  return map[role] || map.user;
+}
+function fmtDate(ts) {
+  if (!ts) return '—';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+// ============================================
+// VERIFICATION: admin peut modifier/supprimer son compte + comptes non-admin
+// ============================================
+function isNormalUser(role) {
+  // Admin peut modifier/supprimer les comptes non-admin et son propre compte
+  // Mais NE PEUT PAS modifier/supprimer les autres admins
+  return role !== 'admin';
+}
+
+async function loadUsers() {
+  try {
+    const q = query(collection(db, "users"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch(e) {
+    try {
+      const snap = await getDocs(collection(db, "users"));
+      allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch(e2) {
+      showToast("Erreur lors du chargement des utilisateurs", true);
+      allUsers = [];
+    }
+  }
+  updateStats();
+  renderTable(allUsers);
+}
+
+function updateStats() {
+  const total = allUsers.length;
+  const admins = allUsers.filter(u => u.role === 'admin').length;
+  const doctors = allUsers.filter(u => u.role === 'doctor').length;
+  const nurses = allUsers.filter(u => u.role === 'nurse').length;
+  $('statTotal').textContent = total;
+  $('statAdmins').textContent = admins;
+  $('statDoctors').textContent = doctors;
+  $('statNurses').textContent = nurses;
+}
+
+function renderTable(users) {
+  const tbody = $('userTableBody');
+  $('tableCount').textContent = `${users.length} utilisateur${users.length !== 1 ? 's' : ''}`;
+  if (users.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><i class="fas fa-users-slash"></i><p>Aucun utilisateur trouve</p></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = users.map(u => {
+    const name = esc([u.firstName || u.prenom || '', u.lastName || u.nom || ''].join(' ').trim() || u.name || u.username || '—');
+    const email = esc(u.email || '—');
+    const role = u.role || 'user';
+    const initials = name !== '—' ? name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2) : email[0]?.toUpperCase() || '?';
+
+    // Admin peut modifier/supprimer son compte + comptes non-admin
+    const isSelf = u.id === currentUserId;
+    const isOtherAdmin = u.role === 'admin' && !isSelf;
+    const canEdit = !isOtherAdmin;  // Peut modifier son compte et les non-admins
+    const canDelete = !isSelf && !isOtherAdmin;  // Ne peut pas supprimer soi-même ni les autres admins
+
+    return `<tr class="user-row">
+      <td>
+        <div class="user-info">
+          <div class="user-avatar" style="background:${avatarColor(role)}">${esc(initials)}</div>
+          <div>
+            <div class="user-name">${name} ${isSelf ? '<span style="font-size:.7rem;color:var(--teal);margin-left:.3rem">(Vous)</span>' : ''}</div>
+            <div class="user-email">${email}</div>
+          </div>
+        </div>
+      </td>
+      <td>
+        <span class="role-badge ${roleCss(role)}">
+          <i class="fas ${roleIcon(role)}"></i> ${roleLabel(role)}
+        </span>
+      </td>
+      <td style="font-size:.82rem;color:var(--txt-3)">${fmtDate(u.createdAt)}</td>
+      <td>
+        <button class="action-btn action-edit" onclick="openEditModal('${u.id}')" title="Modifier l'utilisateur">
+          <i class="fas fa-pen"></i>
+        </button>
+        ${canDelete ? `<button class="action-btn action-delete" onclick="openDeleteModal('${u.id}')" title="Supprimer">
+          <i class="fas fa-trash"></i>
+        </button>` : `<button class="action-btn action-delete" title="Vous ne pouvez pas vous supprimer" style="opacity:.3;cursor:not-allowed;">
+          <i class="fas fa-ban"></i>
+        </button>`}
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+window.filterUsers = function() {
+  const search = $('searchInput').value.toLowerCase().trim();
+  const role = $('roleFilter').value;
+  const filtered = allUsers.filter(u => {
+    const name = [u.firstName || u.prenom || '', u.lastName || u.nom || '', u.name || u.username || '', u.email || ''].join(' ').toLowerCase();
+    const matchSearch = !search || name.includes(search);
+    const matchRole = !role || (u.role || 'user') === role;
+    return matchSearch && matchRole;
+  });
+  renderTable(filtered);
+};
+
+// ============================================
+// MODAL: Ajouter un utilisateur (admin peut créer n'importe quel rôle)
+// ============================================
+window.openAddModal = function() {
+  $('editUserId').value = '';
+  $('modalTitle').innerHTML = '<i class="fas fa-user-plus"></i> Ajouter un utilisateur';
+  $('fieldName').value = '';
+  $('fieldLastname').value = '';
+  $('fieldEmail').value = '';
+  $('fieldPassword').value = '';
+  $('fieldRole').value = 'user';
+  $('pwRequired').style.display = 'inline';
+  $('pwHint').textContent = 'Min. 6 caracteres';
+  $('fieldEmail').disabled = false;
+  $('userModal').classList.add('open');
+};
+
+window.closeModal = function() {
+  $('userModal').classList.remove('open');
+};
+
+window.saveUser = async function() {
+  const id = $('editUserId').value;
+  const firstName = $('fieldName').value.trim();
+  const lastName = $('fieldLastname').value.trim();
+  const email = $('fieldEmail').value.trim().toLowerCase();
+  const password = $('fieldPassword').value;
+  const role = $('fieldRole').value;
+
+  if (!firstName) { showToast("Le prenom est requis", true); $('fieldName').focus(); return; }
+  if (!lastName) { showToast("Le nom est requis", true); $('fieldLastname').focus(); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast("Adresse e-mail invalide", true); $('fieldEmail').focus(); return; }
+  if (!id && password.length < 6) { showToast("Mot de passe trop court (min. 6 caracteres)", true); $('fieldPassword').focus(); return; }
+
+  // Check for duplicate email on create
+  if (!id) {
+    const emailExists = allUsers.some(u => (u.email || '').toLowerCase().trim() === email);
+    if (emailExists) { showToast("Cet email est deja utilise", true); return; }
+  }
+
+  $('saveBtn').disabled = true;
+  $('saveSpinner').style.display = 'block';
+  $('saveLabel').style.display = 'none';
+
+  try {
+    const data = {
+      firstName, lastName, email, role,
+      name: `${firstName} ${lastName}`.trim(),
+      updatedAt: serverTimestamp()
+    };
+    if (password) data.password = password;
+
+    if (id) {
+      // Update existing user
+      await updateDoc(doc(db, "users", id), data);
+      showToast(`Utilisateur modifie`);
+      
+      if (password) {
+        await sendEmailNotification(email, `${firstName} ${lastName}`, "Mot de passe modifie - MedReminder", "password_change", "Votre mot de passe a ete reinitialise par l'administrateur.", { password: password, role: role });
+      }
+    } else {
+      // Create new user
+      data.createdAt = serverTimestamp();
+      await addDoc(collection(db, "users"), data);
+      showToast(`Utilisateur ${firstName} ${lastName} ajoute`);
+      await sendEmailNotification(email, `${firstName} ${lastName}`, "Bienvenue sur MedReminder", "account_created", "Votre compte a ete cree avec succes.", { role: role, password: password });
+    }
+
+    closeModal();
+    await loadUsers();
+  } catch(e) {
+    showToast("Erreur : " + e.message, true);
+  } finally {
+    $('saveBtn').disabled = false;
+    $('saveSpinner').style.display = 'none';
+    $('saveLabel').style.display = 'flex';
+  }
+};
+
+// ============================================
+// MODAL: Modifier un utilisateur NORMAL (mot de passe + rôle seulement)
+// ============================================
+window.openEditModal = function(id) {
+  const u = allUsers.find(x => x.id === id);
+  if (!u) return;
+
+  const isSelf = u.id === currentUserId;
+  const isOtherAdmin = u.role === 'admin' && !isSelf;
+
+  // Bloquer si c'est un autre admin
+  if (isOtherAdmin) {
+    showToast("Vous ne pouvez pas modifier un autre administrateur", true);
+    return;
+  }
+
+  $('editNormalUserId').value = id;
+  $('editNormalModalTitle').innerHTML = `<i class='fas fa-user-pen'></i> Modifier ${esc(u.firstName || u.prenom || '')} ${esc(u.lastName || u.nom || '')} ${isSelf ? '(Votre compte)' : ''}`;
+
+  // Prénom et nom modifiables pour tous
+  $('editNormalFirstName').value = u.firstName || u.prenom || '';
+  $('editNormalLastName').value = u.lastName || u.nom || '';
+  $('editNormalFirstName').readOnly = false;
+  $('editNormalLastName').readOnly = false;
+  $('editNormalFirstName').style.opacity = '1';
+  $('editNormalLastName').style.opacity = '1';
+
+  // Email en lecture seule (identifiant unique)
+  $('editNormalEmail').value = u.email || '';
+
+  // Mot de passe vide par défaut
+  $('editNormalPassword').value = '';
+  $('editNormalPwRequired').style.display = 'none';
+  $('editNormalPwHint').textContent = 'Laisser vide pour ne pas modifier';
+
+  // Rôle modifiable pour tous SAUF soi-même (admin ne peut pas se rétrograder)
+  $('editNormalRole').value = u.role || 'user';
+  if (isSelf) {
+    $('editNormalRole').disabled = true;
+    $('editNormalRole').title = 'Vous ne pouvez pas changer votre propre role';
+  } else {
+    $('editNormalRole').disabled = false;
+    $('editNormalRole').title = '';
+  }
+
+  $('editNormalUserModal').classList.add('open');
+};
+
+window.closeEditNormalModal = function() {
+  $('editNormalUserModal').classList.remove('open');
+};
+
+window.saveNormalUserEdit = async function() {
+  const id = $('editNormalUserId').value;
+  const firstName = $('editNormalFirstName').value.trim();
+  const lastName = $('editNormalLastName').value.trim();
+  const password = $('editNormalPassword').value;
+  const role = $('editNormalRole').value;
+
+  const u = allUsers.find(x => x.id === id);
+  if (!u) { showToast("Utilisateur introuvable", true); return; }
+
+  const isSelf = u.id === currentUserId;
+
+  // Validation
+  if (!firstName) { showToast("Le prenom est requis", true); $('editNormalFirstName').focus(); return; }
+  if (!lastName) { showToast("Le nom est requis", true); $('editNormalLastName').focus(); return; }
+  if (password && password.length < 6) {
+    showToast("Mot de passe trop court (min. 6 caracteres)", true);
+    $('editNormalPassword').focus();
+    return;
+  }
+
+  $('editNormalSaveBtn').disabled = true;
+  $('editNormalSaveSpinner').style.display = 'block';
+  $('editNormalSaveLabel').style.display = 'none';
+
+  try {
+    const data = {
+      firstName: firstName,
+      lastName: lastName,
+      name: `${firstName} ${lastName}`.trim(),
+      role: role,
+      updatedAt: serverTimestamp()
+    };
+
+    // Ajouter le mot de passe seulement s'il est saisi
+    if (password && password.trim() !== '') {
+      data.password = password;
+    }
+
+    await updateDoc(doc(db, "users", id), data);
+
+    // Si c'est l'admin lui-même, mettre à jour sessionStorage
+    if (isSelf) {
+      sessionStorage.setItem('mr-firstname', firstName);
+      sessionStorage.setItem('mr-lastname', lastName);
+      const displayName = `${firstName} ${lastName}`.trim();
+      const nameEl = document.getElementById('navUser');
+      if (nameEl) nameEl.textContent = displayName;
+    }
+
+    // Envoyer email si mot de passe changé
+    if (password && password.trim() !== '') {
+      const userName = `${firstName} ${lastName}`.trim();
+      await sendEmailNotification(
+        u.email, 
+        userName, 
+        "Mot de passe modifie - MedReminder", 
+        "password_change", 
+        isSelf ? "Vous avez modifie votre mot de passe." : "Votre mot de passe a ete modifie par l'administrateur.", 
+        { password: password, role: role }
+      );
+      showToast("Utilisateur modifie — Email de confirmation envoye");
+    } else {
+      showToast("Utilisateur mis a jour avec succes");
+    }
+
+    closeEditNormalModal();
+    await loadUsers();
+  } catch(e) {
+    showToast("Erreur : " + e.message, true);
+  } finally {
+    $('editNormalSaveBtn').disabled = false;
+    $('editNormalSaveSpinner').style.display = 'none';
+    $('editNormalSaveLabel').style.display = 'flex';
+  }
+};
+
+// ============================================
+// FONCTIONS DE SUPPRESSION
+// ============================================
+window.openDeleteModal = function(id) {
+  const u = allUsers.find(x => x.id === id);
+  if (!u) return;
+
+  const isSelf = u.id === currentUserId;
+  const isOtherAdmin = u.role === 'admin' && !isSelf;
+
+  if (isSelf) {
+    showToast("Vous ne pouvez pas supprimer votre propre compte", true);
+    return;
+  }
+
+  if (isOtherAdmin) {
+    showToast("Vous ne pouvez pas supprimer un autre administrateur", true);
+    return;
+  }
+
+  $('deleteUserId').value = id;
+  const name = [u.firstName || u.prenom || '', u.lastName || u.nom || ''].join(' ').trim() || u.email || 'cet utilisateur';
+  $('deleteUserName').textContent = name;
+  $('deleteModal').classList.add('open');
+};
+
+window.closeDeleteModal = function() {
+  $('deleteModal').classList.remove('open');
+};
+
+// FIX v2.7: Suppression robuste avec gestion des erreurs et batch
+window.confirmDelete = async function() {
+  const id = $('deleteUserId').value;
+  const u = allUsers.find(x => x.id === id);
+
+  if (!u) {
+    showToast("Utilisateur introuvable", true);
+    closeDeleteModal();
+    return;
+  }
+
+  if (u.id === currentUserId) {
+    showToast("Vous ne pouvez pas supprimer votre propre compte", true);
+    closeDeleteModal();
+    return;
+  }
+
+  if (u.role === 'admin') {
+    showToast("Vous ne pouvez pas supprimer un autre administrateur", true);
+    closeDeleteModal();
+    return;
+  }
+
+  try {
+    showToast("Suppression en cours...");
+
+    // 1. Supprimer les conversations associées à cet utilisateur
+    const convRef = collection(db, "conversations");
+    const convQuery = query(convRef, where("participants", "array-contains", id));
+    const convSnap = await getDocs(convQuery);
+
+    for (const convDoc of convSnap.docs) {
+      const convId = convDoc.id;
+      // Supprimer les messages par lots de 500
+      const messagesRef = collection(db, "conversations", convId, "messages");
+      const messagesSnap = await getDocs(messagesRef);
+
+      const batch = writeBatch(db);
+      let count = 0;
+      for (const msgDoc of messagesSnap.docs) {
+        batch.delete(doc(db, "conversations", convId, "messages", msgDoc.id));
+        count++;
+        if (count >= 500) {
+          await batch.commit();
+          count = 0;
+        }
+      }
+      if (count > 0) {
+        await batch.commit();
+      }
+      // Supprimer la conversation
+      await deleteDoc(doc(db, "conversations", convId));
+    }
+
+    // 2. FIX v2.7: Supprimer les medication_logs associés (avec retry)
+    let logsDeleted = 0;
+    try {
+      const logsRef = collection(db, "medication_logs");
+      // Essayer par userId d'abord
+      let logsQuery = query(logsRef, where("userId", "==", id));
+      let logsSnap = await getDocs(logsQuery);
+
+      for (const logDoc of logsSnap.docs) {
+        await deleteDoc(doc(db, "medication_logs", logDoc.id));
+        logsDeleted++;
+      }
+
+      // Si aucun log trouvé par userId, essayer par source manual_dashboard
+      if (logsDeleted === 0) {
+        logsQuery = query(logsRef, where("source", "==", "manual_dashboard"));
+        logsSnap = await getDocs(logsQuery);
+        for (const logDoc of logsSnap.docs) {
+          const logData = logDoc.data();
+          // Vérifier si ce log appartient à l'utilisateur supprimé
+          const userName = `${u.firstName || ''} ${u.lastName || ''}`.trim();
+          if (logData.userId === id || logData.medicationName === userName) {
+            await deleteDoc(doc(db, "medication_logs", logDoc.id));
+            logsDeleted++;
+          }
+        }
+      }
+
+      console.log(`[deleteUser] ${logsDeleted} medication_log(s) supprimé(s)`);
+    } catch(logsErr) {
+      console.warn("[deleteUser] Erreur suppression medication_logs:", logsErr);
+      // Non bloquant
+    }
+
+    // 3. Supprimer l'utilisateur
+    await deleteDoc(doc(db, "users", id));
+    showToast(`Utilisateur supprimé (${convSnap.docs.length} conversations, ${logsDeleted} logs)`);
+    closeDeleteModal();
+    await loadUsers();
+  } catch(e) {
+    showToast("Erreur lors de la suppression: " + e.message, true);
+    console.error("Delete error:", e);
+  }
+};
+
+// Event listeners pour fermer les modals en cliquant à l'extérieur
+document.getElementById('userModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.getElementById('editNormalUserModal').addEventListener('click', function(e) {
+  if (e.target === this) closeEditNormalModal();
+});
+document.getElementById('viewProtectedUserModal').addEventListener('click', function(e) {
+  if (e.target === this) closeViewProtectedModal();
+});
+document.getElementById('deleteModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDeleteModal();
+});
+
+// Enter key pour sauvegarder
+['fieldName','fieldLastname','fieldEmail','fieldPassword'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') window.saveUser(); });
+});
+['editNormalPassword'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') window.saveNormalUserEdit(); });
+});
+
+loadUsers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+// ⚠️ EXÉCUTER UNE SEULE FOIS - Nettoie historique et ne garde que les pics quotidiens
+// À exécuter dans la console du navigateur (F12) après être connecté en admin
+
+async function cleanupHistorique() {
+  const db = firebase.firestore();
+  
+  // 1. Récupérer TOUTES les données actuelles
+  const snapshot = await db.collection("historique").get();
+  const allData = [];
+  snapshot.forEach(doc => allData.push({ id: doc.id, ...doc.data() }));
+  
+  console.log(`📊 ${allData.length} documents trouvés dans historique`);
+  
+  // 2. Vérifier si on a déjà des documents au nouveau format
+  const hasNewFormat = allData.some(doc => doc.tempMin !== undefined);
+  if (hasNewFormat) {
+    console.log("⚠️ Certains documents sont déjà au nouveau format. Souhaitez-vous continuer ?");
+    if (!confirm("Des documents au nouveau format existent déjà. Continuer effacera TOUS les documents.")) return;
+  }
+  
+  // 3. Grouper par jour et calculer les pics
+  const peaksByDay = {};
+  
+  allData.forEach(record => {
+    let date;
+    if (record.timestamp) {
+      const ts = record.timestamp.toDate ? record.timestamp.toDate() : new Date(record.timestamp);
+      date = ts.toISOString().slice(0, 10);
+    } else if (record.date) {
+      date = record.date;
+    } else {
+      return;
+    }
+    
+    if (!peaksByDay[date]) {
+      peaksByDay[date] = {
+        date: date,
+        tempMin: Infinity,
+        tempMax: -Infinity,
+        humMin: Infinity,
+        humMax: -Infinity,
+        peopleMax: 0,
+        recordCount: 0
+      };
+    }
+    
+    const temp = parseFloat(record.temperature ?? record.tempMax);
+    const hum = parseFloat(record.humidite ?? record.humMax);
+    const people = parseInt(record.personnes ?? record.peopleMax) || 0;
+    
+    if (!isNaN(temp)) {
+      if (temp < peaksByDay[date].tempMin) peaksByDay[date].tempMin = temp;
+      if (temp > peaksByDay[date].tempMax) peaksByDay[date].tempMax = temp;
+      peaksByDay[date].recordCount++;
+    }
+    
+    if (!isNaN(hum)) {
+      if (hum < peaksByDay[date].humMin) peaksByDay[date].humMin = hum;
+      if (hum > peaksByDay[date].humMax) peaksByDay[date].humMax = hum;
+    }
+    
+    if (people > peaksByDay[date].peopleMax) peaksByDay[date].peopleMax = people;
+  });
+  
+  // Nettoyer les valeurs Infinity
+  const cleanPeaks = Object.values(peaksByDay).map(p => ({
+    date: p.date,
+    tempMin: p.tempMin === Infinity ? null : p.tempMin,
+    tempMax: p.tempMax === -Infinity ? null : p.tempMax,
+    humMin: p.humMin === Infinity ? null : p.humMin,
+    humMax: p.humMax === -Infinity ? null : p.humMax,
+    peopleMax: p.peopleMax || 0,
+    recordCount: p.recordCount,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }));
+  
+  console.log(`📅 ${cleanPeaks.length} jours à conserver`);
+  
+  // 4. SUPPRIMER TOUS les documents existants dans historique
+  console.log("🗑️ Suppression des anciens documents...");
+  const batchSize = 500;
+  for (let i = 0; i < allData.length; i += batchSize) {
+    const batch = db.batch();
+    const chunk = allData.slice(i, i + batchSize);
+    chunk.forEach(record => {
+      batch.delete(db.collection("historique").doc(record.id));
+    });
+    await batch.commit();
+    console.log(`  ${Math.min(i + batchSize, allData.length)}/${allData.length} supprimés`);
+  }
+  
+  // 5. CRÉER les nouveaux documents (1 par jour avec les 4 pics)
+  console.log("📝 Création des nouveaux documents...");
+  for (let i = 0; i < cleanPeaks.length; i += batchSize) {
+    const batch = db.batch();
+    const chunk = cleanPeaks.slice(i, i + batchSize);
+    chunk.forEach(peak => {
+      const docRef = db.collection("historique").doc(peak.date);
+      batch.set(docRef, peak);
+    });
+    await batch.commit();
+    console.log(`  ${Math.min(i + batchSize, cleanPeaks.length)}/${cleanPeaks.length} créés`);
+  }
+  
+  console.log(`✅ Terminé ! ${cleanPeaks.length} jours sauvegardés dans historique`);
+  console.log(`Ancien stockage : ${allData.length} documents`);
+  console.log(`Nouveau stockage : ${cleanPeaks.length} documents`);
+  console.log(`Économie : ${((1 - cleanPeaks.length/allData.length)*100).toFixed(1)}%`);
+}
+
+// Exécuter
+cleanupHistorique().catch(console.error);

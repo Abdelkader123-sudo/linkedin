@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedReminder — Plateforme Médicale</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #0d9488;
+  --teal-d:     #0f766e;
+  --teal-l:     #14b8a6;
+  --teal-pale:  rgba(13,148,136,.1);
+  --teal-glow:  rgba(13,148,136,.2);
+  --bg:         #0b1120;
+  --bg-card:    #111c2e;
+  --bg-input:   #1a2540;
+  --nav-bg:     rgba(11,17,32,.97);
+  --txt:        #e8f0fe;
+  --txt-2:      #9ab0c8;
+  --txt-3:      #5a7a96;
+  --border:     #1e2f45;
+  --shadow:     0 2px 12px rgba(0,0,0,.2), 0 8px 32px rgba(0,0,0,.25);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,.45);
+  --radius:     20px;
+  --hero-grid:  rgba(13,148,136,.06);
+}
+
+body.light-mode {
+  --bg:         #f0f4f8;
+  --bg-card:    #ffffff;
+  --bg-input:   #f5f7fa;
+  --nav-bg:     rgba(255,255,255,.95);
+  --txt:        #0d1b2a;
+  --txt-2:      #3d5166;
+  --txt-3:      #7a8fa6;
+  --border:     #dde4ee;
+  --shadow:     0 2px 12px rgba(0,0,0,.06), 0 8px 32px rgba(0,0,0,.05);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,.1);
+  --teal-pale:  #f0fdfa;
+  --hero-grid:  rgba(13,148,136,.08);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px; line-height: 1.65;
+  background: var(--bg); color: var(--txt);
+  min-height: 100vh; overflow-x: hidden;
+  transition: background .35s, color .35s;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 64px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: background .35s, border-color .35s;
+}
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: #fff;
+  box-shadow: 0 3px 10px var(--teal-glow);
+  transition: transform .25s, box-shadow .25s;
+}
+.brand:hover .brand-icon { transform: rotate(-8deg) scale(1.1); box-shadow: 0 6px 18px var(--teal-glow); }
+.brand-name {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400; font-size: 1.25rem;
+  color: var(--txt); letter-spacing: -.2px;
+  transition: color .35s;
+}
+.nav-right { display: flex; align-items: center; gap: 1.6rem; }
+.nav-link {
+  font-size: .875rem; font-weight: 500; color: var(--txt-2);
+  text-decoration: none; transition: color .2s;
+}
+.nav-link:hover { color: var(--teal); }
+.nav-btn {
+  background: linear-gradient(135deg, var(--teal), var(--teal-d));
+  color: #fff; padding: .5rem 1.3rem; border-radius: 10px;
+  font-size: .85rem; font-weight: 700; letter-spacing: .2px;
+  text-decoration: none; border: none;
+  transition: all .22s; box-shadow: 0 4px 14px var(--teal-glow);
+  position: relative; overflow: hidden;
+}
+.nav-btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+  transform: translateX(-100%); transition: transform .5s ease;
+}
+.nav-btn:hover::after { transform: translateX(100%); }
+.nav-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px var(--teal-glow); }
+
+/* Theme toggle in navbar */
+.theme-toggle-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--bg-input);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; color: var(--txt-2);
+  cursor: pointer; transition: all .2s;
+}
+.theme-toggle-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 6rem 2.5rem 4rem;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #080f1e 0%, #0b1828 50%, #091a2e 100%);
+}
+body.light-mode .hero {
+  background: linear-gradient(135deg, #f0f4f8 0%, #e8f0fe 50%, #f0fdfa 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+}
+
+/* Particles */
+.hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-particle {
+  position: absolute; border-radius: 50%;
+  background: rgba(13,148,136,.15);
+  animation: floatParticle linear infinite;
+}
+@keyframes floatParticle {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: .5; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* Orbs */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px); }
+.orb-a { width: 500px; height: 500px; background: rgba(13,148,136,.16); top: -100px; right: -80px; animation: orbFloat 8s ease-in-out infinite; }
+.orb-b { width: 320px; height: 320px; background: rgba(99,102,241,.12); bottom: -60px; left: -60px; animation: orbFloat 10s ease-in-out infinite reverse; }
+@keyframes orbFloat { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-20px) scale(1.05)} }
+
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 440px;
+  gap: 5rem; align-items: center;
+  position: relative; z-index: 1;
+}
+
+/* ─── HERO LEFT ─── */
+.tag {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: rgba(13,148,136,.12); border: 1px solid rgba(13,148,136,.3);
+  color: #5eead4; border-radius: 50px;
+  padding: .3rem .95rem; font-size: .75rem; font-weight: 700;
+  letter-spacing: .8px; text-transform: uppercase;
+  margin-bottom: 1.6rem;
+  animation: up .55s ease both;
+}
+body.light-mode .tag { background: rgba(13,148,136,.08); color: var(--teal); }
+.tag-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #14b8a6; animation: blink 2.2s ease infinite, pulseRing 2.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes pulseRing { 0%{box-shadow:0 0 0 0 rgba(13,148,136,.35)} 70%{box-shadow:0 0 0 8px rgba(13,148,136,0)} 100%{box-shadow:0 0 0 0 rgba(13,148,136,0)} }
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  font-weight: 400; line-height: 1.12;
+  color: #fff; margin-bottom: 1.4rem;
+  letter-spacing: -.5px;
+  animation: up .55s ease .1s both;
+}
+body.light-mode h1 { color: var(--txt); }
+h1 em {
+  font-style: italic;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-l) 40%, var(--teal) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: shimmer 3.5s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
+
+.hero-desc {
+  font-size: 1.05rem; font-weight: 400;
+  color: var(--txt-2); line-height: 1.85;
+  max-width: 460px; margin-bottom: 2.4rem;
+  animation: up .55s ease .2s both;
+}
+
+.hero-actions { display: flex; gap: .85rem; flex-wrap: wrap; animation: up .55s ease .3s both; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d));
+  color: #fff; padding: .8rem 1.8rem;
+  border-radius: 12px; font-weight: 700; font-size: .95rem;
+  text-decoration: none; border: none;
+  box-shadow: 0 5px 18px var(--teal-glow); transition: all .25s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+  transform: translateX(-100%); transition: transform .5s ease;
+}
+.btn-primary:hover::after { transform: translateX(100%); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 9px 26px var(--teal-glow); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.05); color: var(--txt-2);
+  padding: .8rem 1.8rem; border-radius: 12px;
+  font-weight: 600; font-size: .95rem;
+  border: 1.5px solid var(--border); text-decoration: none;
+  transition: all .25s; backdrop-filter: blur(8px);
+}
+body.light-mode .btn-outline { background: rgba(0,0,0,.03); }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal-l); background: rgba(13,148,136,.08); }
+
+.kpi-row { display: flex; margin-top: 3rem; animation: up .55s ease .4s both; }
+.kpi { padding: 1rem 2rem; border-right: 1px solid var(--border); }
+.kpi:first-child { padding-left: 0; }
+.kpi:last-child  { border-right: none; }
+.kpi-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; font-weight: 400; color: var(--teal); line-height: 1;
+  letter-spacing: -.5px;
+}
+.kpi-lbl {
+  font-size: .72rem; font-weight: 600; letter-spacing: .8px;
+  text-transform: uppercase; color: var(--txt-3); margin-top: .3rem;
+}
+
+/* ─── LOGIN CARD (right side) ─── */
+.login-card {
+  position: relative; z-index: 10;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 28px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 32px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1);
+  overflow: hidden;
+  animation: fromRight .65s ease .15s both, floatY 6s ease-in-out 1.5s infinite;
+}
+body.light-mode .login-card {
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(0,0,0,.1);
+  box-shadow: 0 32px 80px rgba(0,0,0,.1), inset 0 1px 0 rgba(255,255,255,.5);
+}
+@keyframes fromRight { from{opacity:0;transform:translateX(36px)} to{opacity:1;transform:translateX(0)} }
+@keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.lc-header {
+  background: linear-gradient(145deg, #0a2540, #0f3460);
+  padding: 2rem 2.2rem 1.8rem;
+  position: relative; overflow: hidden;
+}
+body.light-mode .lc-header {
+  background: linear-gradient(145deg, #0a2540, #0d3060);
+}
+.lc-header::after {
+  content: ''; position: absolute;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(13,148,136,.12); right: -50px; top: -50px;
+}
+.lc-header::before {
+  content: ''; position: absolute;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: rgba(20,184,166,.08); left: 30px; bottom: -40px;
+}
+.lc-logo {
+  display: flex; align-items: center; gap: .65rem;
+  margin-bottom: 1.25rem; position: relative; z-index: 1;
+}
+.lc-logo-icon {
+  width: 44px; height: 44px; border-radius: 13px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: #fff;
+  box-shadow: 0 6px 20px rgba(13,148,136,.4);
+}
+.lc-logo-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem; color: #fff; letter-spacing: -.2px;
+}
+.lc-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(13,148,136,.2); border: 1px solid rgba(13,148,136,.35);
+  color: #5eead4; border-radius: 50px;
+  padding: .25rem .75rem; font-size: .72rem; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase;
+  margin-bottom: .9rem; position: relative; z-index: 1;
+}
+.lc-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.55rem; font-weight: 400; color: #fff;
+  margin-bottom: .3rem; position: relative; z-index: 1; letter-spacing: -.2px;
+}
+.lc-sub { font-size: .84rem; color: rgba(255,255,255,.45); position: relative; z-index: 1; line-height: 1.6; }
+
+.lc-body { padding: 1.8rem 2.2rem 2.2rem; }
+
+/* Alerts */
+.alert {
+  display: none; align-items: flex-start; gap: .6rem;
+  border-radius: 11px; padding: .75rem 1rem;
+  margin-bottom: 1.2rem; font-size: .83rem; font-weight: 500;
+}
+.alert.err { background: rgba(220,38,38,.12); border: 1px solid rgba(220,38,38,.3); color: #fca5a5; }
+.alert.ok  { background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); color: #6ee7b7; }
+.alert.show { display: flex; }
+.alert i { flex-shrink: 0; margin-top: 1px; }
+
+/* Fields */
+.field { margin-bottom: 1.1rem; }
+.field label {
+  display: block; font-size: .78rem; font-weight: 700;
+  letter-spacing: .5px; text-transform: uppercase;
+  color: rgba(255,255,255,.4); margin-bottom: .45rem;
+}
+body.light-mode .field label { color: var(--txt-3); }
+.input-wrap { position: relative; }
+.field input {
+  width: 100%; padding: .82rem 1rem .82rem 2.75rem;
+  background: rgba(255,255,255,.07);
+  border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 12px; color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .93rem;
+  transition: all .25s; outline: none;
+}
+body.light-mode .field input {
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  color: var(--txt);
+}
+.field input::placeholder { color: rgba(255,255,255,.25); }
+body.light-mode .field input::placeholder { color: var(--txt-3); }
+.field input:focus {
+  border-color: var(--teal);
+  background: rgba(13,148,136,.1);
+  box-shadow: 0 0 0 3px rgba(13,148,136,.18);
+}
+body.light-mode .field input:focus { background: rgba(13,148,136,.06); }
+.fi {
+  position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+  color: rgba(255,255,255,.3); font-size: .88rem; pointer-events: none;
+  transition: color .22s;
+}
+body.light-mode .fi { color: var(--txt-3); }
+.field input:focus ~ .fi { color: var(--teal-l); }
+.eye-btn {
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: rgba(255,255,255,.25); font-size: .9rem; padding: 4px;
+  transition: color .2s;
+}
+body.light-mode .eye-btn { color: var(--txt-3); }
+.eye-btn:hover { color: rgba(255,255,255,.6); }
+body.light-mode .eye-btn:hover { color: var(--teal); }
+.field-meta { display: flex; justify-content: flex-end; margin-top: .35rem; }
+.link-sm {
+  font-size: .78rem; font-weight: 600; color: var(--teal-l);
+  text-decoration: none; transition: opacity .2s;
+}
+.link-sm:hover { opacity: .75; text-decoration: underline; }
+
+/* Submit */
+.btn-submit {
+  width: 100%; margin-top: .3rem;
+  background: linear-gradient(135deg, var(--teal), var(--teal-d));
+  color: #fff; padding: .9rem;
+  border-radius: 12px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .95rem; font-weight: 700; letter-spacing: .2px;
+  display: flex; align-items: center; justify-content: center; gap: .55rem;
+  box-shadow: 0 6px 24px rgba(13,148,136,.4); transition: all .25s;
+  position: relative; overflow: hidden;
+}
+.btn-submit::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+  transform: translateX(-100%); transition: transform .5s ease;
+}
+.btn-submit:hover::after { transform: translateX(100%); }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(13,148,136,.5); }
+.btn-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+.spinner {
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  animation: spin .6s linear infinite; display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.lc-footer {
+  margin-top: 1.4rem; padding-top: 1.3rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+  text-align: center; font-size: .79rem; color: rgba(255,255,255,.25);
+}
+body.light-mode .lc-footer { border-top: 1px solid var(--border); color: var(--txt-3); }
+.lc-footer a { color: var(--teal-l); font-weight: 600; text-decoration: none; }
+.lc-footer a:hover { text-decoration: underline; }
+
+/* ─── FEATURES ─── */
+.section {
+  padding: 7rem 2.5rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  transition: background .35s, border-color .35s;
+}
+.section.alt { background: var(--bg); }
+
+.sec-eyebrow {
+  text-align: center; font-size: .72rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: .6rem;
+}
+.sec-title {
+  text-align: center; font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 400; color: var(--txt); margin-bottom: .8rem; letter-spacing: -.3px;
+  transition: color .35s;
+}
+.sec-sub {
+  text-align: center; color: var(--txt-2);
+  font-size: .96rem; line-height: 1.85;
+  max-width: 500px; margin: 0 auto 3.5rem;
+}
+
+.feat-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+}
+.fc {
+  border: 1.5px solid var(--border);
+  border-radius: 18px; padding: 1.7rem;
+  background: var(--bg);
+  transition: all .3s cubic-bezier(.23,1,.32,1); position: relative; overflow: hidden;
+}
+.fc::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,148,136,.08), transparent);
+  opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+.fc:hover { border-color: var(--teal-l); box-shadow: var(--shadow); transform: translateY(-5px) scale(1.01); }
+.fc:hover::after { opacity: 1; }
+.fc-icon {
+  width: 46px; height: 46px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; margin-bottom: 1.1rem; position: relative; z-index: 1;
+}
+.fc-name { font-weight: 700; font-size: .97rem; color: var(--txt); margin-bottom: .5rem; position: relative; z-index: 1; transition: color .35s; }
+.fc-desc { font-size: .875rem; color: var(--txt-2); line-height: 1.78; position: relative; z-index: 1; }
+
+/* ─── HOW IT WORKS ─── */
+.how-section {
+  padding: 6rem 2.5rem;
+  background: linear-gradient(145deg, #0a2540, #0d3060);
+  border-top: 1px solid var(--border);
+}
+body.light-mode .how-section {
+  background: linear-gradient(145deg, #e8f0fe, #f0fdfa);
+}
+.how-inner { max-width: 920px; margin: 0 auto; text-align: center; }
+.how-title { font-family: 'DM Serif Display', serif; font-size: 2rem; font-weight: 400; color: #fff; margin-bottom: .5rem; letter-spacing: -.3px; }
+body.light-mode .how-title { color: var(--txt); }
+.how-sub { color: rgba(255,255,255,.48); font-size: .93rem; margin-bottom: 3.5rem; line-height: 1.7; }
+body.light-mode .how-sub { color: var(--txt-2); }
+
+.steps { display: flex; justify-content: center; flex-wrap: wrap; }
+.step { flex: 1; min-width: 160px; padding: 1.4rem 1.2rem; text-align: center; position: relative; }
+.step:not(:last-child)::after {
+  content: ''; position: absolute; right: 0; top: 2rem;
+  width: 1px; height: 36px; background: rgba(255,255,255,.08);
+}
+body.light-mode .step:not(:last-child)::after { background: var(--border); }
+.step-n {
+  width: 42px; height: 42px; border-radius: 50%; margin: 0 auto .9rem;
+  background: rgba(13,148,136,.18); border: 1px solid rgba(13,148,136,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; font-weight: 700; color: #5eead4;
+}
+.step-t { font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: .35rem; }
+body.light-mode .step-t { color: var(--txt); }
+.step-d { font-size: .78rem; color: rgba(255,255,255,.4); line-height: 1.65; }
+body.light-mode .step-d { color: var(--txt-2); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #060f1c;
+  padding: 2rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+  transition: background .35s;
+}
+body.light-mode footer { background: #ffffff; border-top: 1px solid var(--border); }
+.foot-brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; }
+.foot-name { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: #fff; font-weight: 400; }
+body.light-mode .foot-name { color: var(--txt); }
+footer p { font-size: .78rem; color: rgba(255,255,255,.28); }
+body.light-mode footer p { color: var(--txt-3); }
+footer a { color: var(--teal-l); font-size: .78rem; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes up { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shakeX {
+  0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)}
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(26px); filter: blur(3px);
+  transition: opacity .7s cubic-bezier(.23,1,.32,1), transform .7s cubic-bezier(.23,1,.32,1), filter .7s cubic-bezier(.23,1,.32,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .login-card { max-width: 480px; margin: 0 auto; }
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 0 1.5rem; }
+}
+@media (max-width: 620px) {
+  .feat-grid { grid-template-columns: 1fr; }
+  .kpi-row { flex-wrap: wrap; }
+  .kpi { border-right: none; border-bottom: 1px solid var(--border); padding: .8rem 0; }
+  .kpi:last-child { border-bottom: none; }
+  .steps { flex-direction: column; align-items: center; }
+  .step::after { display: none; }
+  .nav-link { display: none; }
+  .hero { padding: 5.5rem 1.5rem 3rem; }
+  .section, .how-section { padding: 4rem 1.5rem; }
+  footer { flex-direction: column; text-align: center; padding: 1.5rem; }
+}
+</style>
+<!-- base target="_blank" supprimé — causait ouverture dans nouvel onglet et perte de session -->
+<base target="_blank">
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a class="brand" href="#">
+    <div class="brand-icon">💊</div>
+    <span class="brand-name">MedReminder</span>
+  </a>
+  <div class="nav-right">
+    <a class="nav-link" href="#features">Fonctionnalités</a>
+    <a class="nav-link" href="#how">Fonctionnement</a>
+    <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn" title="Mode sombre/clair">
+      <i class="fas fa-sun" id="themeIcon"></i>
+    </button>
+    <a class="nav-btn" href="#login-anchor" onclick="focusEmail()">
+      <i class="fas fa-sign-in-alt"></i>&nbsp; Connexion
+    </a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="login-anchor">
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <div class="hero-inner">
+
+    <!-- LEFT -->
+    <div>
+      <div class="tag"><span class="tag-dot"></span> Plateforme médicale sécurisée</div>
+      <h1>Gérez vos traitements<br>avec <em>précision</em><br>et sérénité.</h1>
+      <p class="hero-desc">
+        MedReminder centralise le suivi de vos médicaments, déclenche des rappels automatiques et identifie chaque boîte par puce — en temps réel, depuis n'importe quel appareil.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#login-anchor" onclick="focusEmail()">
+          <i class="fas fa-user-md"></i> Accéder au tableau de bord
+        </a>
+        <a class="btn-outline" href="#features">
+          <i class="fas fa-layer-group"></i> Fonctionnalités
+        </a>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-val">24/7</div><div class="kpi-lbl">Surveillance active</div></div>
+        <div class="kpi"><div class="kpi-val">ID</div><div class="kpi-lbl">Identification rapide</div></div>
+        <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Rappels fiables</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: LOGIN CARD -->
+    <div class="login-card" id="loginCard">
+      <div class="lc-header">
+        <div class="lc-logo">
+          <div class="lc-logo-icon">💊</div>
+          <span class="lc-logo-name">MedReminder</span>
+        </div>
+        <div class="lc-badge"><i class="fas fa-shield-halved"></i>&nbsp; Accès sécurisé</div>
+        <div class="lc-title">Connexion</div>
+        <div class="lc-sub">Entrez vos identifiants pour accéder au tableau de bord médical</div>
+      </div>
+      <div class="lc-body">
+
+        <div class="alert err" id="alertErr">
+          <i class="fas fa-circle-exclamation"></i>
+          <span id="errMsg">Email ou mot de passe incorrect.</span>
+        </div>
+        <div class="alert ok" id="alertOk">
+          <i class="fas fa-circle-check"></i>
+          <span>Connexion réussie — redirection en cours…</span>
+        </div>
+
+        <div class="field">
+          <label for="email">Adresse e-mail</label>
+          <div class="input-wrap">
+            <input type="email" id="email" placeholder="exemple@email.com" autocomplete="email">
+            <i class="fas fa-envelope fi"></i>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <div class="input-wrap">
+            <input type="password" id="password" placeholder="Votre mot de passe"
+                   autocomplete="current-password" style="padding-right:2.8rem">
+            <i class="fas fa-lock fi"></i>
+            <button class="eye-btn" type="button" onclick="togglePw()" title="Afficher / masquer">
+              <i class="fas fa-eye" id="eyeIco"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-submit" id="submitBtn" onclick="handleLogin()">
+          <div class="spinner" id="spinner"></div>
+          <span id="btnLabel"><i class="fas fa-arrow-right-to-bracket"></i>&nbsp; Se connecter</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="section" id="features">
+  <div class="sec-eyebrow">Fonctionnalités</div>
+  <h2 class="sec-title">Tout ce dont vous avez besoin</h2>
+  <p class="sec-sub">Une solution médicale complète, pensée pour la rigueur clinique et la simplicité d'utilisation.</p>
+  <div class="feat-grid">
+
+    <div class="fc reveal">
+      <div class="fc-icon" style="background:rgba(13,148,136,.12);color:#0d9488"><i class="fas fa-bell"></i></div>
+      <div class="fc-name">Rappels automatiques</div>
+      <div class="fc-desc">Alertes sonores précises à l'heure de prise, avec buzzer persistant jusqu'à confirmation.</div>
+    </div>
+    <div class="fc reveal" style="transition-delay:.07s">
+      <div class="fc-icon" style="background:rgba(99,102,241,.12);color:#6366f1"><i class="fas fa-tower-broadcast"></i></div>
+      <div class="fc-name">Identification par ID</div>
+      <div class="fc-desc">Scannez chaque médicament avec une puce pour une identification instantanée, sans risque d'erreur.</div>
+    </div>
+    <div class="fc reveal" style="transition-delay:.14s">
+      <div class="fc-icon" style="background:rgba(245,158,11,.12);color:#f59e0b"><i class="fas fa-chart-column"></i></div>
+      <div class="fc-name">Tableau de bord temps réel</div>
+      <div class="fc-desc">Visualisez l'historique des prises, gérez vos ordonnances et suivez vos indicateurs de compliance.</div>
+    </div>
+    <div class="fc reveal" style="transition-delay:.21s">
+      <div class="fc-icon" style="background:rgba(59,130,246,.12);color:#3b82f6"><i class="fas fa-cloud"></i></div>
+      <div class="fc-name">Synchronisation Firebase</div>
+      <div class="fc-desc">Données sauvegardées et synchronisées en temps réel dans le cloud Firestore, accessibles partout.</div>
+    </div>
+    <div class="fc reveal" style="transition-delay:.28s">
+      <div class="fc-icon" style="background:rgba(16,185,129,.12);color:#10b981"><i class="fas fa-magnifying-glass"></i></div>
+      <div class="fc-name">Modes d'utilisation</div>
+      <div class="fc-desc">Trois modes adaptés : normal, scan et identification — pour chaque contexte d'utilisation clinique.</div>
+    </div>
+    <div class="fc reveal" style="transition-delay:.35s">
+      <div class="fc-icon" style="background:rgba(139,92,246,.12);color:#8b5cf6"><i class="fas fa-circle-half-stroke"></i></div>
+      <div class="fc-name">Interface adaptative</div>
+      <div class="fc-desc">Design sombre et élégant, optimisé pour une utilisation prolongée en environnement clinique.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="how-title">Comment ça fonctionne ?</div>
+    <div class="how-sub">Quatre étapes simples pour ne plus jamais manquer une prise médicamenteuse</div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-n">1</div>
+        <div class="step-t">Connexion</div>
+        <div class="step-d">Accédez au tableau de bord via vos identifiants sécurisés.</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.1s">
+        <div class="step-n">2</div>
+        <div class="step-t">Configuration</div>
+        <div class="step-d">Ajoutez vos médicaments, horaires de prise et codes d'identification.</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.2s">
+        <div class="step-n">3</div>
+        <div class="step-t">Surveillance</div>
+        <div class="step-d">Le système surveille l'horloge et déclenche les alertes automatiquement.</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.3s">
+        <div class="step-n">4</div>
+        <div class="step-t">Confirmation</div>
+        <div class="step-d">Marquez la prise comme effectuée pour stopper le buzzer et enregistrer l'historique.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <a class="foot-brand" href="#">
+    <div class="brand-icon" style="width:30px;height:30px;font-size:.9rem">💊</div>
+    <span class="foot-name">MedReminder</span>
+  </a>
+  <p>© 2025 MedReminder — Tous droits réservés.</p>
+  <a href="#">Politique de confidentialité</a>
+</footer>
+
+
+<!-- ─── FIREBASE + SCRIPT ─── -->
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app":      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+    "firebase/firestore":"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
+  }
+}
+</script>
+
+<script type="module">
+import { initializeApp }                     from "firebase/app";
+import { getFirestore, collection, getDocs } from "firebase/firestore";
+
+const firebaseConfig = {
+  apiKey:            "AIzaSyD6dWeuhg6-B1-aEdm7vqueLxN0cXIDwwU",
+  authDomain:        "medication-reminder-68279.firebaseapp.com",
+  projectId:         "medication-reminder-68279",
+  storageBucket:     "medication-reminder-68279.firebasestorage.app",
+  messagingSenderId: "17520126693",
+  appId:             "1:17520126693:web:d37fffcb28051073c0820c"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+function showErr(msg) {
+  $('alertErr').classList.add('show');
+  $('errMsg').textContent = msg;
+  $('alertOk').classList.remove('show');
+  const card = $('loginCard');
+  card.style.animation = 'none';
+  card.getBoundingClientRect();
+  card.style.animation = 'shakeX .4s ease, floatY 6s ease-in-out 1.5s infinite';
+}
+function clearAlerts() {
+  $('alertErr').classList.remove('show');
+  $('alertOk').classList.remove('show');
+}
+function setBtnLoading(on) {
+  $('submitBtn').disabled      = on;
+  $('spinner').style.display   = on ? 'block' : 'none';
+  $('btnLabel').style.display  = on ? 'none'  : 'flex';
+}
+
+window.togglePw = function () {
+  const inp = $('password');
+  const ico = $('eyeIco');
+  const hidden = inp.type === 'password';
+  inp.type      = hidden ? 'text' : 'password';
+  ico.className = hidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+};
+
+window.focusEmail = function () {
+  setTimeout(() => $('email').focus(), 450);
+};
+
+// FIX v2.7: Connexion avec gestion robuste des données et timezone
+window.handleLogin = async function () {
+  const emailVal = $('email').value.trim().toLowerCase();
+  const passVal  = $('password').value;
+  clearAlerts();
+
+  if (!emailVal) { showErr("Veuillez renseigner votre adresse e-mail."); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { showErr("L'adresse e-mail saisie n'est pas valide."); return; }
+  if (!passVal)  { showErr("Veuillez renseigner votre mot de passe."); return; }
+
+  setBtnLoading(true);
+
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    let match = null;
+    snap.forEach(doc => {
+      const d = doc.data();
+      const dbEmail = (d.email || "").toLowerCase().trim();
+      const dbPass  = d.password || "";
+      if (dbEmail === emailVal && dbPass === passVal) {
+        match = { id: doc.id, ...d };
+      }
+    });
+
+    if (match) {
+      setBtnLoading(false);
+      $('btnLabel').innerHTML = '<i class="fas fa-check"></i>&nbsp; Connexion réussie';
+      $('submitBtn').style.background = 'linear-gradient(135deg,#10b981,#059669)';
+      $('alertOk').classList.add('show');
+
+      // FIX v2.7: Stockage complet des données utilisateur avec vérification
+      const firstName = match.firstName || match.prenom || '';
+      const lastName = match.lastName || match.nom || '';
+      const displayName = `${firstName} ${lastName}`.trim() || match.email.split('@')[0];
+
+      sessionStorage.setItem('mr-auth', 'true');
+      sessionStorage.setItem('mr-user', displayName);
+      sessionStorage.setItem('mr-user-id', match.id);
+      sessionStorage.setItem('mr-role', match.role || 'user');
+      sessionStorage.setItem('mr-firstname', firstName);
+      sessionStorage.setItem('mr-lastname', lastName);
+      sessionStorage.setItem('mr-email', match.email);
+
+      // FIX v2.7: Stocker la timezone pour cohérence Pi/Web
+      sessionStorage.setItem('mr-timezone', 'Africa/Tunis');
+      sessionStorage.setItem('mr-timezone-offset', '+01:00');
+
+      console.log("[Login] Session créée pour:", displayName, "Role:", match.role);
+
+      setTimeout(() => { window.location.href = 'Dashboard.html'; }, 1200);
+    } else {
+      setBtnLoading(false);
+      showErr("Identifiants incorrects. Vérifiez votre e-mail et votre mot de passe.");
+    }
+  } catch (err) {
+    setBtnLoading(false);
+    showErr("Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.");
+    console.error("Firestore error:", err);
+  }
+};
+
+['email', 'password'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') window.handleLogin();
+  });
+});
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- ─── PARTICLES + THEME + CURSOR ─── -->
+<script>
+/* Generate hero particles */
+(function () {
+  const container = document.getElementById('heroParticles');
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'hero-particle';
+    const size = Math.random() * 60 + 20;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      animation-duration:${Math.random() * 12 + 10}s;
+      animation-delay:${Math.random() * -20}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+
+/* Theme toggle - shared across all pages */
+(function() {
+  const savedTheme = localStorage.getItem('medreminder-theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.className = 'fas fa-moon';
+  }
+})();
+
+window.toggleTheme = function() {
+  const isLight = document.body.classList.toggle('light-mode');
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+  localStorage.setItem('medreminder-theme', isLight ? 'light' : 'dark');
+};
+</script>
+
+</body>
+</html>

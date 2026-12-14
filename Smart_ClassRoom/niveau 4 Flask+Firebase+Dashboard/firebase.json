@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "les pages web 2 - Copie",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

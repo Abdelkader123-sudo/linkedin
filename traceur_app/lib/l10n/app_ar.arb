@@ -1,0 +1,889 @@
+﻿{
+  "@@locale": "ar",
+  "appTitle": "تتبع GPS",
+  "homeGreeting": "مرحبًا!",
+  "homeTab": "الرئيسية",
+  "languageFrench": "الفرنسية",
+  "languageArabic": "العربية",
+  "settingsLanguage": "اللغة",
+  "languageSelection": "اختيار اللغة",
+  "identifyCollarTitle": "تحديد الطوق",
+  "identifyCollarSubtitle": "اعثر على طوقك بسهولة",
+  "identifyCollarBluetoothPending": "في انتظار البلوتوث",
+  "identifyCollarIntroTitle": "التعرّف على الطوق عبر البلوتوث",
+  "identifyCollarIntro": "أدخل الرقم الموجود على طوقك لبدء البحث عنه بالقرب منك.",
+  "identifyCollarNumber": "رقم الطوق",
+  "identifyCollarExample": "مثال: 50",
+  "identifyCollarSearch": "ابحث عن الطوق",
+  "identifyCollarSearchInProgress": "جارٍ البحث عن الطوق…",
+  "identifyCollarInvalidNumber": "أدخل رقمًا من 0 إلى 999.",
+  "identifyCollarScanning": "جارٍ البحث عن {name}…",
+  "@identifyCollarScanning": { "placeholders": { "name": {} } },
+  "identifyCollarScanDuration": "قد يستغرق البحث حتى 5 دقائق. اقترب من الحيوانات.",
+  "identifyCollarDetected": "تم اكتشاف {name}",
+  "@identifyCollarDetected": { "placeholders": { "name": {} } },
+  "identifyCollarVeryClose": "قريب جدًا",
+  "identifyCollarClose": "قريب",
+  "identifyCollarFar": "بعيد",
+  "identifyCollarNotDetectedTitle": "لم يتم العثور على الطوق",
+  "identifyCollarNotDetected": "تحقق من الرقم، واقترب من الطوق، ثم حرّكه لتنشيط البلوتوث وأعد البحث.",
+  "identifyCollarRetry": "إعادة البحث",
+  "identifyCollarConfirmAnimal": "هذا هو الحيوان المقصود",
+  "identifyCollarChooseAnimal": "اختر الحيوان لربطه بالطوق",
+  "identifyCollarNoAnimals": "لا توجد حيوانات موجودة للاختيار من القائمة.",
+  "identifyCollarAssociationFailed": "تعذر ربط الطوق.",
+  "identifyCollarRetryAssociation": "إعادة محاولة الربط",
+  "identifyCollarPermissionDenied": "يلزم السماح باستخدام البلوتوث للبحث عن الطوق.",
+  "identifyCollarPermissionSettings": "تم رفض إذن البلوتوث. اسمح به من إعدادات التطبيق.",
+  "identifyCollarOpenSettings": "فتح الإعدادات",
+  "identifyCollarSettingsFailed": "تعذر فتح إعدادات التطبيق.",
+  "identifyCollarBluetoothOff": "البلوتوث متوقف.",
+  "identifyCollarEnableBluetooth": "تشغيل البلوتوث",
+  "identifyCollarBluetoothEnableFailed": "تعذر تشغيل البلوتوث. شغّله من إعدادات الهاتف.",
+  "identifyCollarScanError": "فشل البحث عبر البلوتوث.",
+  "identifyCollarUnsupported": "هذا الهاتف لا يدعم البحث المطلوب عبر البلوتوث.",
+  "identifyCollarAssociated": "تم حفظ الصورة وربط الطوق بالحيوان {animalId}.",
+  "@identifyCollarAssociated": { "placeholders": { "animalId": {} } },
+  "manageUsers": "إدارة المستخدمين",
+  "usersSubtitle": "أدِر مستخدمي تطبيقك",
+  "usersTitle": "المستخدمون",
+  "usersSearch": "ابحث عن مستخدم...",
+  "usersClientRole": "العميل",
+  "usersAccessiblePages": "الصفحات المتاحة",
+  "usersSelectPage": "اختر صفحة واحدة على الأقل.",
+  "usersNotificationsBackendUnsupported": "الخادم لا يدعم صفحة الإشعارات بعد. أزل تحديدها أو حدّث الخادم.",
+  "usersBackendRequiresAge": "يجب تحديث الخادم: ما زال يطلب حقل العمر الذي أزيل من النموذج.",
+  "usersAdministrators": "المسؤولون",
+  "usersAdministrator": "مسؤول",
+  "usersAdminRole": "مسؤول",
+  "usersAdd": "إضافة",
+  "usersDelete": "حذف",
+  "usersDeleteTitle": "حذف هذا الحساب؟",
+  "usersDeleteMessage": "لن يتمكن {name} من تسجيل الدخول بعد الآن.",
+  "@usersDeleteMessage": { "placeholders": { "name": {} } },
+  "usersEmpty": "لا يوجد مستخدمون حاليًا.\nاضغط على «إضافة» لإنشاء أول مستخدم.",
+  "usersNoAdministrators": "لا يوجد مسؤولون.",
+  "usersNoUsers": "لا يوجد مستخدمون.",
+  "usersActions": "الإجراءات",
+  "usersNewUser": "مستخدم جديد",
+  "usersNewUserSubtitle": "أنشئ إمكانية وصول لأحد أفراد مزرعتك",
+  "usersPagesDescription": "حدد الميزات التي يمكن لهذا المستخدم الوصول إليها.",
+  "usersCreateUser": "إنشاء المستخدم",
+  "usersPermissionGroupTracking": "التنقل والتتبع",
+  "usersPermissionGroupHerd": "إدارة القطيع",
+  "usersPermissionGroupCommunication": "التواصل والإشعارات",
+  "usersPermissionGroupAssistant": "المساعد الذكي",
+  "usersPermissionGroupOther": "ميزات أخرى",
+  "usersRole": "الدور",
+  "usersFirstName": "الاسم الأول",
+  "usersLoginNameHint": "الاسم الذي يظهر للمستخدمين الآخرين",
+  "usersAgeLabel": "العمر",
+  "usersAge": "{age} سنة",
+  "@usersAge": { "placeholders": { "age": { "type": "int" } } },
+  "usersResidence": "مكان الإقامة",
+  "usersPhone": "رقم الهاتف",
+  "usersCinPassword": "رقم الهوية (كلمة المرور)",
+  "usersCinHint": "8 أرقام: ستُستخدم كلمة مرور",
+  "usersRequiredField": "هذا الحقل مطلوب.",
+  "usersAgeRequired": "العمر مطلوب.",
+  "usersAgeRange": "يجب أن يكون العمر بين 0 و120.",
+  "usersPhoneInvalid": "رقم الهاتف غير صالح.",
+  "usersCinInvalid": "يجب أن يتكون رقم الهوية من 8 أرقام.",
+  "usersFieldTooLong": "{field}: الحد الأقصى {limit} حرفًا.",
+  "@usersFieldTooLong": {
+    "placeholders": {
+      "field": {},
+      "limit": { "type": "int" }
+    }
+  },
+  "usersSaving": "جارٍ الحفظ…",
+  "profileTitle": "ملف المالك",
+  "profileDescription": "أدِر معلوماتك الشخصية وأمان حسابك",
+  "profileSaveChanges": "حفظ التعديلات",
+  "profileAccountNumber": "رقم العميل: {number}",
+  "@profileAccountNumber": { "placeholders": { "number": {} } },
+  "profilePersonalDetails": "المعلومات الشخصية",
+  "profileSecurity": "أمان الحساب",
+  "profilePasswordChangeHint": "اترك الحقول فارغة للإبقاء على كلمة المرور الحالية.",
+  "profileCurrentPassword": "كلمة المرور الحالية",
+  "profileNewPassword": "كلمة المرور الجديدة",
+  "profileConfirmPassword": "تأكيد كلمة المرور الجديدة",
+  "profileNameInvalid": "يجب ألا يقل الاسم عن حرفين.",
+  "profileCurrentPasswordRequired": "أدخل كلمة المرور الحالية.",
+  "profileNewPasswordInvalid": "يجب ألا تقل كلمة المرور الجديدة عن 8 أحرف.",
+  "profilePasswordMismatch": "كلمتا المرور غير متطابقتين.",
+  "profilePasswordIncorrect": "كلمة المرور الحالية غير صحيحة.",
+  "profilePasswordFieldsRequired": "أدخل كلمة المرور الحالية والجديدة.",
+  "profileDuplicateName": "يوجد حساب بهذا الاسم لهذا العميل بالفعل.",
+  "profileSaved": "تم حفظ الملف الشخصي.",
+  "profilePasswordSaved": "تم حفظ الملف وكلمة المرور. ستحتاج الأجهزة الأخرى إلى تسجيل الدخول مجددًا.",
+  "profileSaveFailed": "تعذّر حفظ الملف الشخصي. تحقق من اتصالك ثم حاول مجددًا.",
+  "profileClientUnavailable": "ملف المالك غير متاح.",
+  "mapTab": "الخريطة",
+  "weatherTitle": "طقس اليوم",
+  "weatherMenuDescription": "اطلع على حالة الطقس اليوم في موقعك.",
+  "weatherSubtitle": "الظروف الحالية وتوقعات اليوم وفقًا لموقعك.",
+  "weatherEnableDescription": "فعّل خدمة الموقع لمعرفة الطقس بالقرب منك.",
+  "weatherLocationDisclosure": "سيتم إرسال موقعك إلى Open-Meteo لجلب التوقعات، ولن يُحفظ داخل التطبيق.",
+  "weatherEnableGps": "تفعيل الموقع",
+  "weatherLoading": "جارٍ تحديد الموقع وتحميل الطقس…",
+  "weatherGpsDisabled": "خدمة الموقع في الهاتف متوقفة.",
+  "weatherPermissionDenied": "تم رفض إذن الموقع. يمكنك المحاولة مرة أخرى.",
+  "weatherPermissionBlocked": "تم حظر الإذن. اسمح باستخدام الموقع من إعدادات التطبيق.",
+  "weatherLocationUnavailable": "الموقع الحالي غير متاح. تحقق من إشارة GPS ثم أعد المحاولة.",
+  "weatherNetworkError": "تعذر الاتصال. تحقق من الشبكة ثم أعد المحاولة.",
+  "weatherApiError": "خدمة الطقس غير متاحة مؤقتًا.",
+  "weatherDataError": "البيانات المستلمة من خدمة الطقس غير صالحة.",
+  "weatherSettingsError": "تعذر فتح إعدادات الموقع.",
+  "weatherOpenGpsSettings": "التفعيل من الإعدادات",
+  "weatherOpenAppSettings": "فتح إعدادات التطبيق",
+  "weatherTryAgain": "إعادة المحاولة",
+  "weatherRefresh": "تحديث",
+  "weatherUpdatedAt": "آخر تحديث في {time}",
+  "@weatherUpdatedAt": { "placeholders": { "time": {} } },
+  "weatherFeelsLike": "المحسوس {temperature}",
+  "@weatherFeelsLike": { "placeholders": { "temperature": {} } },
+  "weatherHumidity": "الرطوبة",
+  "weatherWind": "الرياح",
+  "weatherPrecipitation": "الهطول",
+  "weatherDailyRange": "العظمى / الصغرى اليوم",
+  "weatherClear": "سماء صافية",
+  "weatherPartlyCloudy": "غائم جزئيًا",
+  "weatherOvercast": "غائم",
+  "weatherFog": "ضباب",
+  "weatherDrizzle": "رذاذ",
+  "weatherRain": "مطر",
+  "weatherSnow": "ثلوج",
+  "weatherShowers": "زخات مطر",
+  "weatherThunderstorm": "عاصفة رعدية",
+  "weatherUnknown": "أحوال جوية متغيرة",
+  "assistantTitle": "مساعد المزرعة",
+  "assistantMenuDescription": "اسأل عن إحصائيات مزرعتك.",
+  "assistantWelcome": "يمكنني الإجابة عن أسئلتك حول إحصائيات مزرعتك، مثل عدد الحيوانات حسب النوع أو الفصيلة أو العمر.",
+  "assistantExamplesTitle": "جرّب أحد هذه الأسئلة",
+  "assistantExampleAnimals": "كم عدد الحيوانات المسجلة؟",
+  "assistantExampleCattle": "كم عدد الأبقار التي يقل عمرها عن سنتين؟",
+  "assistantExampleUsers": "كم عدد الموظفين المسجلين؟",
+  "assistantPrivacyTitle": "البيانات والخصوصية",
+  "assistantPrivacyNotice": "لصياغة الإجابة، تُرسل رسائلك الأخيرة والإحصائيات المجمعة للمزرعة (من دون أسماء أو معرّفات) إلى Google Gemini. في الخطة المجانية، قد تستخدم Google هذه البيانات لتحسين خدماتها وقد يراجعها أشخاص. لا ترسل معلومات شخصية أو حساسة أو سرية. لا يحتفظ التطبيق بالمحادثة.",
+  "assistantInputHint": "اسأل عن مزرعتك…",
+  "assistantSend": "إرسال",
+  "assistantThinking": "جارٍ إعداد الإجابة…",
+  "assistantError": "المساعد غير متاح مؤقتًا. حاول مرة أخرى.",
+  "assistantNotConfigured": "المساعد الذكي غير مُعدّ. على المسؤول التحقق من إعداد Gemini على الخادم.",
+  "assistantInvalidKey": "مفتاح Gemini أو الطلب غير صالح. على المسؤول التحقق من إعداد الخادم.",
+  "assistantQuota": "تم بلوغ حصة Gemini أو حد الطلبات. حاول لاحقًا.",
+  "assistantModelMissing": "نموذج Gemini المحدد غير موجود. على المسؤول التحقق من اسمه.",
+  "assistantBackendMissing": "الخادم لا يدعم المساعد الذكي بعد. يجب تحديث الخادم.",
+  "assistantNetworkError": "تعذر الاتصال. تحقق من الشبكة ثم أعد المحاولة.",
+  "assistantInvalidResponse": "الإجابة المستلمة غير صالحة. حاول مرة أخرى.",
+  "assistantRetry": "إعادة المحاولة",
+  "navigationShow": "إظهار شريط التنقل",
+  "navigationHide": "إخفاء شريط التنقل",
+  "navigationMore": "المزيد",
+  "herdsTab": "القطعان",
+  "alertsTab": "التنبيهات",
+  "animalsTab": "الحيوانات",
+  "historyTab": "السجل",
+  "workTimeTab": "وقت العمل",
+  "workTimeTitle": "موعد العمل",
+  "workTimeSubtitle": "تابع نشاطك اليومي.",
+  "workDay": "يوم العمل",
+  "workDayNotStarted": "لا يوجد يوم عمل جارٍ.",
+  "workDayActiveSince": "بدأ يوم العمل في",
+  "workStartDay": "بدء يوم العمل",
+  "workFinishDay": "إنهاء يوم العمل",
+  "workDayStarted": "بدأ يوم العمل.",
+  "workDayFinished": "انتهى يوم العمل.",
+  "workTasks": "المهام",
+  "workTaskName": "اسم المهمة",
+  "workTaskHint": "مثال: رعاية الحيوانات",
+  "workStartTask": "بدء مهمة",
+  "workFinishTask": "إنهاء المهمة",
+  "workTaskActiveSince": "المهمة جارية منذ",
+  "workStartDayFirst": "ابدأ يوم العمل لتسجيل مهمة.",
+  "workNoActiveTask": "لا توجد مهمة جارية.",
+  "workTasksToday": "المهام المسجلة",
+  "workTaskStarted": "بدأت المهمة.",
+  "workTaskFinished": "انتهت المهمة.",
+  "workHours": "س",
+  "workMinutes": "د",
+  "workOffline": "أنت غير متصل. ستتم مزامنة الإجراءات عند عودة الاتصال.",
+  "workPending": "{count} حدث بانتظار المزامنة.",
+  "@workPending": { "placeholders": { "count": { "type": "int" } } },
+  "workEventSavedOffline": "تم حفظ الإجراء دون اتصال.",
+  "workAdminTitle": "أوقات عمل المستخدمين",
+  "salaryPageTitle": "الرواتب",
+  "salaryPageDescription": "حدد الأجر بالساعة واطلع على المبالغ المحسوبة حسب ساعات العمل.",
+  "salarySelectUser": "اختر مستخدمًا",
+  "salaryHourlyRate": "الأجر بالساعة",
+  "salaryHourlyRateHint": "مثال: 8,500",
+  "salarySaveRate": "حفظ الأجر",
+  "salaryRateSaved": "تم حفظ الأجر بالساعة.",
+  "salaryRateInvalid": "أدخل مبلغًا صحيحًا أكبر من الصفر.",
+  "salaryRateNotSet": "لم يتم تحديد أجر بالساعة لهذا المستخدم.",
+  "salaryPeriod": "الفترة من {start} إلى {end}",
+  "@salaryPeriod": { "placeholders": { "start": {}, "end": {} } },
+  "salaryTotal": "إجمالي الراتب التقديري",
+  "salaryDaily": "التفصيل اليومي",
+  "salaryDailyAmount": "الأجر: {amount}",
+  "@salaryDailyAmount": { "placeholders": { "amount": {} } },
+  "salaryNoUsers": "لا يوجد مستخدمون متاحون لحساب الرواتب.",
+  "salaryLoadError": "تعذر تحميل الرواتب.",
+  "workPresenceTitle": "حضور المستخدمين",
+  "workPresenceDescription": "يتم التحقق من الحضور عبر GPS كل 10 دقائق أثناء يوم العمل النشط فقط. يحتفظ الخادم بحالة الحضور ولا يحتفظ بالإحداثيات الدقيقة.",
+  "workPresenceZoneMissing": "يجب على المالك تحديد مركز المزرعة من جهازه أثناء وجوده في الموقع.",
+  "workPresenceSetZone": "تحديد المركز من موقعي الحالي",
+  "workPresenceRadius": "نطاق منطقة العمل (م)",
+  "workPresenceRadiusInvalid": "يجب أن يكون النطاق بين 30 و5000 متر.",
+  "workPresenceZoneSaved": "تم حفظ منطقة العمل.",
+  "workPresenceStatusInside": "داخل المزرعة",
+  "workPresenceStatusOutside": "خارج المزرعة",
+  "workPresenceStatusUnverified": "الحضور غير مؤكد",
+  "workPresenceStatusNotWorking": "لا يوجد يوم عمل نشط",
+  "workPresenceStatusZoneMissing": "المنطقة غير محددة",
+  "workPresenceStatusLowAccuracy": "الدقة غير كافية",
+  "workPresenceLastCheck": "آخر تحقق",
+  "workPresenceTask": "المهمة المعلنة: {task}",
+  "@workPresenceTask": { "placeholders": { "task": { "type": "String" } } },
+  "workPresenceNoEmployees": "لا يوجد مستخدمون للإشراف عليهم.",
+  "workPresenceRequestAdminDescription": "اضغط على مستخدم لإرسال طلب. لن يُرسل موقعه إلا بعد موافقته.",
+  "workPresenceRequestTitle": "طلب مشاركة الموقع",
+  "workPresenceRequestDescription": "يطلب منك المسؤول مشاركة موقعك الحالي. عند الموافقة، سيُرسل موقع واحد فقط وسيظهر على الخريطة لمدة 15 دقيقة.",
+  "workPresenceRequestAccept": "مشاركة موقعي",
+  "workPresenceRequestDecline": "رفض الطلب",
+  "workPresenceRequestSent": "تم إرسال موقعك إلى المسؤول.",
+  "workPresenceRequestDeclined": "لقد رفضت طلب الموقع.",
+  "workPresenceRequestSentAdmin": "تم إرسال الطلب. سيظهر الموقع بعد موافقة المستخدم.",
+  "workPresenceRequestPending": "تم إرسال الطلب: بانتظار الرد",
+  "workPresenceRequestReceived": "تمت مشاركة الموقع بموافقة المستخدم",
+  "workPresenceRequestRefused": "تم رفض الطلب",
+  "workPresenceViewMap": "عرض الموقع على الخريطة",
+  "workPresenceTrackingActive": "التحقق من GPS نشط خلال يوم العمل هذا.",
+  "workPresenceTrackingUnavailable": "الحضور غير مؤكد: تتبع GPS غير نشط.",
+  "workPresenceResumeTracking": "استئناف تتبع GPS",
+  "workPresencePermission": "اسمح بالوصول إلى الموقع أثناء استخدام التطبيق.",
+  "workPresenceBackgroundPermission": "اسمح بالوصول إلى الموقع في الخلفية للتحقق من الحضور عند إغلاق التطبيق.",
+  "workPresenceLocationUnavailable": "الموقع غير متاح. فعّل GPS وحاول مجددًا.",
+  "workPresenceOpenLocationSettings": "فتح إعدادات الموقع",
+  "workPresenceLocationImprecise": "موقع GPS غير دقيق بما يكفي. فعّل الموقع الدقيق وأعد المحاولة في مكان مفتوح.",
+  "workPresenceMockLocation": "لا يمكن استخدام موقع محاكى لتحديد منطقة المزرعة.",
+  "workPresenceZoneDescription": "هذه المنطقة منفصلة عن منطقة الحيوانات. يتم إرسال حالة «داخل المزرعة / خارج المزرعة» فقط إلى الإشراف.",
+  "workPresenceServiceUnavailable": "تعذر بدء تتبع الحضور.",
+  "workPresenceAndroidOnly": "تتبع الحضور متاح حاليًا على Android فقط.",
+  "workStatsPeriod": "الوقت المصرّح به خلال آخر 30 يومًا",
+  "workStatsEmpty": "لا يوجد نشاط مسجّل خلال هذه الفترة.",
+  "workStatsError": "تعذّر تحميل الإحصائيات.",
+  "workDaysCount": "{count} يوم",
+  "@workDaysCount": { "placeholders": { "count": { "type": "int" } } },
+  "settingsTab": "الإعدادات",
+  "account": "الحساب",
+  "toggleBackgroundImage": "تخفيف صورة الخلفية",
+  "showBackgroundImage": "إظهار الصورة بالألوان",
+  "disconnect": "تسجيل الخروج",
+  "login": "تسجيل الدخول",
+  "register": "إنشاء حساب",
+  "start": "ابدأ",
+  "authorizedAccess": "وصول محجوز للحسابات المصرح لها",
+  "authConnecting": "جارٍ الاتصال بالخادم…",
+  "authWelcome": "مرحبًا",
+  "authCreateMainAccount": "إنشاء الحساب الرئيسي",
+  "authFirstAccountDescription": "لا يوجد أي حساب حتى الآن. سيكون هذا الحساب مالك مساحة العميل، وسيتمكن من إضافة المستخدمين واختيار الصفحات المتاحة لهم.",
+  "authLoginDescription": "سجّل الدخول للوصول إلى متابعة قطيعك.",
+  "loginFarmCode": "رمز المزرعة (8 أرقام)",
+  "loginLinkFarm": "ربط مزرعة",
+  "loginChangeFarm": "تغيير المزرعة المرتبطة",
+  "loginLink": "ربط",
+  "authName": "الاسم",
+  "authEnterName": "أدخل اسمك",
+  "authNameRequired": "الاسم مطلوب.",
+  "authMinNameLength": "يجب ألا يقل الاسم عن حرفين.",
+  "authPassword": "كلمة المرور",
+  "authPasswordRequired": "كلمة المرور مطلوبة.",
+  "authMinPasswordLength": "يجب ألا تقل كلمة المرور عن 8 أحرف.",
+  "authConfirmPassword": "تأكيد كلمة المرور",
+  "authPasswordsMismatch": "كلمتا المرور غير متطابقتين.",
+  "authShowPassword": "إظهار",
+  "authHidePassword": "إخفاء",
+  "authCreateAccount": "إنشاء الحساب",
+  "authNetworkError": "تعذّر الاتصال. تحقق من اتصال الشبكة ثم حاول مجددًا.",
+  "authInvalidInformation": "بعض المعلومات غير صالحة.",
+  "authServerError": "خطأ في الخادم ({statusCode}).",
+  "@authServerError": { "placeholders": { "statusCode": { "type": "int" } } },
+  "roleTitle": "دور التطبيق",
+  "appRoleDescription": "يسمح لك التطبيق بتتبع حيواناتك في الوقت الحقيقي ومراقبة حركتها والتحذير عند مغادرة الحيوان للمساحة المسموح بها.",
+  "trackingByGps": "تتبع القطيع عبر GPS",
+  "configuration": "الإعدادات",
+  "liveLocation": "الموقع المباشر",
+  "liveLocationDescription": "شاهد موقع كل حيوان على الخريطة في الوقت الحقيقي.",
+  "securityZone": "منطقة الأمان",
+  "securityZoneDescription": "حدد محيطًا حول المرعى للحفاظ على القطيع تحت السيطرة.",
+  "instantAlerts": "تنبيهات فورية",
+  "instantAlertsDescription": "احصل على تنبيه فوري في حال خروج الحيوان من المنطقة أو وجود أي خلل.",
+  "routeHistory": "سجل المسارات",
+  "routeHistoryDescription": "استعرض الحركات السابقة لفهم سلوك القطيع بشكل أفضل.",
+  "herdMonitoring": "مراقبة القطيع",
+  "herdMonitoringDescription": "خصص العتبات والتنبيهات وفق احتياجاتك.",
+  "availableParameters": "{count} إعدادات متاحة",
+  "@availableParameters": { "placeholders": { "count": {} } },
+  "loadingParameters": "جارٍ تحميل الإعدادات…",
+  "loadingImpossible": "تعذّر التحميل",
+  "retry": "إعادة المحاولة",
+  "saveParameters": "حفظ الإعدادات",
+  "settingsLanguageSection": "اللغة",
+  "languageToggleHint": "اختر لغتك المفضلة",
+  "settingsSubtitle": "خصص تجربتك ومتابعة قطيعك",
+  "settingsAppearanceTitle": "المظهر",
+  "settingsAppearanceDescription": "اختر وضع عرض التطبيق.",
+  "settingsThemeLight": "فاتح",
+  "settingsThemeDark": "داكن",
+  "settingsThresholdsTitle": "مراقبة القطيع وحدود التنبيه",
+  "distanceAlertSection": "تنبيهات المسافة",
+  "distanceAlertSectionDescription": "اكتشف الحيوانات التي تبتعد عن القطيع أكثر من المسافة المحددة.",
+  "parameterGroupingDistance": "مسافة تجميع القطيع",
+  "parameterGroupingDistanceDescription": "يكون الحيوانان في المجموعة نفسها إذا كانت المسافة بينهما أقل من هذه القيمة.",
+  "parameterMaximumDistance": "أقصى مسافة للابتعاد",
+  "parameterMaximumDistanceDescription": "يُعد الحيوان منعزلًا إذا تجاوزت المسافة بينه وبين القطيع هذه القيمة.",
+  "parameterMinimumHerdSize": "الحد الأدنى لحجم القطيع",
+  "parameterMinimumHerdSizeDescription": "الحد الأدنى لعدد الحيوانات لتكوين قطيع.",
+  "parameterMaximumSpeed": "السرعة القصوى",
+  "parameterMaximumSpeedDescription": "يُكتشف تجاوز السرعة عند تخطي هذه القيمة.",
+  "parameterImmobilityDuration": "مدة عدم الحركة",
+  "parameterImmobilityDurationDescription": "المدة التي تمر دون حركة قبل إطلاق تنبيه.",
+  "parameterCollarSignalDelay": "مدة انقطاع إشارة الطوق",
+  "parameterCollarSignalDelayDescription": "المدة دون بيانات جديدة قبل إطلاق تنبيه.",
+  "herdGroupingSection": "تجميع القطيع",
+  "herdGroupingSectionDescription": "كيفية تجميع الحيوانات ومتابعتها.",
+  "speedAndImmobilitySection": "السرعة وعدم الحركة",
+  "speedAndImmobilitySectionDescription": "حدود سرعة الحيوانات وفترات راحتها.",
+  "collarSignalSection": "إشارة الطوق",
+  "collarSignalSectionDescription": "مراقبة الإشارة التي يرسلها الطوق.",
+  "settingsLoadError": "تعذّر تحميل الإعدادات. تحقق من اتصالك بالإنترنت ثم حاول مجددًا.",
+  "settingsSaveSuccess": "تم حفظ الإعدادات بنجاح.",
+  "settingsSaveError": "تعذّر حفظ الإعدادات. تحقق من اتصالك بالإنترنت ثم حاول مجددًا.",
+  "notificationsTitle": "الإشعارات",
+  "notificationsControlCenter": "مركز التحكم",
+  "notificationsSubtitle": "ابقَ على اطلاع بحالة قطيعك",
+  "notificationsDescription": "راقب التنبيهات الخاصة بقطيعك طوال المدة التي تختارها.",
+  "monitoringDurationLabel": "مدة المراقبة",
+  "monitoringStart": "تفعيل المراقبة",
+  "monitoringStop": "إيقاف المراقبة",
+  "monitoringActive": "المراقبة مفعّلة",
+  "monitoringInactive": "المراقبة غير مفعّلة",
+  "monitoringStatusLoading": "جارٍ التحميل",
+  "monitoringStatusActive": "مفعّلة",
+  "monitoringStatusInactive": "غير مفعّلة",
+  "monitoringStatusError": "خطأ",
+  "monitoringRunningDescription": "يتم التحقق من التنبيهات كل 30 ثانية طوال المدة المحددة. يلزم اتصال بالإنترنت.",
+  "monitoringPermissionDenied": "اسمح بالإشعارات في Android لاستقبال التنبيهات.",
+  "monitoringOperationError": "تعذّر تغيير مراقبة التنبيهات.",
+  "messagesNotifications": "إشعارات الرسائل",
+  "messagesNotificationsDescription": "استقبل إشعارًا عند وصول رسالة جديدة، حتى عند إغلاق التطبيق.",
+  "messagesNotificationsEnabled": "تم تفعيل إشعارات الرسائل.",
+  "messagesNotificationsDisabled": "تم إيقاف إشعارات الرسائل.",
+  "notificationsPermissionRequired": "اسمح بالإشعارات من إعدادات Android للمتابعة.",
+  "notificationDurationMinutes": "{minutes} دقيقة",
+  "@notificationDurationMinutes": { "placeholders": { "minutes": { "type": "int" } } },
+  "notificationDurationHours": "{hours} ساعة",
+  "@notificationDurationHours": { "placeholders": { "hours": { "type": "int" } } },
+  "settingsUnexpectedError": "حدث خطأ ما.",
+  "settingsServerError": "استجاب الخادم برمز الحالة {statusCode}.",
+  "@settingsServerError": { "placeholders": { "statusCode": { "type": "int" } } },
+  "settingsInvalidValue": "{label}: أدخل قيمة صحيحة.",
+  "@settingsInvalidValue": { "placeholders": { "label": {} } },
+  "requiredField": "هذا الحقل مطلوب.",
+  "integerRequired": "يجب إدخال عدد صحيح.",
+  "numberRequired": "يجب إدخال رقم.",
+  "settingsSaving": "جارٍ الحفظ…",
+  "settingsChangesApplied": "تُطبّق التغييرات بعد حفظها.",
+  "languageFrenchOption": "الفرنسية",
+  "languageArabicOption": "العربية",
+  "close": "إغلاق",
+  "countAlerts": "{count} في حالة تنبيه",
+  "@countAlerts": { "placeholders": { "count": {} } },
+  "searchAnimalsAndCoordinates": "ابحث عن حيوان أو إحداثيات",
+  "zoneLabel": "المنطقة: {name}",
+  "@zoneLabel": { "placeholders": { "name": {} } },
+  "unknownZone": "مرعى",
+  "positionLive": "موقع مباشر",
+  "collarNoSignal": "قلادة بدون إشارة",
+  "alertActive": "تنبيه فعال",
+  "largestGroupTitle": "أكبر مجموعة",
+  "herdGroupLabel": "قطيع كبير",
+  "smallHerdLabel": "قطيع صغير {number}",
+  "@smallHerdLabel": { "placeholders": { "number": {} } },
+  "isolatedCow": "بقرة منعزلة · {id}",
+  "@isolatedCow": { "placeholders": { "id": {} } },
+  "settingsTitle": "الإعدادات",
+  "languageSection": "اللغة",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "countAnimals": "{count} حيوان",
+  "@countAnimals": { "placeholders": { "count": {} } },
+  "onlineStatus": "متصل",
+  "offlineStatus": "غير متصل",
+  "alertsTitle": "التنبيهات",
+  "alertsMonitoring": "مراقبة القطيع",
+  "alertsToHandle": "تنبيهات تحتاج إلى معالجة",
+  "alertsToHandleMessage": "يتم تحديث التنبيهات مباشرة.",
+  "active": "نشط",
+  "information": "معلومة",
+  "alertSection": "التنبيهات",
+  "infoSection": "معلومة",
+  "noAlertsActive": "لا توجد تنبيهات نشطة",
+  "noAlertsMessage": "يتم مراقبة القطيع، وستظهر التنبيهات الجديدة هنا.",
+  "connectionInterrupted": "تمت مقاطعة الاتصال",
+  "connectionInterruptedMessage": "تمت مقاطعة الاتصال. ستظهر التنبيهات عند استعادة الاتصال.",
+  "animalLeftHerd": "ابتعد هذا الحيوان عن بقية القطيع",
+  "animalOutsidePasture": "خرج هذا الحيوان خارج المرعى",
+  "animalAtDistanceFromLimit": "يقع على بعد {distance} م من الحد.",
+  "@animalAtDistanceFromLimit": { "placeholders": { "distance": {} } },
+  "animalInactive": "لم يتحرك هذا الحيوان تقريبًا منذ فترة طويلة. تحقق من عدم إصابته أو مرضه.",
+  "abnormalMovement": "يتحرك هذا الحيوان بسرعة أو مسافة أكبر من المعتاد.",
+  "collarSilent": "لا ترسل القلادة إشارة بعد الآن. تحقق من البطارية.",
+  "abnormalBehavior": "تغير سلوك هذا الحيوان مقارنة بعاداته.",
+  "noDetailProvided": "لا توجد تفاصيل.",
+  "dateUnavailable": "التاريخ غير متوفر",
+  "lstmPageTitle": "تحركات القطيع غير المعتادة",
+  "lstmPageSubtitle": "مراقبة القطيع تلقائيًا",
+  "lstmEventTitle": "حركة غير معتادة للقطيع",
+  "lstmExpectedPosition": "الموقع المتوقع",
+  "lstmActualPosition": "الموقع الفعلي",
+  "lstmDistanceLabel": "الفرق: {distance}",
+  "@lstmDistanceLabel": { "placeholders": { "distance": {} } },
+  "lstmMeters": "{distance} م",
+  "@lstmMeters": { "placeholders": { "distance": { "type": "int" } } },
+  "lstmKilometers": "{distance} كم",
+  "@lstmKilometers": { "placeholders": { "distance": {} } },
+  "lstmMovementDescription": "وفقًا لتحركات القطيع المعتادة، كان من المفترض أن يكون مركزه عند النقطة الزرقاء. تم رصده عند النقطة الحمراء، على بُعد نحو {distance}.",
+  "@lstmMovementDescription": { "placeholders": { "distance": {} } },
+  "lstmAdviceStrong": "هذه الحركة للقطيع غير معتادة جدًا. ننصح بالتحقق من وضعه.",
+  "lstmAdviceMarked": "هذه الحركة للقطيع غير معتادة. يُنصح بالتحقق من وضعه.",
+  "lstmAdviceModerate": "هذه الحركة للقطيع غير معتادة قليلًا؛ يُفضّل مراقبة وضعه.",
+  "lstmLegacyPositionUnavailable": "مواقع هذا التنبيه القديم غير متاحة. ستظهر الخريطة مع التنبيهات الجديدة.",
+  "lstmTodayAt": "اليوم في {time}",
+  "@lstmTodayAt": { "placeholders": { "time": {} } },
+  "lstmYesterdayAt": "أمس في {time}",
+  "@lstmYesterdayAt": { "placeholders": { "time": {} } },
+  "lstmDateAt": "{day}/{month}/{year} في {time}",
+  "@lstmDateAt": {
+    "placeholders": {
+      "day": {},
+      "month": {},
+      "year": { "type": "int" },
+      "time": {}
+    }
+  },
+  "lstmLoadError": "تعذّر تحميل البيانات. تحقق من اتصالك ثم حاول مجددًا.",
+  "lstmNoEvents": "لم تُرصد حركات غير معتادة للقطيع",
+  "lstmNoEventsMessage": "يبدو أن القطيع يتحرك بشكل طبيعي. ستظهر التنبيهات الجديدة هنا.",
+  "startedAt": "البداية ·",
+  "viewActivityHistory": "عرض سجل النشاط",
+  "animalNotIdentified": "حيوان غير محدد",
+  "unknownAlert": "تنبيه",
+  "animalSeparatedFromGroup": "حيوان منفصل عن المجموعة حاليًا",
+  "animalsSeparatedFromGroup": "حيوانات منفصلة عن المجموعة حاليًا",
+  "alertTypeOutOfZone": "حيوان بعيد عن القطيع",
+  "alertTypeOutsidePasture": "حيوان خارج المرعى",
+  "alertTypeInactive": "حيوان ساكن لفترة طويلة",
+  "alertTypeUnusualMovement": "حركة غير طبيعية",
+  "alertTypeCollarSilent": "قلادة بدون إشارة",
+  "alertTypeUnusualBehavior": "سلوك غير معتاد",
+  "herdOverviewTitle": "نظرة عامة على المجموعات",
+  "herdManagementSubtitle": "إدارة ذكية لحيواناتك",
+  "herdConnectionActive": "المتابعة متصلة",
+  "herdConnectionOffline": "غير متصل",
+  "herdActiveAnimals": "الحيوانات النشطة",
+  "herdGroupsToWatch": "مجموعات تحتاج إلى متابعة",
+  "herdAtRisk": "مُعرّض للخطر",
+  "herdNoGroupsToWatch": "لم تتجاوز أي مجموعة حد المسافة.",
+  "herdViewAnimals": "عرض الحيوانات",
+  "waitingForData": "في انتظار البيانات",
+  "groupsWillAppearHere": "ستظهر المجموعات هنا بمجرد استقبال أول البيانات.",
+  "herdDataIncomplete": "بيانات القطيع غير مكتملة",
+  "grandHerdNotYetDisplayed": "لا يمكن عرض القطيع الكبير بعد. يرجى التحقق من البيانات المستلمة.",
+  "noHerdDetected": "لم يتم اكتشاف قطيع بعد",
+  "groupAppearsWhenEnoughAnimals": "ستظهر مجموعة عندما يتوفر عدد كافٍ من الحيوانات النشطة.",
+  "zoomIn": "تكبير",
+  "zoomOut": "تصغير",
+  "centerPasture": "توسيط على منطقة الرعي",
+  "centerAnimals": "توسيط على الحيوانات",
+  "waitingForFirstPositions": "في انتظار أول المواقع…",
+  "trackingConnectionInterrupted": "تمت مقاطعة اتصال المتابعة",
+  "noPositionsAvailable": "لا توجد مواقع متاحة حاليًا",
+  "noPastureRecorded": "لم يتم تسجيل أي منطقة رعي",
+  "noAnimalMatches": "لا يوجد حيوان يطابق «{query}»",
+  "@noAnimalMatches": { "placeholders": { "query": {} } },
+  "enterCoordinatesFormat": "أدخل الإحداثيات بالصيغة 36.80, 10.18",
+  "invalidCoordinatesExample": "إحداثيات غير صالحة. مثال: 36.80, 10.18",
+  "pastureName": "المرعى",
+  "mainPastureName": "المرعى الرئيسي",
+  "automaticModeLabel": "تلقائي",
+  "noGroupsDetected": "لم يتم اكتشاف أي مجموعة",
+  "groupCount": "{count, plural, =0{لا توجد مجموعات} one{مجموعة واحدة} two{مجموعتان} few{{count} مجموعات} many{{count} مجموعة} other{{count} مجموعة}}",
+  "@groupCount": { "placeholders": { "count": { "type": "int" } } },
+  "detectedGroups": "المجموعات المكتشفة",
+  "liveTrackedAnimals": "الحيوانات المتابعة مباشرة",
+  "animalInAlert": "حيوان في حالة تنبيه",
+  "alertSuffix": "تنبيه",
+  "pastureZone": "منطقة الرعي",
+  "distanceToMainHerd": "المسافة إلى القطيع الرئيسي",
+  "animalsInGroup": "{count, plural, =0{0 حيوان} one{حيوان واحد} two{حيوانان} few{{count} حيوانات} many{{count} حيوانًا} other{{count} حيوان}}",
+  "@animalsInGroup": { "placeholders": { "count": { "type": "int" } } },
+  "animalsOutsideZone": "{count, plural, one{حيوان واحد خارج المنطقة: {ids}} two{حيوانان خارج المنطقة: {ids}} few{# حيوانات خارج المنطقة: {ids}} many{# حيوانًا خارج المنطقة: {ids}} other{# حيوان خارج المنطقة: {ids}}}",
+  "@animalsOutsideZone": { "placeholders": { "count": { "type": "int" }, "ids": {} } },
+  "openStreetMapAttribution": "© مساهمو OpenStreetMap"
+  ,"herdTracking": "مراقبة القطيع"
+  ,"currentComposition": "التركيبة الحالية"
+  ,"herdCompositionDescription": "تعرّف على المجموعات والحيوانات المنعزلة."
+  ,"isolatedGroups": "المجموعات المنعزلة"
+  ,"animalsAlone": "الحيوانات المنعزلة"
+  ,"animalsInGroupLabel": "الحيوانات في المجموعة"
+  ,"otherGroups": "مجموعات أخرى"
+  ,"noOtherGroups": "لم يتم اكتشاف مجموعات أخرى حاليًا."
+  ,"isolatedAnimal": "حيوان منعزل"
+  ,"smallHerd": "قطيع صغير"
+  ,"distanceUnavailable": "المسافة غير متاحة"
+  ,"distanceFromMainHerd": "على بُعد {distance} م من القطيع الرئيسي"
+  ,"@distanceFromMainHerd": { "placeholders": { "distance": {} } }
+  ,"thresholdExceeded": "تم تجاوز الحد"
+  ,"belowThreshold": "ضمن الحد"
+  ,"animalIdsUnavailable": "معرّفات الحيوانات غير متاحة."
+  ,"myHerd": "قطيعي"
+  ,"animalTrackingPageTitle": "متابعة الحيوانات"
+  ,"animalTrackingPageSubtitle": "تصفّح حيواناتك وأدرها"
+  ,"animalListTitle": "قائمة الحيوانات"
+  ,"filterAnimals": "تصفية الحيوانات"
+  ,"allAnimals": "الكل"
+  ,"animalTrackingLive": "متابعة الحيوانات مباشرة"
+  ,"trackedAnimals": "الحيوانات المتابعة"
+  ,"searchAnimalsGroupsTypes": "ابحث عن حيوان أو مجموعة أو نوع"
+  ,"clearSearch": "مسح البحث"
+  ,"cardsView": "بطاقات"
+  ,"tableView": "جدول"
+  ,"animalsHeading": "الحيوانات"
+  ,"resultCount": "{count, plural, zero{لا توجد نتائج} one{نتيجة واحدة} two{نتيجتان} few{{count} نتائج} many{{count} نتيجة} other{{count} نتيجة}}"
+  ,"@resultCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"identifier": "المعرّف"
+  ,"group": "المجموعة"
+  ,"type": "النوع"
+  ,"sex": "الجنس"
+  ,"age": "العمر"
+  ,"weight": "الوزن"
+  ,"gps": "الموقع"
+  ,"lastMeasurement": "آخر قياس"
+  ,"action": "إجراء"
+  ,"edit": "تعديل"
+  ,"editInformation": "تعديل المعلومات"
+  ,"unknownGroup": "مجموعة غير معروفة"
+  ,"addAnimalDetails": "استكمال المعلومات"
+  ,"animalInfoSaved": "تم حفظ معلومات {id}"
+  ,"@animalInfoSaved": { "placeholders": { "id": {} } }
+  ,"animalInfoUnavailable": "معلومات الحيوانات غير متاحة."
+  ,"now": "الآن"
+  ,"timeAgo": "قبل {count} {unit}"
+  ,"@timeAgo": { "placeholders": { "count": {}, "unit": {} } }
+  ,"secondsShort": "ث"
+  ,"minutesShort": "د"
+  ,"hoursShort": "س"
+  ,"daysShort": "ي"
+  ,"gpsUnavailable": "موقع GPS غير متاح"
+  ,"animalFeatures": "معلومات الحيوان"
+  ,"typeAndBreed": "النوع / السلالة"
+  ,"currentValue": "القيمة الحالية"
+  ,"female": "أنثى"
+  ,"male": "ذكر"
+  ,"yearsUnit": "سنة"
+  ,"monthsUnit": "شهر"
+  ,"ageYears": "{count, plural, zero{0 سنة} one{سنة واحدة} two{سنتان} few{{count} سنوات} many{{count} سنة} other{{count} سنة}}"
+  ,"@ageYears": { "placeholders": { "count": { "type": "int" } } }
+  ,"ageMonths": "{count} شهر"
+  ,"invalidNumber": "الرقم غير صالح"
+  ,"ageRangeError": "يجب أن يكون العمر بين 0 و480 شهرًا"
+  ,"weightRangeError": "يجب أن يكون الوزن بين 1 و1500 كغ"
+  ,"saveFailed": "تعذّر الحفظ."
+  ,"cancel": "إلغاء"
+  ,"save": "حفظ"
+  ,"waitingPositions": "في انتظار المواقع…"
+  ,"trackingOffline": "المتابعة غير متصلة"
+  ,"noAnimalFound": "لم يتم العثور على حيوان"
+  ,"animalsAppearOnGps": "ستظهر الحيوانات هنا عند وصول تحديث GPS التالي."
+  ,"connectionInterruptedAnimals": "الاتصال مقطوع. ستظهر المواقع مجددًا عند استعادة الاتصال."
+  ,"tryDifferentSearch": "جرّب معرّفًا أو مجموعة أو نوعًا آخر."
+  ,"resetSearch": "إعادة ضبط البحث"
+  ,"speciesCattle": "الأبقار"
+  ,"speciesSheep": "الأغنام"
+  ,"speciesHorses": "الخيول"
+  ,"breedHolstein": "هولشتاين (أبيض وأسود)"
+  ,"breedBrownSwiss": "براون سويس (بنية)"
+  ,"breedTarentaise": "تارانتيس"
+  ,"breedMontbeliarde": "مونبيليارد"
+  ,"breedNormande": "نورماند"
+  ,"breedRedPied": "بي روج"
+  ,"breedJersey": "جيرسي"
+  ,"breedAtlasBrown": "بنية الأطلس (أربي)"
+  ,"breedCapBonBlonde": "شقراء الوطن القبلي"
+  ,"breedCrossbred": "سلالات مهجنة"
+  ,"breedBarbarine": "برابرين (عربي)"
+  ,"breedFineTail": "رفيعة الذيل الغربية (غربي)"
+  ,"breedThibar": "سوداء تيبار"
+  ,"breedSiciloSarde": "صقلية سردينية"
+  ,"breedCherki": "شرقي (هجين)"
+  ,"breedBarb": "بربري تونسي"
+  ,"breedArabian": "عربي أصيل"
+  ,"breedArabBarb": "عربي بربري"
+  ,"breedMogodsPony": "مهر المغود"
+  ,"breedThoroughbred": "إنجليزي أصيل"
+  ,"historyTitle": "سجل النشاط"
+  ,"recentAnimalActivity": "متابعة حديثة لحيواناتك"
+  ,"searchAnimalId": "ابحث باستخدام المعرّف (مثال: cow01)"
+  ,"clear": "مسح"
+  ,"yourAnimals": "حيواناتك"
+  ,"selectAnimalForActivity": "اختر حيوانًا للاطلاع على نشاطه."
+  ,"viewActivityForSevenDays": "عرض النشاط خلال 7 أيام"
+  ,"noHistoryAnimals": "لا توجد حيوانات لعرض سجلها."
+  ,"noSearchResults": "لا توجد نتائج"
+  ,"noAnimalToDisplay": "لا توجد حيوانات لعرضها"
+  ,"noAnimalMatchesSearch": "لا يوجد حيوان يطابق «{query}»."
+  ,"@noAnimalMatchesSearch": { "placeholders": { "query": {} } }
+  ,"lstmAnalysisTitle": "تحليل النشاط باستخدام LSTM"
+  ,"purposeOfPage": "ما فائدة هذه الصفحة؟"
+  ,"lstmExplanation": "تعرض هذه الصفحة سجل نشاط كل حيوان. يحلل نموذج LSTM، وهو شبكة عصبية مصممة لفهم التسلسلات الزمنية، بيانات الطوق مثل موقع GPS والحركة. فهو لا ينظر إلى قياس منفرد، بل إلى كيفية تغير السلوك ساعة بعد ساعة."
+  ,"collection": "جمع البيانات"
+  ,"collarSendsMovement": "يرسل الطوق موقع الحيوان وحركته بانتظام."
+  ,"lstmAnalysis": "تحليل LSTM"
+  ,"modelStudiesData": "يدرس النموذج تسلسل البيانات للتعرف على النشاط: الراحة والمشي والجري…"
+  ,"result": "النتيجة"
+  ,"historyHighlightsBehavior": "يسلط السجل الضوء على السلوك غير المعتاد لمساعدتك على التدخل مبكرًا."
+  ,"historyAnalysisTooltip": "تحليل LSTM: الحركات النشطة"
+  ,"aiAnalysis": "تحليل الذكاء الاصطناعي"
+  ,"historyPeriod": "الفترة المراد عرضها"
+  ,"historyPeriodHint": "اختر عدد الأيام الأخيرة لعرضها"
+  ,"dayShort": "ي"
+  ,"dayCount": "{count, plural, zero{0 يوم} one{يوم واحد} two{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}"
+  ,"@dayCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"loadingHistory": "جارٍ تحميل السجل…"
+  ,"errorOccurred": "حدث خطأ."
+  ,"noMeasurementForAnimal": "لا توجد قياسات لهذا الحيوان."
+  ,"analysisServiceUnavailable": "خدمة التحليل غير متاحة مؤقتًا."
+  ,"historyNetworkError": "تعذر الاتصال بالخادم. تحقق من اتصالك أو حاول لاحقًا؛ قد تكون خدمة التحليل متوقفة لهذا الحيوان."
+  ,"invalidHistoryPeriod": "الفترة المطلوبة غير صالحة."
+  ,"historyLoadError": "حدث خطأ أثناء تحميل السجل."
+  ,"historyUnavailable": "السجل غير متاح"
+  ,"retry": "إعادة المحاولة"
+  ,"insufficientAiReference": "بيانات مرجعية غير كافية للذكاء الاصطناعي"
+  ,"insufficientHistoryExplanation": "لا يملك النموذج نقاطًا مرجعية كافية لحساب النشاط المعتاد."
+  ,"activityChartTitle": "نشاط الحيوان"
+  ,"noDataYet": "لا توجد بيانات بعد"
+  ,"noActivityForAnimal": "لا يوجد نشاط لعرضه لهذا الحيوان."
+  ,"noActivityData": "لا توجد بيانات نشاط لعرضها."
+  ,"normalActivity": "طبيعي"
+  ,"calmerThanUsual": "أقل نشاطًا من المعتاد"
+  ,"moreActiveThanUsual": "أكثر نشاطًا من المعتاد"
+  ,"usualRhythmAi": "النشاط المعتاد (ذكاء اصطناعي)"
+  ,"noMeasurement": "لا توجد قياسات"
+  ,"calm": "هادئ"
+  ,"active": "نشط"
+  ,"measured": "تم القياس"
+  ,"partial": "جزئي"
+  ,"noMeasurementThisDay": "لا توجد قياسات في هذا اليوم"
+  ,"usualActivity": "النشاط طبيعي"
+  ,"noReferenceForComparison": "لا توجد بيانات مرجعية للمقارنة بعد"
+  ,"incompleteDayNoEvaluation": "يوم غير مكتمل ({hours} ساعة من القياسات): لا يمكن التقييم"
+  ,"@incompleteDayNoEvaluation": { "placeholders": { "hours": {} } }
+  ,"calmerThanUsualLong": "أقل نشاطًا من المعتاد"
+  ,"moreActiveThanUsualLong": "أكثر نشاطًا من المعتاد"
+  ,"daysMondayShort": "اثن."
+  ,"daysTuesdayShort": "ثلا."
+  ,"daysWednesdayShort": "أرب."
+  ,"daysThursdayShort": "خمي."
+  ,"daysFridayShort": "جمع."
+  ,"daysSaturdayShort": "سبت"
+  ,"daysSundayShort": "أحد"
+  ,"usualStepsTooltip": "المعتاد: {steps} خطوة"
+  ,"@usualStepsTooltip": { "placeholders": { "steps": {} } }
+  ,"stepCount": "{steps} خطوة"
+  ,"@stepCount": { "placeholders": { "steps": {} } }
+  ,"historyIncompleteDay": "بيانات غير مكتملة"
+  ,"messengerTab": "الرسائل"
+  ,"messengerTitle": "المراسلة"
+  ,"messengerSearch": "البحث في المحادثات"
+  ,"messengerAll": "الكل"
+  ,"messengerPrivate": "شخصية"
+  ,"messengerGroups": "المجموعات"
+  ,"messengerNewConversation": "محادثة جديدة"
+  ,"messengerNewDiscussion": "محادثة جديدة"
+  ,"messengerCreateGroup": "إنشاء مجموعة"
+  ,"messengerChoosePeople": "اختيار المشاركين"
+  ,"messengerGroupName": "اسم المجموعة"
+  ,"messengerMembers": "مشاركون"
+  ,"messengerNoConversations": "لا توجد محادثات بعد."
+  ,"messengerNoConversationsDescription": "ستظهر محادثاتك هنا."
+  ,"messengerNoSearchResults": "لم يتم العثور على نتائج."
+  ,"messengerRecentContacts": "جهات اتصال حديثة"
+  ,"messengerNoUsers": "لا يوجد مستخدمون آخرون."
+  ,"messengerLoadingError": "تعذر تحميل المحادثات."
+  ,"messengerRetry": "إعادة المحاولة"
+  ,"messengerMessageHint": "اكتب رسالة…"
+  ,"messengerSend": "إرسال"
+  ,"messengerNoMessages": "أرسل أول رسالة."
+  ,"messengerYou": "أنت"
+  ,"messengerCancel": "إلغاء"
+  ,"messengerCreate": "إنشاء"
+  ,"messengerContinue": "متابعة"
+  ,"messengerSelectOne": "اختر مستخدمًا واحدًا على الأقل."
+  ,"messengerGroupNameRequired": "أدخل اسم المجموعة."
+  ,"messengerAddMembers": "إضافة مشاركين"
+  ,"messengerGroupCreated": "تم إنشاء المجموعة"
+  ,"messengerConnectionError": "المراسلة غير متاحة مؤقتًا."
+  ,"messengerMessageError": "تعذر إرسال الرسالة."
+  ,"messengerDeleteMessage": "حذف الرسالة"
+  ,"messengerDeleteForMe": "حذف لديّ"
+  ,"messengerDeleteForEveryone": "حذف لدى الجميع"
+  ,"messengerMessageDeleted": "تم حذف هذه الرسالة."
+  ,"messengerToday": "اليوم"
+  ,"editAnimalPhoto": "تعديل الصورة"
+  ,"animalPhotoUpdated": "تم تحديث صورة {id}"
+  ,"@animalPhotoUpdated": { "placeholders": { "id": {} } }
+  ,"animalPhotoUpdateFailed": "تعذر حفظ الصورة."
+  ,"animalPhotoBackendNeedsUpdate": "يجب تحديث الخادم لدعم الصور. أعد المحاولة بعد نشر التحديث."
+  ,"animalPhotoSavedOffline": "تم حفظ الصورة على هذا الجهاز؛ ستتم مزامنتها عند عودة الاتصال."
+  ,"healthTab": "الصحة"
+  ,"healthTitle": "صحة الحيوانات"
+  ,"healthSync": "مزامنة"
+  ,"healthSavedOffline": "تم حفظ الرعاية على هذا الجهاز؛ ستتم مزامنتها عند عودة الاتصال."
+  ,"healthSaved": "تم حفظ سجل الرعاية."
+  ,"healthSyncComplete": "تمت مزامنة {count} عنصرًا."
+  ,"@healthSyncComplete": { "placeholders": { "count": { "type": "int" } } }
+  ,"healthSaveError": "تعذر تأكيد حفظ سجل الرعاية."
+  ,"healthSyncError": "تعذرت المزامنة."
+  ,"healthNoAnimals": "لا توجد حيوانات متتبعة."
+  ,"healthOfflineNoAnimals": "لم يتم تنزيل أي حيوان على هذا الجهاز بعد. اتصل بالإنترنت مرة واحدة لعرضها دون اتصال لاحقًا."
+  ,"healthChooseAnimal": "اختر حيوانًا"
+  ,"healthOfflineBanner": "لا يوجد اتصال: يتم عرض البيانات المحفوظة. ستتم مزامنة سجلات الرعاية عند عودة الاتصال."
+  ,"healthPendingCount": "{count} عنصرًا بانتظار المزامنة."
+  ,"@healthPendingCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"healthHistory": "سجل الرعاية"
+  ,"healthAdd": "إضافة"
+  ,"healthAddTitle": "إضافة سجل صحي"
+  ,"healthType": "نوع الرعاية"
+  ,"healthTypeVaccination": "تلقيح"
+  ,"healthTypeTreatment": "علاج"
+  ,"healthTypeConsultation": "زيارة الطبيب البيطري"
+  ,"healthTypeWeight": "وزن"
+  ,"healthTypeNote": "ملاحظة"
+  ,"healthTitleField": "العنوان"
+  ,"healthRequired": "هذا الحقل مطلوب."
+  ,"healthWeightKg": "الوزن (كغ)"
+  ,"healthWeightInvalid": "أدخل وزنًا أكبر من 0 ولا يتجاوز 1500 كغ."
+  ,"healthDate": "التاريخ"
+  ,"healthAddDueDate": "إضافة موعد قادم (اختياري)"
+  ,"healthDueDate": "الموعد القادم"
+  ,"healthNote": "ملاحظات (اختياري)"
+  ,"healthPendingSync": "بانتظار المزامنة"
+  ,"healthEmpty": "لا توجد سجلات رعاية لهذا الحيوان."
+  ,"offlineCacheBanner": "البيانات محفوظة على الجهاز"
+  ,"offlineSaveQueued": "تم حفظ التعديل محليًا وبانتظار المزامنة."
+  ,"animalSaleTab": "بطاقات البيع"
+  ,"animalSaleTitle": "بيع الحيوانات بسرية"
+  ,"animalSaleAdd": "بطاقة جديدة"
+  ,"animalSaleFormTitle": "بطاقة سرية"
+  ,"animalSalePrivacyHint": "تبقى هذه البطاقة خاصة. لا يمكن الاطلاع عليها إلا من قبل المستلمين الذين تختارهم."
+  ,"animalSaleEmpty": "لا توجد بطاقات بيع."
+  ,"animalSaleError": "تعذر تحميل البطاقة أو حفظها."
+  ,"animalSaleSaved": "تم حفظ البطاقة الخاصة."
+  ,"animalSaleId": "معرّف الحيوان"
+  ,"animalSaleBreed": "النوع / السلالة"
+  ,"animalSaleAgeSex": "العمر / الجنس"
+  ,"animalSalePrice": "السعر المطلوب"
+  ,"animalSalePriceInvalid": "أدخل سعرًا أكبر من صفر."
+  ,"animalSaleHealth": "الحالة الصحية"
+  ,"animalSaleNotes": "ملاحظات"
+  ,"animalSaleSavePrivate": "حفظ بشكل خاص"
+  ,"animalSaleShare": "مشاركة مع مستخدم"
+  ,"animalSaleShareTitle": "اختر مستلمًا"
+  ,"animalSaleNoRecipients": "لا يوجد مستخدم آخر متاح في هذه المزرعة."
+  ,"animalSaleShared": "تمت مشاركة البطاقة مع المستلم المختار."
+  ,"animalSaleSharedWith": "المستلمون المصرح لهم"
+  ,"animalSaleRevokeTitle": "هل تريد إلغاء الوصول إلى البطاقة؟"
+  ,"animalSaleRevokeConfirmation": "هل تريد إلغاء وصول {name} إلى هذه البطاقة؟"
+  ,"@animalSaleRevokeConfirmation": { "placeholders": { "name": {} } }
+  ,"animalSaleRevoke": "إلغاء الوصول"
+  ,"animalSaleSharedBy": "تمت المشاركة بواسطة {name}"
+  ,"@animalSaleSharedBy": { "placeholders": { "name": {} } }
+  ,"animalContractCreate": "إنشاء عقد بيع PDF"
+  ,"animalContractTitle": "عقد بيع حيوانات"
+  ,"animalContractSeller": "اسم البائع"
+  ,"animalContractBuyer": "اسم المشتري"
+  ,"animalContractAnimals": "الحيوان/الحيوانات المبيعة"
+  ,"animalContractAnimalsHint": "أدخل معرّفًا واحدًا في كل سطر أو افصل بين المعرّفات بفواصل."
+  ,"animalContractDate": "تاريخ البيع"
+  ,"animalContractTime": "وقت البيع"
+  ,"animalContractPlace": "مكان البيع"
+  ,"animalContractPrice": "إجمالي سعر البيع"
+  ,"animalContractPriceInvalid": "أدخل مبلغًا أكبر من صفر."
+  ,"animalContractStatement": "يقر الطرفان باتفاقهما على بيع الحيوانات المذكورة أعلاه."
+  ,"animalContractSellerSignature": "توقيع البائع"
+  ,"animalContractBuyerSignature": "توقيع المشتري"
+  ,"animalContractGeneratePdf": "إنشاء ملف PDF"
+  ,"animalContractPrintDialogOpened": "تم فتح نافذة الطباعة. اختر «حفظ بتنسيق PDF» لحفظ العقد."
+  ,"animalContractPdfError": "تعذر فتح نافذة حفظ ملف PDF."
+  ,"animalContractFormIntro": "أدخل بيانات الطرفين وتفاصيل البيع بوضوح."
+  ,"animalContractPartiesSection": "بيانات الأطراف"
+  ,"animalContractAnimalsSection": "الحيوانات المبيعة"
+  ,"animalContractMeetingSection": "التاريخ والوقت والمكان"
+  ,"animalContractPdfSubtitle": "وثيقة تثبت الاتفاق بين البائع والمشتري."
+  ,"animalContractSellerData": "بيانات البائع"
+  ,"animalContractBuyerData": "بيانات المشتري"
+  ,"animalContractSaleDetails": "تفاصيل البيع"
+  ,"phoneDirectoryTitle": "دليل الهاتف"
+  ,"phoneDirectoryMyNumber": "رقمي"
+  ,"phoneDirectoryPrivacyHint": "الأرقام المسجلة ظاهرة لمستخدمي هذه المزرعة. يمكنك تعديل رقمك أو حذفه."
+  ,"phoneDirectoryNumberEdit": "تعديل رقمي"
+  ,"phoneDirectoryNumberDelete": "حذف رقمي"
+  ,"phoneDirectoryDeleteConfirmation": "سيُحذف رقمك من دليل المزرعة. هل تؤكد الحذف؟"
+  ,"phoneDirectoryNoPhone": "لم يتم تسجيل رقم بعد."
+  ,"phoneDirectoryNumberSaved": "تم حفظ الرقم."
+  ,"phoneDirectoryNumberRemoved": "تم حذف الرقم من الدليل."
+  ,"phoneDirectoryUpdateError": "تعذر تحديث الرقم."
+  ,"phoneDirectoryLoadError": "تعذر تحميل دليل الهاتف."
+  ,"phoneDirectoryContacts": "جهات اتصال المزرعة"
+  ,"phoneDirectorySearch": "ابحث عن جهة اتصال..."
+  ,"phoneDirectoryEmpty": "لم يسجل أي مستخدم آخر رقمه بعد."
+  ,"phoneDirectoryCopied": "تم نسخ الرقم."
+  ,"phoneDirectoryCopy": "نسخ الرقم"
+  ,"toWatch": "للمتابعة"
+  ,"statusAllGrouped": "جميع الحيوانات مجتمعة"
+  ,"statusAllGroupedDesc": "لا يوجد حيوان بعيد عن القطيع الرئيسي."
+  ,"statusWatch": "حيوانات تحتاج إلى متابعة"
+  ,"statusAwayCount": "{count, plural, zero{لا توجد حيوانات بعيدة} one{حيوان واحد بعيد} two{حيوانان بعيدان} few{# حيوانات بعيدة} many{# حيوانًا بعيدًا} other{# حيوان بعيد}}"
+  ,"@statusAwayCount": { "placeholders": { "count": { "type": "int" } } }
+  ,"statusAlert": "تنبيه: توجد حيوانات بعيدة"
+  ,"totalAnimals": "الإجمالي"
+  ,"inHerd": "في القطيع"
+  ,"awayLabel": "بعيد"
+  ,"fromMainHerd": "عن القطيع الرئيسي"
+  ,"seeOnMap": "عرض على الخريطة"
+  ,"showLess": "عرض أقل"
+  ,"showAll": "عرض جميع الحيوانات ({count})"
+  ,"@showAll": { "placeholders": { "count": { "type": "int" } } }
+  ,"plusMenuSubtitle": "كل أدواتك في مكان واحد"
+  ,"plusMenuClose": "إغلاق القائمة"
+  ,"plusMenuLivestockSection": "إدارة تربية الماشية"
+  ,"plusMenuActivitySection": "إدارة النشاط"
+  ,"plusMenuAccountSection": "الحساب"
+  ,"plusMenuAdministrationSection": "الإدارة"
+  ,"plusMenuOtherSection": "أدوات أخرى"
+  ,"plusMenuNotificationsDescription": "عرض التنبيهات"
+  ,"plusMenuAnimalsDescription": "إدارة حيواناتك"
+  ,"plusMenuHealthDescription": "المتابعة الصحية"
+  ,"plusMenuHistoryDescription": "عرض نشاط الحيوانات"
+  ,"plusMenuMessagesDescription": "محادثاتك"
+  ,"plusMenuSettingsDescription": "تخصيص التطبيق"
+  ,"plusMenuWorkTimeDescription": "متابعة ساعات العمل"
+  ,"plusMenuSalesDescription": "إدارة المبيعات"
+  ,"plusMenuWorkAdminDescription": "متابعة نشاط المستخدمين"
+  ,"plusMenuProfileDescription": "معلومات الحساب"
+  ,"plusMenuUsersDescription": "إدارة المستخدمين"
+  ,"plusMenuFallbackDescription": "فتح هذه الميزة"
+}

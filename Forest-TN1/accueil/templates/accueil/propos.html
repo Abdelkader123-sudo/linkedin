@@ -1,0 +1,477 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --ambre-clair: #e8a030;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  /* ── HERO DE PAGE ── */
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* IMAGE DE FOND */
+  .page-hero-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/22.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Voile clair par-dessus l'image */
+  .page-hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.92);
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    color: var(--foret-fonce);
+    margin-bottom: 1.5rem;
+    letter-spacing: -.03em;
+  }
+  .page-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--foret-vert);
+  }
+
+  .intro-text {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 52ch;
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+  }
+
+  /* ── BADGES ── */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .badge {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding: 1.2rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    box-shadow: 0 2px 16px rgba(26,46,31,.07);
+    min-width: 140px;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .badge:hover {
+    box-shadow: 0 8px 32px rgba(26,46,31,.12);
+    transform: translateY(-2px);
+  }
+
+  .badge-label {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .badge-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--foret-fonce);
+    line-height: 1.1;
+  }
+
+  .badge-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: .2rem;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--foret-clair);
+    box-shadow: 0 0 6px rgba(92,184,112,.6);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  .badge-status span { font-size: .9rem; font-weight: 600; color: var(--foret-mid); }
+
+  /* ── CONTENU PRINCIPAL ── */
+  .page-content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2.5rem 8rem;
+  }
+
+  .sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--foret-fonce);
+    margin-bottom: 1.6rem;
+    letter-spacing: -.01em;
+  }
+
+  /* ── ÉQUIPE ── */
+  .team { display: flex; flex-direction: column; gap: .75rem; }
+
+  .team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--foret-vert);
+    background: var(--bg-card);
+    box-shadow: 0 1px 8px rgba(26,46,31,.05);
+    transition: border-left-color .25s, box-shadow .25s, transform .25s;
+  }
+  .team-row:hover {
+    border-left-color: var(--foret-clair);
+    box-shadow: 0 6px 24px rgba(26,46,31,.1);
+    transform: translateX(4px);
+  }
+
+  .team-name { font-weight: 700; color: var(--foret-fonce); font-size: .95rem; }
+  .team-role { font-size: .82rem; color: var(--text-muted); margin-top: 2px; }
+
+  .team-icon {
+    width: 34px; height: 34px; flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(61,140,79,.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .team-icon svg { stroke: var(--foret-mid); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; }
+
+  .tl-item {
+    display: flex;
+    gap: 1.5rem;
+    padding-bottom: 2.25rem;
+    position: relative;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 4px; top: 14px;
+    width: 1px; height: 100%;
+    background: var(--border);
+  }
+
+  .tl-dot {
+    width: 10px; height: 10px; flex-shrink: 0; margin-top: 4px;
+    border-radius: 50%;
+    background: var(--foret-vert);
+    border: 2px solid var(--foret-clair);
+  }
+
+  .tl-date {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    margin-bottom: .35rem;
+  }
+
+  .tl-title { font-size: .95rem; font-weight: 700; color: var(--foret-fonce); margin-bottom: .3rem; }
+  .tl-desc { font-size: .875rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── TECHNOLOGIES ── */
+  .tech-list { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+  .tech-tag {
+    padding: .45rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--foret-mid);
+    box-shadow: 0 1px 6px rgba(26,46,31,.05);
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .tech-tag:hover {
+    background: rgba(61,140,79,.07);
+    border-color: rgba(61,140,79,.35);
+    transform: translateY(-1px);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .footer-copy {
+    font-size: .8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .page-hero { padding: 4rem 1.5rem 3rem; }
+    .page-content { padding: 0 1.5rem 6rem; }
+    .header { padding: 1rem 1.25rem; }
+    .footer { padding: 2rem 1.25rem; }
+    .badges { gap: .75rem; }
+    .badge { min-width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fond image fixe -->
+<div class="page-hero-bg"></div>
+
+<header class="header">
+  <a href="{% url 'accueil' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour
+    
+  </a>
+  <div class="header-right">
+    <div class="header-actions">
+    </div>
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand">Forest-TN</span>
+      
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero de page -->
+  <section class="page-hero">
+    <span class="kicker">À propos</span>
+    <h1 class="page-title">Tout sur<br><em>Forest-TN</em></h1>
+    <p class="intro-text">
+      Un système de surveillance forestière conçu pour détecter les risques d'incendie
+      avant qu'ils ne deviennent ingérables, et donner aux équipes terrain les outils
+      pour agir vite.
+    </p>
+
+    <!-- Badges -->
+    <div class="badges">
+      <div class="badge">
+        <span class="badge-label">Version</span>
+        <span class="badge-value">1.0</span>
+      </div>
+      <div class="badge">
+        <span class="badge-label">Année</span>
+        <span class="badge-value">2026</span>
+      </div>
+      <div class="badge">
+        <span class="badge-label">Créateur</span>
+        <span class="badge-value" style="font-size:1.15rem;">Abdelkader Jaziri</span>
+      </div>
+      <div class="badge">
+        <span class="badge-label">Société</span>
+        <span class="badge-value" style="font-size:1.15rem;">Smart For Green</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu -->
+  <div class="page-content">
+
+    <!-- Équipe (exemple, à adapter) -->
+    <h2 class="section-title">Équipe</h2>
+    <div class="team">
+      <div class="team-row">
+        <div>
+          <div class="team-name">Abdelkader Jaziri</div>
+          <div class="team-role">Développeur & Architecte système</div>
+        </div>
+        <div class="team-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- Timeline -->
+    <h2 class="section-title">Historique du projet</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-date">2026</div>
+          <div class="tl-title">Lancement du projet</div>
+          <div class="tl-desc">Conception de l'architecture et définition des besoins de surveillance forestière.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-date"> 2026</div>
+          <div class="tl-title">Développement & tests</div>
+          <div class="tl-desc">Intégration des capteurs IoT, développement du dashboard et des algorithmes de détection.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div>
+          <div class="tl-date">2026</div>
+          <div class="tl-title">Version 1.0 — Mise en production</div>
+          <div class="tl-desc">Déploiement sur >10 zones forestières avec un délai d'alerte moyen inférieur à 3 minutes.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<resources>
+    <string name="monitoring_title">مراقبة التنبيهات</string>
+    <string name="monitoring_running">المتابعة نشطة حتى انتهاء المدة المحددة.</string>
+    <string name="monitoring_retry">تعذر الاتصال. ستتم إعادة المحاولة.</string>
+    <string name="monitoring_channel">مراقبة القطيع</string>
+    <string name="monitoring_alert_title">تنبيه القطيع</string>
+    <string name="monitoring_alert_detected">تم اكتشاف تنبيه نشط.</string>
+    <string name="monitoring_action_open">عرض التنبيهات</string>
+    <string name="work_presence_title">الحضور في العمل</string>
+    <string name="work_presence_active">التحقق من الموقع نشط أثناء يوم العمل.</string>
+    <string name="work_presence_retry">الموقع قيد الانتظار. تحقق من GPS والاتصال.</string>
+    <string name="work_presence_inside">تم تأكيد الحضور داخل منطقة العمل.</string>
+    <string name="work_presence_outside">يشير الموقع إلى أنك خارج منطقة العمل.</string>
+    <string name="work_presence_uncertain">تم استلام الموقع لكن دقته لا تسمح بتأكيد المنطقة.</string>
+    <string name="work_presence_channel">الحضور في العمل</string>
+    <string name="unknown_animal">حيوان</string>
+    <string name="message_notification_title">رسالة جديدة</string>
+    <string name="message_notification_body">لديك رسالة جديدة.</string>
+    <string name="message_notification_channel">الرسائل</string>
+    <string name="alertes_widget_name">Ferme TN</string>
+    <string name="alertes_widget_title">تتبع المواشي</string>
+    <string name="alertes_widget_attention">تنبيهات نشطة</string>
+    <string name="alertes_widget_stable">كل شيء بخير</string>
+    <string name="alertes_widget_pending">جارٍ المزامنة</string>
+    <string name="alertes_widget_offline">غير متصل بالإنترنت</string>
+    <string name="alertes_widget_subtitle">مراقبة ذكية</string>
+    <string name="alertes_widget_singular">حيوان خارج المنطقة</string>
+    <string name="alertes_widget_plural">حيوانات خارج المنطقة</string>
+    <string name="alertes_widget_last_update">آخر تحديث</string>
+    <string name="alertes_widget_never_updated">لم تتم بعد</string>
+    <string name="alertes_widget_refresh">تحديث</string>
+    <string name="alertes_widget_view">عرض التنبيهات</string>
+    <string name="alertes_widget_view_short">التنبيهات</string>
+</resources>

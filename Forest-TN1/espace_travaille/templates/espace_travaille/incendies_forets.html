@@ -1,0 +1,629 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forêts & incendies en Tunisie — Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<noscript>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+</noscript>
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+    --rouge:       #c0392b;
+    --rouge-bg:    rgba(192,57,43,.08);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: transparent; 
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("{% static 'accueil/images/65.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .page-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(240,244,235,.95);
+  }
+
+  body.dark-mode {
+    --bg: #07110b;
+    --bg-card: rgba(12,22,18,.94);
+    --foret-fonce: #eaf5eb;
+    --foret-mid: #8bcf8f;
+    --foret-vert: #61b86d;
+    --foret-clair: #9de0a2;
+    --ambre: #f0b96c;
+    --text: #eef7ec;
+    --text-muted: rgba(238,247,236,.74);
+    --border: rgba(255,255,255,.14);
+    --rouge: #ff8e7d;
+    --rouge-bg: rgba(192,57,43,.2);
+  }
+
+  body.dark-mode .page-bg::after {
+    background: linear-gradient(135deg, rgba(3,8,6,.55), rgba(3,8,6,.68));
+   
+  }
+
+  body.dark-mode .header,
+  body.dark-mode .footer,
+  body.dark-mode .stat-card,
+  body.dark-mode .timeline-item,
+  body.dark-mode .forest-card,
+  body.dark-mode .source-note {
+    background: rgba(8, 15, 12, 0.82);
+    border-color: var(--border);
+    box-shadow: 0 10px 28px rgba(0,0,0,.25);
+    backdrop-filter: blur(10px);
+  }
+
+  body.dark-mode .header { background: rgba(7,17,11,.9); }
+  body.dark-mode .footer { background: rgba(7,17,11,.92); }
+
+  body.dark-mode .back-link,
+  body.dark-mode .page-intro,
+  body.dark-mode .stat-label,
+  body.dark-mode .timeline-content p,
+  body.dark-mode .forest-desc,
+  body.dark-mode .footer-copy,
+  body.dark-mode .footer-brand {
+    color: var(--text-muted);
+  }
+
+  body.dark-mode .page-title,
+  body.dark-mode .section-title,
+  body.dark-mode .timeline-year,
+  body.dark-mode .forest-name,
+  body.dark-mode .header-brand {
+    color: var(--foret-fonce);
+  }
+
+  body.dark-mode .timeline-tag.info    { background: rgba(97,184,109,.16); color: var(--foret-clair); }
+  body.dark-mode .timeline-tag.warning { background: rgba(240,185,108,.16); color: var(--ambre); }
+  body.dark-mode .timeline-tag.danger  { background: rgba(255,142,125,.16); color: var(--rouge); }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(240,244,235,.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+  }
+
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--foret-mid);
+    font-weight: 700;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color .2s, gap .2s;
+  }
+  .back-link:hover { color: var(--foret-mid); gap: 11px; }
+
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  .kicker {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .75rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--foret-fonce);
+    margin-bottom: .8rem;
+    letter-spacing: -.025em;
+  }
+
+  .page-intro {
+    color: var(--text-muted);
+    font-size: .95rem;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--foret-fonce);
+    margin-bottom: 1.3rem;
+    margin-top: 3.5rem;
+  }
+  .section-title:first-of-type { margin-top: 0; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.2rem;
+    box-shadow: 0 4px 20px rgba(26,46,31,.05);
+  }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--foret-mid);
+    line-height: 1.1;
+  }
+  .stat-value.rouge { color: var(--rouge); }
+  .stat-value.ambre { color: var(--ambre); }
+
+  .stat-label {
+    font-size: .75rem;
+    color: var(--text-muted);
+    margin-top: .4rem;
+    line-height: 1.4;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 1.2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(26,46,31,.05);
+  }
+
+  .timeline-year {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--foret-mid);
+    flex-shrink: 0;
+    width: 70px;
+  }
+
+  .timeline-content { flex: 1; }
+  .timeline-content p {
+    font-size: .88rem;
+    color: var(--text);
+    margin-bottom: .5rem;
+  }
+  .timeline-content p:last-child { margin-bottom: 0; }
+
+  .timeline-tag {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: .2rem .55rem;
+    border-radius: 5px;
+    margin-right: .4rem;
+    margin-bottom: .3rem;
+  }
+  .timeline-tag.danger { background: var(--rouge-bg); color: var(--rouge); }
+  .timeline-tag.warning { background: rgba(196,125,26,.1); color: var(--ambre); }
+  .timeline-tag.info { background: rgba(45,92,56,.08); color: var(--foret-mid); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.3rem;
+  }
+
+  .forest-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,46,31,.05);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .forest-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 32px rgba(26,46,31,.1);
+  }
+
+  .forest-image {
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(135deg, var(--foret-mid), var(--foret-vert));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .forest-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .forest-image .placeholder-icon { color: rgba(255,255,255,.5); }
+  .forest-image .placeholder-icon svg { width: 40px; height: 40px; }
+
+  .forest-body { padding: 1.1rem 1.2rem; }
+  .forest-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--foret-fonce);
+    margin-bottom: .3rem;
+  }
+  .forest-region {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    margin-bottom: .6rem;
+  }
+  .forest-desc {
+    font-size: .82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .source-note {
+    margin-top: 3rem;
+    padding: 1.2rem 1.4rem;
+    background: rgba(45,92,56,.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 1.8rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    background: #fff;
+  }
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--foret-mid);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .footer-copy { font-size: .8rem; color: var(--text-muted); }
+
+  body.dark-mode .footer {
+    background: rgba(7,17,11,.92);
+  }
+
+  @media (max-width: 640px) {
+    .header { padding: 1rem 1.25rem; }
+    .page { padding: 3rem 1.25rem 4rem; }
+    .timeline-item { flex-direction: column; gap: .5rem; }
+    .timeline-year { width: auto; }
+    .footer { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-bg"></div>
+
+<header class="header">
+  <a href="{% url 'espace' %}" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+    Retour
+  </a>
+  <div class="header-right">
+    {% include 'shared/theme_toggle.html' %}
+    <span class="header-brand">Forest-TN</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <span class="kicker">Patrimoine forestier national</span>
+  <h1 class="page-title">Les forêts tunisiennes face aux incendies</h1>
+  <p class="page-intro">
+    Le domaine forestier tunisien couvre environ 4,6 millions d'hectares, soit près d'un tiers
+    du territoire national, principalement dans le Nord-ouest et le Centre-ouest. Chaque été,
+    les vagues de chaleur et la sécheresse exposent ce patrimoine à un risque d'incendie croissant.
+    Voici un aperçu chiffré des dernières années.
+  </p>
+
+  <h2 class="section-title">En chiffres</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value ambre">4,6M ha</div>
+      <div class="stat-label">Superficie du domaine forestier tunisien (~34% du territoire)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value rouge">~70 000 ha</div>
+      <div class="stat-label">Superficie forestière détruite par le feu entre 2011 et 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">246</div>
+      <div class="stat-label">Incendies recensés en 2024 (734 ha touchés)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value ambre">Bizerte</div>
+      <div class="stat-label">Gouvernorat le plus touché en moyenne annuelle (2001–2024)</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Évolution récente, année par année</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-year">2022</div>
+      <div class="timeline-content">
+        <span class="timeline-tag danger">Année la plus sévère récente</span>
+        <p>
+          527 incendies recensés par la Direction Générale des Forêts, détruisant près de
+          7 962 hectares — l'une des années les plus marquées de la dernière décennie.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2023</div>
+      <div class="timeline-content">
+        <span class="timeline-tag warning">Vague de chaleur en juillet</span>
+        <p>
+          290 incendies pour environ 4 362 hectares selon la DGF. Une vague de chaleur fin juillet
+          a provoqué plusieurs feux majeurs simultanés, notamment à Melloula et Aïn Sobh (Tabarka,
+          Jendouba), à Ouchtata (Béja), au Krib (Siliana) et à Zaghdoud (Kairouan) — les incendies
+          du Krib et de Melloula ayant chacun ravagé environ 1 200 hectares.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2024</div>
+      <div class="timeline-content">
+        <span class="timeline-tag info">Nette amélioration</span>
+        <p>
+          Baisse marquée : 246 incendies pour seulement 734 hectares touchés selon la DGF. La
+          majorité des départs de feu (53%) est survenue entre midi et 18h, période de chaleur
+          maximale. Les autorités soulignent toutefois que le risque climatique reste élevé.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2026</div>
+      <div class="timeline-content">
+        <span class="timeline-tag danger">Vague de chaleur en cours</span>
+        <p>
+          Six incendies majeurs déclarés en seulement quinze jours mi-juillet, détruisant plus
+          de 4 000 hectares selon les premières estimations de la Direction Générale des Forêts,
+          dans un contexte de températures extrêmes et de sécheresse marquée.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Forêts emblématiques du pays</h2>
+  <div class="gallery-grid">
+
+    <div class="forest-card">
+      <div class="forest-image">
+        <img src="{% static 'accueil/images/72.jpg' %}" alt="Forêt d'Aïn Draham"
+             onerror="this.style.display='none'; this.parentElement.querySelector('.placeholder-icon').style.display='flex';">
+        <span class="placeholder-icon" style="display:none; position:absolute;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L4 14 h5 l-4 8 h14 l-4-8 h5 z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="forest-body">
+        <div class="forest-name">Aïn Draham</div>
+        <div class="forest-region">Kroumirie · Jendouba</div>
+        <div class="forest-desc">
+          Forêt de chênes-lièges et pins au cœur de la Kroumirie, l'une des régions les plus
+          boisées et les plus arrosées de Tunisie.
+        </div>
+      </div>
+    </div>
+
+    <div class="forest-card">
+      <div class="forest-image">
+        <img src="{% static 'accueil/images/66.jpg' %}" alt="Forêt de Tabarka"
+             onerror="this.style.display='none'; this.parentElement.querySelector('.placeholder-icon').style.display='flex';">
+        <span class="placeholder-icon" style="display:none; position:absolute;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L4 14 h5 l-4 8 h14 l-4-8 h5 z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="forest-body">
+        <div class="forest-name">Tabarka — Melloula</div>
+        <div class="forest-region">Jendouba</div>
+        <div class="forest-desc">
+          Pinède maritime à la frontière algéro-tunisienne, régulièrement touchée par des
+          incendies estivaux lors des vagues de chaleur.
+        </div>
+      </div>
+    </div>
+
+    <div class="forest-card">
+      <div class="forest-image">
+        <img src="{% static 'accueil/images/68.jpg' %}" alt="Ghar el Melh"
+             onerror="this.style.display='none'; this.parentElement.querySelector('.placeholder-icon').style.display='flex';">
+        <span class="placeholder-icon" style="display:none; position:absolute;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L4 14 h5 l-4 8 h14 l-4-8 h5 z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="forest-body">
+        <div class="forest-name">Ghar el Melh</div>
+        <div class="forest-region">Bizerte</div>
+        <div class="forest-desc">
+          Lagune et zone naturelle classée site RAMSAR, entourée d'espaces boisés — dans un
+          gouvernorat qui enregistre la plus forte perte forestière moyenne du pays.
+        </div>
+      </div>
+    </div>
+
+    <div class="forest-card">
+      <div class="forest-image">
+        <img src="{% static 'accueil/images/69.jpg' %}" alt="Forêt de Nefza"
+             onerror="this.style.display='none'; this.parentElement.querySelector('.placeholder-icon').style.display='flex';">
+        <span class="placeholder-icon" style="display:none; position:absolute;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L4 14 h5 l-4 8 h14 l-4-8 h5 z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="forest-body">
+        <div class="forest-name">Diss — Nefza</div>
+        <div class="forest-region">Béja</div>
+        <div class="forest-desc">
+          Massif montagneux boisé, touché en 2024 par un incendie rapidement maîtrisé par la
+          Protection civile malgré des températures extrêmes.
+        </div>
+      </div>
+    </div>
+
+    <div class="forest-card">
+      <div class="forest-image">
+        <img src="{% static 'accueil/images/70.jpg' %}" alt="Forêt du Krib"
+             onerror="this.style.display='none'; this.parentElement.querySelector('.placeholder-icon').style.display='flex';">
+        <span class="placeholder-icon" style="display:none; position:absolute;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L4 14 h5 l-4 8 h14 l-4-8 h5 z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="forest-body">
+        <div class="forest-name">El Krib</div>
+        <div class="forest-region">Siliana</div>
+        <div class="forest-desc">
+          Zone forestière du Nord-ouest, où un incendie de 2023 a détruit environ 1 200 hectares
+          lors d'une vague de chaleur exceptionnelle.
+        </div>
+      </div>
+    </div>
+
+    <div class="forest-card">
+      <div class="forest-image">
+        <img src="{% static 'accueil/images/71.jpg' %}" alt="Forêt de Zaghdoud"
+             onerror="this.style.display='none'; this.parentElement.querySelector('.placeholder-icon').style.display='flex';">
+        <span class="placeholder-icon" style="display:none; position:absolute;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 L4 14 h5 l-4 8 h14 l-4-8 h5 z"/>
+          </svg>
+        </span>
+      </div>
+      <div class="forest-body">
+        <div class="forest-name">Zaghdoud</div>
+        <div class="forest-region">Kairouan</div>
+        <div class="forest-desc">
+          Zone boisée du Centre tunisien, touchée par les incendies de la vague de chaleur de
+          juillet 2023.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="source-note">
+    <strong>À propos des chiffres :</strong> les statistiques varient légèrement selon la source
+    (Direction Générale des Forêts, Protection civile, ou Global Forest Watch), car chaque
+    organisme utilise des périodes et méthodes de comptage différentes. Les chiffres présentés
+    ici proviennent principalement des bilans annuels de la Direction Générale des Forêts
+    (ministère de l'Agriculture) et de Global Forest Watch. Dernière mise à jour du contenu :
+    juillet 2026.
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span class="footer-brand">Forest-TN</span>
+  <span class="footer-copy">&copy; 2026 — Système de veille active</span>
+</footer>
+
+</body>
+</html>

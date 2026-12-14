@@ -1,0 +1,98 @@
+// ⚠️ EXÉCUTER UNE SEULE FOIS - Nettoie historique et ne garde que les pics quotidiens
+
+async function cleanupHistorique() {
+  const db = firebase.firestore();
+  
+  // 1. Récupérer TOUTES les données actuelles
+  const snapshot = await db.collection("historique").get();
+  const allData = [];
+  snapshot.forEach(doc => allData.push({ id: doc.id, ...doc.data() }));
+  
+  console.log(`📊 ${allData.length} documents trouvés dans historique`);
+  
+  // 2. Grouper par jour et calculer les pics
+  const peaksByDay = {};
+  
+  allData.forEach(record => {
+    let date;
+    if (record.timestamp) {
+      const ts = record.timestamp.toDate ? record.timestamp.toDate() : new Date(record.timestamp);
+      date = ts.toISOString().slice(0, 10);
+    } else {
+      return; // Ignorer les records sans date
+    }
+    
+    if (!peaksByDay[date]) {
+      peaksByDay[date] = {
+        date: date,
+        tempMin: Infinity,
+        tempMax: -Infinity,
+        humMin: Infinity,
+        humMax: -Infinity,
+        peopleMax: 0,
+        recordCount: 0
+      };
+    }
+    
+    const temp = parseFloat(record.temperature);
+    const hum = parseFloat(record.humidite);
+    const people = parseInt(record.personnes) || 0;
+    
+    if (!isNaN(temp)) {
+      if (temp < peaksByDay[date].tempMin) peaksByDay[date].tempMin = temp;
+      if (temp > peaksByDay[date].tempMax) peaksByDay[date].tempMax = temp;
+    }
+    
+    if (!isNaN(hum)) {
+      if (hum < peaksByDay[date].humMin) peaksByDay[date].humMin = hum;
+      if (hum > peaksByDay[date].humMax) peaksByDay[date].humMax = hum;
+    }
+    
+    if (people > peaksByDay[date].peopleMax) peaksByDay[date].peopleMax = people;
+    peaksByDay[date].recordCount++;
+  });
+  
+  // Nettoyer les valeurs Infinity
+  const cleanPeaks = Object.values(peaksByDay).map(p => ({
+    ...p,
+    tempMin: p.tempMin === Infinity ? null : p.tempMin,
+    tempMax: p.tempMax === -Infinity ? null : p.tempMax,
+    humMin: p.humMin === Infinity ? null : p.humMin,
+    humMax: p.humMax === -Infinity ? null : p.humMax
+  }));
+  
+  console.log(`📅 ${cleanPeaks.length} jours à conserver`);
+  
+  // 3. SUPPRIMER TOUS les documents existants dans historique
+  const batch = db.batch();
+  allData.forEach(record => {
+    batch.delete(db.collection("historique").doc(record.id));
+  });
+  await batch.commit();
+  console.log("🗑️ Anciens documents supprimés");
+  
+  // 4. CRÉER les nouveaux documents (1 par jour avec les 4 pics)
+  const newBatch = db.batch();
+  cleanPeaks.forEach(peak => {
+    const docRef = db.collection("historique").doc(peak.date);
+    newBatch.set(docRef, {
+      date: peak.date,
+      tempMin: peak.tempMin,
+      tempMax: peak.tempMax,
+      humMin: peak.humMin,
+      humMax: peak.humMax,
+      peopleMax: peak.peopleMax,
+      recordCount: peak.recordCount,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  });
+  await newBatch.commit();
+  
+  console.log(`✅ Terminé ! ${cleanPeaks.length} jours sauvegardés dans historique`);
+  console.log("Ancien stockage :", allData.length, "documents");
+  console.log("Nouveau stockage :", cleanPeaks.length, "documents");
+  console.log(`Économie : ${((1 - cleanPeaks.length/allData.length)*100).toFixed(1)}%`);
+}
+
+// Exécuter
+cleanupHistorique().catch(console.error);

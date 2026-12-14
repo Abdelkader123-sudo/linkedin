@@ -1,0 +1,821 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forest-TN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:          #f0f4eb;
+    --bg-card:     #ffffff;
+    --foret-fonce: #1a3320;
+    --foret-mid:   #2d5c38;
+    --foret-vert:  #3d8c4f;
+    --foret-clair: #5cb870;
+    --ambre:       #c47d1a;
+    --ambre-clair: #e8a030;
+    --text:        #1a2e1f;
+    --text-muted:  rgba(26,46,31,.55);
+    --border:      rgba(45,92,56,.15);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--foret-vert); color: #fff; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(240,244,235,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 20px rgba(26,46,31,.06);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--foret-mid);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(26,46,31,.16);
+    background: rgba(255,255,255,.92);
+    color: #1a2e1f;
+    text-decoration: none;
+    transition: transform .22s ease, background .22s ease, border-color .22s ease;
+  }
+
+  .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(26,46,31,.16);
+    background: rgba(255,255,255,.92);
+    color: var(--text);
+    font-size: .78rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .22s ease, background .22s ease, border-color .22s ease;
+  }
+
+  .profile-link:hover,
+  .logout-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(26,46,31,.3);
+  }
+
+  .profile-link svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    padding: .55rem 1.3rem;
+    border-radius: 6px;
+    background: var(--foret-mid) !important;
+    color: #fff !important;
+    transition: background .25s, transform .2s !important;
+  }
+  .nav-cta:hover {
+    background: var(--foret-vert) !important;
+    transform: translateY(-1px);
+    color: #fff !important;
+  }
+
+  body.dark-mode .logout-btn {
+    background: rgba(18, 30, 24, .95) !important;
+    color: #f3f7ef !important;
+    border-color: rgba(255,255,255,.16) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.24);
+  }
+
+  body.dark-mode .logout-btn:hover {
+    background: rgba(30, 44, 35, .98) !important;
+    border-color: rgba(255,255,255,.24) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+    gap: 4rem;
+  }
+
+  /* IMAGE DE FOND */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url("{% static 'accueil/images/26.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+
+  /* Voile clair par-dessus l'image */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(240,244,235,.88) 0%,
+      rgba(240,244,235,.70) 50%,
+      rgba(240,244,235,.60) 100%
+    );
+  }
+
+  .hero-left, .hero-right {
+    position: relative;
+    z-index: 1;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .4rem 1rem;
+    border-radius: 4px;
+    background: rgba(61,140,79,.1);
+    border: 1px solid rgba(61,140,79,.3);
+    margin-bottom: 2.5rem;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--foret-clair);
+    box-shadow: 0 0 8px var(--foret-clair);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  .status-text {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--foret-mid);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -.03em;
+    color: var(--foret-fonce);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ambre-clair);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 460px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .85rem 2rem;
+    border-radius: 6px;
+    background: var(--foret-mid);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .25s, transform .2s, box-shadow .25s;
+    box-shadow: 0 4px 24px rgba(45,92,56,.25);
+  }
+  .btn-primary:hover {
+    background: var(--foret-vert);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(45,92,56,.35);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .85rem 1.5rem;
+    border-radius: 6px;
+    border: 1.5px solid rgba(26,46,31,.2);
+    color: var(--text-muted);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(255,255,255,.5);
+    backdrop-filter: blur(8px);
+    transition: border-color .25s, color .25s, background .25s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--foret-mid);
+    color: var(--foret-fonce);
+    background: rgba(255,255,255,.8);
+  }
+
+  /* ── Panneau monitoring ── */
+  .monitor-card {
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(45,92,56,.15);
+    border-radius: 16px;
+    padding: 2rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 12px 60px rgba(26,46,31,.1), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  .monitor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .monitor-title {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: .25rem .7rem;
+    border-radius: 4px;
+    background: rgba(196,125,26,.08);
+    border: 1px solid rgba(196,125,26,.25);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ambre);
+  }
+
+  .monitor-zones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .zone-item {
+    padding: 1rem;
+    border-radius: 8px;
+    background: rgba(240,244,235,.7);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+  }
+
+  .zone-name { font-size: .72rem; font-weight: 600; color: var(--text-muted); letter-spacing: .05em; }
+  .zone-status { font-size: .8rem; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .zone-status.ok    { color: var(--foret-clair); }
+  .zone-status.warn  { color: var(--ambre); }
+  .zone-status.alert { color: #d04020; }
+
+  .zone-bar { height: 3px; border-radius: 2px; background: rgba(26,46,31,.08); overflow: hidden; }
+  .zone-bar-fill { height: 100%; border-radius: 2px; }
+  .zone-bar-fill.ok    { background: var(--foret-clair); width: 28%; }
+  .zone-bar-fill.warn  { background: var(--ambre);        width: 61%; }
+  .zone-bar-fill.ok2   { background: var(--foret-clair); width: 15%; }
+  .zone-bar-fill.alert { background: #d04020;             width: 82%; }
+
+  .monitor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .mf-label { font-size: .7rem; color: var(--text-muted); font-weight: 500; }
+  .mf-value { font-family: 'Fraunces', serif; font-size: 1.5rem; color: var(--foret-mid); font-weight: 700; }
+
+  /* ── MISSION ── */
+  .mission-wrap {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mission {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ambre);
+    border-left: 3px solid var(--ambre);
+    padding-left: .8rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .mission-left h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--foret-fonce);
+    letter-spacing: -.025em;
+  }
+
+  .mission-left h2 em { font-style: italic; color: var(--foret-vert); font-weight: 400; }
+
+  .big-quote {
+    font-family: 'Fraunces', serif;
+    font-size: 5rem;
+    color: var(--foret-clair);
+    line-height: .5;
+    opacity: .2;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+
+  .mission-right p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  /* ── FEATURES ── */
+  .features-wrap {
+    padding: 6rem 3rem 8rem;
+    background: var(--bg);
+  }
+
+  .features-header {
+    max-width: 1100px;
+    margin: 0 auto 4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .features-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    color: var(--foret-fonce);
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+
+  .features-header p {
+    max-width: 340px;
+    font-size: .95rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    text-align: right;
+  }
+
+  .features-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .card {
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(26,46,31,.05);
+    transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s, box-shadow .35s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--foret-mid), var(--foret-clair));
+    opacity: 0;
+    transition: opacity .35s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(61,140,79,.3);
+    box-shadow: 0 16px 48px rgba(26,46,31,.1);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(45,92,56,.12);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -.04em;
+  }
+
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: rgba(61,140,79,.1);
+    border: 1px solid rgba(61,140,79,.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: background .35s, border-color .35s;
+  }
+  .card:hover .card-icon { background: rgba(61,140,79,.18); border-color: rgba(61,140,79,.4); }
+
+  .card-icon svg {
+    width: 20px; height: 20px;
+    stroke: var(--foret-mid);
+    stroke-width: 1.75;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--foret-fonce);
+    margin-bottom: .85rem;
+    letter-spacing: -.01em;
+  }
+
+  .card p { font-size: .95rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── STATS ── */
+  .stats-section {
+    padding: 6rem 3rem;
+    background: var(--foret-fonce);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Image de fond dans la section stats aussi (optionnel) */
+  .stats-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("{% static 'accueil/images/2.jpg' %}");
+    background-size: cover;
+    background-position: center bottom;
+    opacity: .08;
+    pointer-events: none;
+  }
+
+  .stats-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .stats-label {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ambre-clair);
+    margin-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .stats-label::after { content: ''; flex: 1; height: 1px; background: rgba(232,160,48,.2); max-width: 120px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .stat {
+    padding: 4rem 2.5rem;
+    border-right: 1px solid rgba(255,255,255,.08);
+    transition: background .35s;
+  }
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: rgba(255,255,255,.04); }
+
+  .stat-index { font-size: .65rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.2); margin-bottom: 2rem; }
+
+  .stat-number {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.5rem, 6vw, 5rem);
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin-bottom: .75rem;
+  }
+  .stat-number span { color: var(--foret-clair); }
+
+  .stat-unit { font-size: 1rem; font-weight: 600; color: var(--foret-clair); margin-bottom: .75rem; }
+  .stat-label { font-size: .75rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.3); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 5rem 3rem 3rem;
+    background: #fff;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .footer-logo { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.8rem; color: var(--foret-mid); display: block; margin-bottom: .5rem; }
+  .footer-brand-block p { font-size: .85rem; color: var(--text-muted); max-width: 260px; line-height: 1.6; }
+
+  .footer-links { display: flex; gap: 3rem; }
+  .footer-col h4 { font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+  .footer-col ul a { text-decoration: none; font-size: .875rem; color: var(--text-muted); transition: color .2s; }
+  .footer-col ul a:hover { color: var(--foret-fonce); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy { font-size: .8rem; color: rgba(26,46,31,.3); }
+
+  .footer-status { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600; color: var(--foret-vert); }
+  .footer-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--foret-clair); animation: blink 2s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+    .hero-sub { max-width: 100%; }
+    .mission { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+    .big-quote { display: none; }
+    .features-header { flex-direction: column; align-items: flex-start; }
+    .features-header p { text-align: left; max-width: 100%; }
+    .features-grid { grid-template-columns: 1fr; }
+    .features-wrap { padding: 4rem 1.5rem 6rem; }
+    .stats-section { padding: 5rem 1.5rem; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .stat:last-child { border-bottom: none; }
+    .footer-inner { flex-direction: column; gap: 2.5rem; }
+    .footer-links { gap: 2rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: .5rem; }
+    footer { padding: 4rem 1.5rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo">Forest-TN</a>
+  <ul class="nav-links">
+    <li class="nav-controls">
+        <a class="logout-btn" href="{% url 'logout' %}">Déconnexion</a>
+        {% include 'shared/theme_toggle.html' %}
+    </li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+    <li><a href="#chiffres">Chiffres</a></li>
+    <li><a href ="{% url 'propos' %}" >À propos</a></li>
+    <li><a href ="{% url 'espace' %}" class="nav-cta">zone de travail</a></li>
+  </ul>
+</nav>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-left">
+    <h1>Protéger la forêt,<br><em>un signal à la fois.</em></h1>
+    <p class="hero-sub">
+      Forest-TN surveille en continu l'état des zones forestières et alerte
+      dès qu'un risque d'incendie est détecté.
+    </p>
+    <div class="hero-actions">
+      <a href="#fonctionnalites" class="btn-primary">
+        Découvrir le système
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a  class="btn-ghost">En savoir plus</a>
+    </div>
+  </div>
+
+  <!-- Panneau live -->
+  <div class="hero-right">
+  </div>
+</section>
+
+<!-- MISSION -->
+<div class="mission-wrap" id="mission">
+  <div class="mission">
+    <div class="mission-left">
+      <span class="section-tag">Notre mission</span>
+      <h2>Repérer un danger avant qu'il ne devienne<br><em>un incendie.</em></h2>
+    </div>
+    <div class="mission-right">
+      <div class="big-quote">"</div>
+      <p>
+        Chaque minute compte face au feu. Forest-TN donne aux équipes de terrain
+        une vision claire et actualisée de l'état de la forêt, pour agir vite
+        et au bon endroit — avant que la situation ne devienne incontrôlable.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-wrap" id="fonctionnalites">
+  <div class="features-header">
+    <h2>Ce que fait<br>Forest-TN</h2>
+    <p>Un système pensé pour les équipes de terrain, disponible partout et en permanence.</p>
+  </div>
+  <div class="features-grid">
+    <div class="card">
+      <div class="card-num">01</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M9 15H5l7-7 7 7h-4"/><path d="M6 11H3l9-9 9 9h-3"/></svg>
+      </div>
+      <h3>Surveillance continue</h3>
+      <p>L'état de la forêt est observé en permanence, jour et nuit, sans interruption ni angle mort.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </div>
+      <h3>Alertes immédiates</h3>
+      <p>Dès qu'une situation anormale est détectée, une alerte est déclenchée automatiquement en moins de 3 minutes.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      </div>
+      <h3>Vue d'ensemble claire</h3>
+      <p>Toutes les zones surveillées sont visibles d'un seul coup d'œil, simplement et clairement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="chiffres">
+  <div class="stats-inner">
+    <div class="stats-label">Chiffres clés</div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-index">01 / 03</div>
+        <div class="stat-number"><span>>10</span></div>
+        <div class="stat-unit">zones</div>
+        <div class="stat-label">Surveillées en<br>permanence</div>
+      </div>
+      <div class="stat">
+        <div class="stat-index">02 / 03</div>
+        <div class="stat-number"><span>&lt; 3</span></div>
+        <div class="stat-unit">minutes</div>
+        <div class="stat-label">Délai moyen<br>d'alerte</div>
+      </div>
+      <div class="stat">
+        <div class="stat-index">03 / 03</div>
+        <div class="stat-number"><span>90%</span></div>
+        <div class="stat-unit">taux</div>
+        <div class="stat-label">Détection<br>précoce</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand-block">
+      <span class="footer-logo">Forest-TN</span>
+      <p>Système de veille active pour la surveillance et la protection des zones forestières.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#chiffres">Chiffres</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="{% url 'propos' %}" >À propos</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 Forest-TN — Système de veille active.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Secrets
+.env
+**/.env
+firebase-key.json
+*firebase-adminsdk*.json
+
+# Gros fichiers
+*.mp4
+*.pptx
+
+# Dépendances / builds
+node_modules/
+venv/
+.venv/
+__pycache__/
+build/
+.dart_tool/
